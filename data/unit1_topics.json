@@ -1,0 +1,330 @@
+{
+ "2016-Q1": [
+  "Algorithms & Programs"
+ ],
+ "2016-Q2": [
+  "Logical Operations"
+ ],
+ "2016-Q3": [
+  "Hardware & Communication"
+ ],
+ "2016-Q4": [
+  "Software Engineering (IDE)"
+ ],
+ "2016-Q5": [
+  "Data Transmission"
+ ],
+ "2016-Q6": [
+  "Data Representation"
+ ],
+ "2016-Q7": [
+  "Organisation of Data"
+ ],
+ "2016-Q8": [
+  "Algorithms & Programs"
+ ],
+ "2016-Q9": [
+  "Principles of Programming"
+ ],
+ "2016-Q10": [
+  "Logical Operations"
+ ],
+ "2016-Q11": [
+  "Database Systems"
+ ],
+ "2016-Q12": [
+  "Systems Analysis"
+ ],
+ "2016-Q13": [
+  "Data Security & Integrity",
+  "Hardware & Communication"
+ ],
+ "2017-Q1": [
+  "Logical Operations"
+ ],
+ "2017-Q2": [
+  "Hardware & Communication"
+ ],
+ "2017-Q3": [
+  "Data Transmission"
+ ],
+ "2017-Q4": [
+  "Data Representation"
+ ],
+ "2017-Q5": [
+  "Data Security & Integrity"
+ ],
+ "2017-Q6": [
+  "Logical Operations"
+ ],
+ "2017-Q7": [
+  "Data Representation"
+ ],
+ "2017-Q8": [
+  "Database Systems"
+ ],
+ "2017-Q9": [
+  "Principles of Programming"
+ ],
+ "2017-Q10": [
+  "Algorithms & Programs"
+ ],
+ "2017-Q11": [
+  "The Operating System"
+ ],
+ "2017-Q12": [
+  "Algorithms & Programs"
+ ],
+ "2017-Q13": [
+  "Economic, Moral & Legal"
+ ],
+ "2017-Q14": [
+  "Program Construction",
+  "Software Engineering (IDE)"
+ ],
+ "2018-Q1": [
+  "Logical Operations"
+ ],
+ "2018-Q2": [
+  "Data Transmission"
+ ],
+ "2018-Q3": [
+  "Data Security & Integrity",
+  "Economic, Moral & Legal"
+ ],
+ "2018-Q4": [
+  "Logical Operations"
+ ],
+ "2018-Q5": [
+  "Data Representation"
+ ],
+ "2018-Q6": [
+  "Data Structures"
+ ],
+ "2018-Q7": [
+  "Hardware & Communication"
+ ],
+ "2018-Q8": [
+  "Algorithms & Programs"
+ ],
+ "2018-Q9": [
+  "Algorithms & Programs"
+ ],
+ "2018-Q10": [
+  "Algorithms & Programs"
+ ],
+ "2018-Q11": [
+  "The Operating System",
+  "Types of Software"
+ ],
+ "2018-Q12": [
+  "Types of Software"
+ ],
+ "2018-Q13": [
+  "Systems Analysis"
+ ],
+ "2019-Q1": [
+  "Data Transmission"
+ ],
+ "2019-Q2": [
+  "Principles of Programming"
+ ],
+ "2019-Q3": [
+  "Hardware & Communication"
+ ],
+ "2019-Q4": [
+  "Hardware & Communication"
+ ],
+ "2019-Q5": [
+  "Logical Operations"
+ ],
+ "2019-Q6": [
+  "Principles of Programming"
+ ],
+ "2019-Q7": [
+  "Organisation of Data",
+  "The Operating System"
+ ],
+ "2019-Q8": [
+  "Logical Operations"
+ ],
+ "2019-Q9": [
+  "Data Security & Integrity"
+ ],
+ "2019-Q10": [
+  "Algorithms & Programs"
+ ],
+ "2019-Q11": [
+  "Data Representation"
+ ],
+ "2019-Q12": [
+  "Systems Analysis"
+ ],
+ "2019-Q13": [
+  "Database Systems"
+ ],
+ "2022-Q1": [
+  "Hardware & Communication"
+ ],
+ "2022-Q2": [
+  "Hardware & Communication"
+ ],
+ "2022-Q3": [
+  "Data Transmission"
+ ],
+ "2022-Q4": [
+  "Data Representation"
+ ],
+ "2022-Q5": [
+  "Organisation of Data"
+ ],
+ "2022-Q6": [
+  "Database Systems",
+  "Organisation of Data"
+ ],
+ "2022-Q7": [
+  "Algorithms & Programs",
+  "Data Structures"
+ ],
+ "2022-Q8": [
+  "The Operating System"
+ ],
+ "2022-Q9": [
+  "Logical Operations"
+ ],
+ "2022-Q10": [
+  "Principles of Programming"
+ ],
+ "2022-Q11": [
+  "Principles of Programming"
+ ],
+ "2022-Q12": [
+  "Data Security & Integrity"
+ ],
+ "2022-Q13": [
+  "Economic, Moral & Legal"
+ ],
+ "2023-Q1": [
+  "Data Representation"
+ ],
+ "2023-Q2": [
+  "Hardware & Communication"
+ ],
+ "2023-Q3": [
+  "Logical Operations"
+ ],
+ "2023-Q4": [
+  "Hardware & Communication"
+ ],
+ "2023-Q5": [
+  "Data Transmission"
+ ],
+ "2023-Q6": [
+  "Data Transmission"
+ ],
+ "2023-Q7": [
+  "Algorithms & Programs"
+ ],
+ "2023-Q8": [
+  "Logical Operations"
+ ],
+ "2023-Q9": [
+  "Algorithms & Programs"
+ ],
+ "2023-Q10": [
+  "Data Representation"
+ ],
+ "2023-Q11": [
+  "Data Structures",
+  "Database Systems"
+ ],
+ "2023-Q12": [
+  "Organisation of Data"
+ ],
+ "2023-Q13": [
+  "Systems Analysis"
+ ],
+ "2023-Q14": [
+  "Data Representation"
+ ],
+ "2024-Q1": [
+  "Logical Operations"
+ ],
+ "2024-Q2": [
+  "Data Transmission"
+ ],
+ "2024-Q3": [
+  "Logical Operations"
+ ],
+ "2024-Q4": [
+  "Data Representation"
+ ],
+ "2024-Q5": [
+  "Algorithms & Programs"
+ ],
+ "2024-Q6": [
+  "Organisation of Data"
+ ],
+ "2024-Q7": [
+  "Organisation of Data"
+ ],
+ "2024-Q8": [
+  "Data Security & Integrity"
+ ],
+ "2024-Q9": [
+  "Principles of Programming"
+ ],
+ "2024-Q10": [
+  "Principles of Programming"
+ ],
+ "2024-Q11": [
+  "Systems Analysis"
+ ],
+ "2024-Q12": [
+  "Software Engineering (IDE)"
+ ],
+ "2024-Q13": [
+  "Program Construction"
+ ],
+ "2024-Q14": [
+  "The Operating System"
+ ],
+ "2025-Q1": [
+  "Hardware & Communication"
+ ],
+ "2025-Q2": [
+  "Logical Operations"
+ ],
+ "2025-Q3": [
+  "Data Transmission"
+ ],
+ "2025-Q4": [
+  "Data Representation"
+ ],
+ "2025-Q5": [
+  "Logical Operations"
+ ],
+ "2025-Q6": [
+  "Organisation of Data",
+  "The Operating System",
+  "Database Systems"
+ ],
+ "2025-Q7": [
+  "The Operating System"
+ ],
+ "2025-Q8": [
+  "Principles of Programming"
+ ],
+ "2025-Q9": [
+  "Algorithms & Programs"
+ ],
+ "2025-Q10": [
+  "Systems Analysis"
+ ],
+ "2025-Q11": [
+  "Software Engineering (IDE)"
+ ],
+ "2025-Q12": [
+  "Program Construction"
+ ]
+}

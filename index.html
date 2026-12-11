@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WJEC Computer Science Exam Bank</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <h1>WJEC Computer Science <span>Exam Bank</span></h1>
+    <nav class="units" aria-label="Units">
+      <button class="unit-btn active" data-unit="unit1">AS Unit 1</button>
+      <a class="unit-btn" href="legacy/Unit3_Revision_Hub_Analysis_Checklist_Confidence.html">A2 Unit 3</a>
+      <a class="unit-btn" href="legacy/Unit4_Revision_Hub.html">A2 Unit 4</a>
+    </nav>
+  </div>
+</header>
 
+<main class="wrap">
+  <section class="intro">
+    <h2 id="unit-title">AS Unit 1: Fundamentals of Computer Science</h2>
+    <p>Every past paper question from 2016 to 2025, shown exactly as it appears on the WJEC paper, with the official WJEC mark scheme. Answer spaces have been removed.</p>
+  </section>
+
+  <section class="filters" aria-label="Filters">
+    <label>Topic
+      <select id="f-topic"><option value="">All topics</option></select>
+    </label>
+    <label>Year
+      <select id="f-year"><option value="">All years</option></select>
+    </label>
+    <label class="grow">Search
+      <input id="f-search" type="search" placeholder="e.g. binary search, TCP/IP, two's complement">
+    </label>
+    <button id="random-btn" class="btn ghost" type="button">Random question</button>
+  </section>
+  <p id="count" class="count" aria-live="polite"></p>
+
+  <div id="list" class="list"></div>
+</main>
+
+<footer class="wrap foot">
+  Questions and mark schemes © WJEC CBAC Ltd. For revision use by students.
+</footer>
+
+<template id="card-tpl">
+  <article class="card">
+    <header class="card-head">
+      <span class="qid"></span>
+      <span class="marks"></span>
+      <span class="tags"></span>
+    </header>
+    <img class="q-img" loading="lazy" alt="">
+    <div class="actions">
+      <button class="btn ms-btn" type="button">Show mark scheme</button>
+      <button class="btn ghost mark-btn" type="button">Mark my answer</button>
+    </div>
+    <div class="ms" hidden>
+      <p class="note">Official WJEC mark scheme</p>
+      <img class="ms-img" loading="lazy" alt="">
+    </div>
+    <div class="marker" hidden>
+      <p class="note">Write your answer below, then copy the marking prompt and paste it into Claude, ChatGPT or another AI assistant. If you answered on paper, take a photo, attach it in the AI chat and leave the box empty.</p>
+      <textarea rows="7" placeholder="Type your answer here, labelling each part, e.g. (a) ... (b) ..."></textarea>
+      <div class="actions">
+        <button class="btn copy-btn" type="button">Copy marking prompt</button>
+        <span class="copied" aria-live="polite"></span>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="data/unit1.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
