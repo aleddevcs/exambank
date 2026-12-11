@@ -1,27 +1,63 @@
 (function () {
   "use strict";
 
+  /*
+   * Deep links (for the revision site and anywhere else):
+   *   index.html?unit=1                      a unit
+   *   index.html?unit=1&topic=9              a specification topic in that unit
+   *   index.html?unit=3&year=2019            one paper
+   *   index.html?unit=1&q=binary+search      a search
+   *   index.html?unit=4&id=2019-Q5           jump to one question
+   * The address bar keeps up with the filters, so any view can be copied and shared.
+   */
   var UNITS = {
-    unit1: { name: "WJEC AS Computer Science Unit 1 (Fundamentals of Computer Science)" }
+    "1": { key: "unit1", label: "AS Unit 1", title: "AS Unit 1: Fundamentals of Computer Science",
+           name: "WJEC AS Computer Science Unit 1 (Fundamentals of Computer Science)" },
+    "3": { key: "unit3", label: "A2 Unit 3", title: "A2 Unit 3: Programming and System Development",
+           name: "WJEC A level Computer Science Unit 3 (Programming and System Development)" },
+    "4": { key: "unit4", label: "A2 Unit 4", title: "A2 Unit 4: Computer Architecture, Data, Communication and Applications",
+           name: "WJEC A level Computer Science Unit 4 (Computer Architecture, Data, Communication and Applications)" }
   };
-  var unit = "unit1";
-  var questions = (window.EXAM_DATA && window.EXAM_DATA[unit]) || [];
+  var DATA = window.EXAM_DATA || {};
 
   var el = function (id) { return document.getElementById(id); };
   var fTopic = el("f-topic"), fYear = el("f-year"), fSearch = el("f-search");
   var list = el("list"), count = el("count"), tpl = el("card-tpl");
+  var unit = "1", questions = [];
+  var topicNum = function (t) { return parseInt(t, 10) || 0; };   // topics are "N. Name" from the spec
 
-  // ---- filters
-  var topics = {}, years = {};
-  questions.forEach(function (q) {
-    years[q.year] = true;
-    q.topics.forEach(function (t) { topics[t] = (topics[t] || 0) + 1; });
-  });
-  var num = function (t) { return parseInt(t, 10) || 0; };   // topics are "N. Name" from the spec
-  Object.keys(topics).sort(function (a, b) { return num(a) - num(b); }).forEach(function (t) {
-    fTopic.add(new Option(t + " (" + topics[t] + ")", t));
-  });
-  Object.keys(years).sort().forEach(function (y) { fYear.add(new Option(y, y)); });
+  // ---- unit switching
+  function setUnit(u) {
+    unit = UNITS[u] ? u : "1";
+    questions = DATA[UNITS[unit].key] || [];
+    document.querySelectorAll(".unit-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-unit") === unit);
+      b.setAttribute("aria-pressed", b.getAttribute("data-unit") === unit ? "true" : "false");
+    });
+    var years = {}, topics = {};
+    questions.forEach(function (q) {
+      years[q.year] = true;
+      q.topics.forEach(function (t) { topics[t] = (topics[t] || 0) + 1; });
+    });
+    var ys = Object.keys(years).sort();
+    el("unit-title").textContent = UNITS[unit].title;
+    el("unit-intro").textContent = "Every past paper question from " + ys[0] + " to " + ys[ys.length - 1] +
+      ", shown exactly as it appears on the WJEC paper, with the official WJEC mark scheme. Answer spaces have been removed.";
+    document.title = UNITS[unit].label + " · WJEC Computer Science Exam Bank";
+
+    fTopic.length = 1; fYear.length = 1;
+    Object.keys(topics).sort(function (a, b) { return topicNum(a) - topicNum(b); }).forEach(function (t) {
+      fTopic.add(new Option(t + " (" + topics[t] + ")", t));
+    });
+    ys.forEach(function (y) { fYear.add(new Option(y, y)); });
+  }
+
+  function topicByNumber(n) {
+    for (var i = 1; i < fTopic.options.length; i++) {
+      if (topicNum(fTopic.options[i].value) === n) return fTopic.options[i].value;
+    }
+    return "";
+  }
 
   function matches(q) {
     if (fTopic.value && q.topics.indexOf(fTopic.value) < 0) return false;
@@ -31,18 +67,50 @@
     return true;
   }
 
+  // ---- address bar
+  function writeUrl(id) {
+    var p = new URLSearchParams();
+    p.set("unit", unit);
+    if (fTopic.value) p.set("topic", topicNum(fTopic.value));
+    if (fYear.value) p.set("year", fYear.value);
+    if (fSearch.value.trim()) p.set("q", fSearch.value.trim());
+    if (id) p.set("id", id);
+    history.replaceState(null, "", "?" + p.toString());
+  }
+
+  function readUrl() {
+    var p = new URLSearchParams(location.search);
+    setUnit(p.get("unit") || "1");
+    fTopic.value = p.get("topic") ? topicByNumber(parseInt(p.get("topic"), 10)) : "";
+    fYear.value = fYear.querySelector('option[value="' + (p.get("year") || "") + '"]') ? (p.get("year") || "") : "";
+    fSearch.value = p.get("q") || "";
+    render();
+    var id = p.get("id");
+    if (id && document.getElementById(id)) {
+      var node = document.getElementById(id);
+      node.scrollIntoView({ block: "start" });
+      flash(node);
+    }
+  }
+
   // ---- cards
   function card(q) {
     var node = tpl.content.firstElementChild.cloneNode(true);
     node.id = q.id;
-    node.querySelector(".qid").textContent = q.year + " Question " + q.q;
+    var qid = node.querySelector(".qid");
+    qid.textContent = q.year + " Question " + q.q;
+    qid.title = "Copy a link to this question";
+    qid.onclick = function () {
+      writeUrl(q.id);
+      copy(location.href);
+    };
     node.querySelector(".marks").textContent = q.marks + (q.marks === 1 ? " mark" : " marks");
     var tags = node.querySelector(".tags");
     q.topics.forEach(function (t) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "tag"; b.textContent = t;
-      b.title = "Show all " + t + " questions";
-      b.onclick = function () { fTopic.value = t; render(); window.scrollTo(0, 0); };
+      b.title = "Show all questions on " + t.replace(/^\d+\.\s*/, "");
+      b.onclick = function () { fTopic.value = t; update(); window.scrollTo(0, 0); };
       tags.appendChild(b);
     });
     var img = node.querySelector(".q-img");
@@ -87,6 +155,8 @@
     count.textContent = shown.length + " question" + (shown.length === 1 ? "" : "s") + ", " + marks + " marks";
   }
 
+  function update() { render(); writeUrl(); }
+
   // ---- AI marking prompt
   function markingPrompt(q, answer) {
     return [
@@ -128,6 +198,11 @@
     return ok;
   }
 
+  function flash(node) {
+    node.classList.add("flash");
+    setTimeout(function () { node.classList.remove("flash"); }, 1500);
+  }
+
   // ---- random question
   el("random-btn").onclick = function () {
     var pool = questions.filter(matches);
@@ -135,12 +210,18 @@
     var q = pool[Math.floor(Math.random() * pool.length)];
     var node = document.getElementById(q.id);
     node.scrollIntoView({ behavior: "smooth", block: "start" });
-    node.classList.add("flash");
-    setTimeout(function () { node.classList.remove("flash"); }, 1500);
+    flash(node);
   };
 
-  [fTopic, fYear].forEach(function (s) { s.onchange = render; });
+  document.querySelectorAll(".unit-btn").forEach(function (b) {
+    b.onclick = function () {
+      setUnit(b.getAttribute("data-unit"));
+      fSearch.value = "";
+      update();
+    };
+  });
+  [fTopic, fYear].forEach(function (s) { s.onchange = update; });
   var timer;
-  fSearch.oninput = function () { clearTimeout(timer); timer = setTimeout(render, 150); };
-  render();
+  fSearch.oninput = function () { clearTimeout(timer); timer = setTimeout(update, 150); };
+  readUrl();
 })();

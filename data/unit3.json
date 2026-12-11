@@ -1,0 +1,1177 @@
+[
+ {
+  "id": "2017-Q1",
+  "year": 2017,
+  "q": 1,
+  "marks": 6,
+  "topics": [
+   "6. System design"
+  ],
+  "text": "1. Two human computer interfaces (HCI) are voice input and touch screen.\n\n(a) Give two benefits of using a touch screen interface on a mobile device. [2]\n\n(b) Describe the difficulties in creating a natural language interface for voice input. [4]",
+  "img": "images/unit3/2017/q01.webp",
+  "msImg": "images/unit3/2017/ms01.webp",
+  "msText": "1(a) Any one of the following up to a maximum of two: 2 2a 2\n\nTwo benefits of using a touch screen human computer Interface are:\n No need for another pointing device such as a stylus\n Can pinch and expand to scale images/text\n Screen can be used for input as well as output so device can be small\n Intuitive, so easy for beginners to learn to use\n Limits number of peripherals needed\n\n1(b) Any one of the following up to a maximum of four: 4 1b 4\n\nDifficulties creating a natural language interface include difficult to recognise:\n\n two words that sound the same such as ‘two’ and ‘to’\n user’s voice changes due to a cold or sore throat or other impediment\n colloquialisms or local dialect\n speech where there is background noise\n proper nouns that might not be in dictionary\n strong accents\n words from other languages in common use such as ‘sacré bleu’ in English"
+ },
+ {
+  "id": "2017-Q2",
+  "year": 2017,
+  "q": 2,
+  "marks": 3,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "2. Explain the terms object, class and method in object-oriented programming. [3]",
+  "img": "images/unit3/2017/q02.webp",
+  "msImg": "images/unit3/2017/ms02.webp",
+  "msText": "2 The term ‘class’ refers to the written code which is used to define a template for an 1 1b 3\nobject\nAn object is an instance of a class (an actual thing created using the template) 1 1b\nMethods are actions (behaviours) that an object can perform or can be performed on 1 1b\nthe object"
+ },
+ {
+  "id": "2017-Q3",
+  "year": 2017,
+  "q": 3,
+  "marks": 7,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "3. (a) Draw a truth table to show the value of P for all possible values of A, B and C for the\nfollowing Boolean expression:\n\nP = Ā . B + C [4]\n\n(b) Using the data in the 8 bit register below, design a mask and use it to demonstrate how a\nlogical operation can be used to extract the least significant 4 bits. [3]\n\nBit number 7 6 5 4 3 2 1 0\n\nRegister contents 1 1 1 0 0 0 1 1",
+  "img": "images/unit3/2017/q03.webp",
+  "msImg": "images/unit3/2017/ms03.webp",
+  "msText": "3(a) 4\n\nA B C Ā Ā.B P\n\n0 0 0 1 0 0\n0 0 1 1 0 1\n0 1 0 1 1 1\n0 1 1 1 1 1\n1 0 0 0 0 0\n1 0 1 0 0 1\n1 1 0 0 0 0\n1 1 1 0 0 1\n\nMarking\none mark for all possible values of A, B and C correct 1 2a\none mark for each correct column if column P correct award full marks 3 2a\n\n3(b) 3\nBit number 7 6 5 4 3 2 1 0\nRegister contents 1 1 1 0 0 0 1 1\nMask 0 0 0 0 1 1 1 1\nResult 0 0 0 0 0 0 1 1\n1\nMarking 1\nCorrect mask – one mark 1 2a\nIdentify AND operation – one mark 2a\nproduce correct result – one mark 2a"
+ },
+ {
+  "id": "2017-Q4",
+  "year": 2017,
+  "q": 4,
+  "marks": 16,
+  "topics": [
+   "8. Program construction"
+  ],
+  "text": "4. (a) Describe the processes carried out during the lexical, syntax and semantic analyses\nstages of compilation. [6]\n\n(b) Describe one advantage of using a programming language that requires compiling\ncompared with a programming language that requires interpreting. [2]\n\n(c) Describe two advantages of using a programming language that requires interpreting\ncompared with a programming language that requires compiling. [4]\n\n(d) State the purpose of an assembler. Describe the difference between the source code of\nan assembler and the source code of a compiler. [4]",
+  "img": "images/unit3/2017/q04.webp",
+  "msImg": "images/unit3/2017/ms04.webp",
+  "msText": "4(a) One mark for each point up to a maximum of 6. Must address all three sections to 6 1b 6\ngain maximum marks, otherwise maximum of 5.\n\nLexical analysis\n Comments and unneeded spaces are removed\n Keywords, constants and identifiers are replaced by 'tokens'\n A symbol table is created which holds the addresses of variables, labels and\nsubroutines\n\nSyntax analysis\n Tokens are checked to see if they match the spelling and grammar expected, using\nstandard language definitions. This is done by parsing each token to determine if it\nuses the correct syntax for the programming language.\n If syntax errors are found, error messages are produced\n\nSemantic analysis\n Variables are checked to ensure that they have been properly declared and used\n Variables are checked to ensure they are of the correct data type, e.g. real values\nare not being assigned to integers\n Operations are checked to ensure that they are legal for the type of variable being\nused e.g. you would not try to store the result of a division operation as an integer\n\n4(b) One mark for each of the following up to a maximum of two: 2\n\nAdvantage of using a language that requires compiling compared with a language that\nrequires interpreting are: 1 1b\nOnce compiled the program will run quickly / the object code will be efficient 1 1b\nbecause the compiler will translate directly to the native code of the specific machine /\noptimise the code for the target hardware.\nProtection of intellectual property 1 1b\n\n4(c) Two advantages for a program developer of using a language that requires 4\ninterpreting compared with language that requires compiling are:\nDebugging can be easier as interpreter will stop translation at the point where the 1 1b\nerror occurred and highlight the error for the programmer to deal with. 1 1b\n\nCode is more portable as it is not machine dependent and will run on different 1 1b\nhardware or in a browser (java script) 1 1b\nFor security when downloading code from the Internet so it can be checked before\ninterpreting on the local machine (2 marks)\n\n4(d) The purpose of an assembler is to translate assembly language into machine 1 1a 4\n(executable) code\n\nAn assembler’s source code is low level code, compliers translate high level source 1 1b\ncode.\n\nAn assembly instruction which will translate to one machine code instruction, whereas 2 1b\nsingle lines of high level code compile to many machine code instructions."
+ },
+ {
+  "id": "2017-Q5",
+  "year": 2017,
+  "q": 5,
+  "marks": 8,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "5. (a) Using the laws of Boolean algebra and De Morgan’s theorem simplify the following\nBoolean expression:\n\nA . (A . B) [4]\n\n(b) Simplify the following Boolean expression:\n\nA . B + A . (B + C) + B . (B + C) [4]",
+  "img": "images/unit3/2017/q05.webp",
+  "msImg": "images/unit3/2017/ms05.webp",
+  "msText": "5(a) One possible solution is: 4 2a 4\n\nA . (A . B)\n\nA . (A . B) use de Morgan´s Theorem on (A . B)  A + B\n\nA.(A + B) use distributive law  A.A + A.B\n\nA.A + A.B use A.A = 0  0 + A.B\n\n0 + A.B use 0 + A = A  A.B\n\nA.B\n\nMarking\nCorrectly applying rules/identities to arrive at correct answer – 4 marks\nCorrectly applying rules/identities but arriving at incorrect answer then one mark per\ncorrect rules/identity applied – max 3 marks\n\nNOTE\nCandidate must use De Morgan's law, however may use more or fewer rules and\ncorrectly arrive at the answer – award full marks\n5(b) One possible solution is: 4 2a 4\n\nA.B + A.(B + C) + B.(B + C)\nA.B + A.C + B.B + B.C\nA.B + A.C + B + B.C\nA.B + A.C + B\nA.C + B\n\nNOTE\nCandidate may use more or fewer rules and correctly arrive at the answer – award full\nmarks"
+ },
+ {
+  "id": "2017-Q6",
+  "year": 2017,
+  "q": 6,
+  "marks": 9,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "6. Write a bubble sort algorithm, using pseudo-code, to sort an array of integers into ascending\norder. [9]",
+  "img": "images/unit3/2017/q06.webp",
+  "msImg": "images/unit3/2017/ms06.webp",
+  "msText": "6 Indicative Content 9\n1 Start Procedure SortMyArray\n2 n is integer\n3 temp is integer\n4 swapped is boolean\n5\n6 set n = length(myArray){returns the length of myArray}\n7 repeat\n8 set swapped = FALSE\n9 for i = 0 to (n – 1)\n10 if myArray[i] <= myArray[i + 1] then\n11 temp = myArray[i + 1]\n12 myArray[i + 1] = myArray[i]\n13 myArray[i] = temp\n14 swapped = TRUE\n15 end if\n16 end for\n17 until (swapped = FALSE)\n18\n19 End Procedure\n\nMarking\nInitialise n 1 3b\nTerminating outer loop with n = 0 1 3b\nUse of an inner loop 1 3b\nInitialising swapped 1 3b\nCorrect number of iterations for inner loop (reducing in size by one after each pass) 1 3b\nComparing on of consecutive array elements 1 3b\nMove to temp 1 3b\nSwap array elements 1 3b\nUpdating swapped 1 3b\n\nNOTE this algorithm swaps largest element with last in array but it could have\nswapped smallest with first element\n\nNOTE\nA flowchart clearly showing all the marking points above is acceptable.\nA programming language clearly showing all the marking points above is acceptable."
+ },
+ {
+  "id": "2017-Q7",
+  "year": 2017,
+  "q": 7,
+  "marks": 8,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "7. The name of a constant in a certain computer language must either be a single uppercase letter,\nor a single uppercase letter followed by one or more uppercase letters or digits.\n\n(a) Produce an appropriate syntax diagram to define a constant in this language. [4]\n\n(b) Produce an appropriate Backus-Naur Form (BNF) definition for a constant in this\nlanguage. [4]",
+  "img": "images/unit3/2017/q07.webp",
+  "msImg": "images/unit3/2017/ms07.webp",
+  "msText": "7(a) Constant 4 2b 4\n\nDigit\n\nUppercase Uppercase\nLetter Letter\n\nMarking\nOne mark for compulsory uppercase letter\nOne mark for optional uppercase letter or digit\nOne mark for null (skip) arrow\nOne mark for repeating uppercase letter or digit (must have arrow)\n\n7(b) <uppercase letter> ::= A|B|C . . . Y|Z 1 2b 4\n<digit> ::= 0|1|2 . . . 8|9 1 2b\n\n<string> ::= Null | <uppercase letter> | <digit> |< uppercase letter> < string > | 1 2b\n<digit><string>\n\n<constant> ::= <uppercase letter> <string> 1 2b\n\nMarking: one mark for recursion:\nsame item Left and Right are needed\n\nCannot gain full marks unless completely correct\nAnswer not correct if BNF notation used incorrectly\nAlternative correct solutions will be accepted"
+ },
+ {
+  "id": "2017-Q8",
+  "year": 2017,
+  "q": 8,
+  "marks": 4,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "8. Below is part of an algorithm that initialises a two dimensional array named GRID of size N x N\nwith zeros.\n\nfor i = 0 to N – 1\nfor j = 0 to N – 1\nGRID(i,j) = 0\nnext j\nnext i\n\nEvaluate the efficiency of the algorithm and, using Big O notation, determine the growth rate for\nthe time performance. [4]",
+  "img": "images/unit3/2017/q08.webp",
+  "msImg": "images/unit3/2017/ms08.webp",
+  "msText": "8 4\nThe assignment appears in the j loop and the j loop will execute N * N times = N2\n\nAs N gets very big then N2 gets bigger far quicker\n\nTherefore the number of assignments will tend to N2 as N  ∞\n\nThe order of the algorithm for time efficiency is said to be O(N2)\n\nMarking:\n1 mark for identifying i loop will execute n times 1 3c\n1 mark for identifying j loop will execute N2 operations / N2 times 1 3c\n1 mark for correct number of calculations N2 + N 1 3c\n1 mark for determining that the order will be dominated by N+N2 as N gets very big 1 3c\ngiving O(N2) for the algorithm"
+ },
+ {
+  "id": "2017-Q9",
+  "year": 2017,
+  "q": 9,
+  "marks": 6,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "9. (a) Define the term algorithm. Other than pseudo-code, state one method of expressing an\nalgorithm. [2]\n\n(b) Describe the main characteristics of a recursive algorithm. [2]\n\n(c) Describe two disadvantages of using a recursive algorithm. [2]",
+  "img": "images/unit3/2017/q09.webp",
+  "msImg": "images/unit3/2017/ms09.webp",
+  "msText": "9(a) An algorithm is an (unambiguous) set of instructions to solve a problem 1 1a 2\nAn alternative method to pseudo code of expressing an algorithm is a flowchart / 1 1a\nstructured English\n\n9(b) A recursive algorithm is one which calls itself (with a parameter which changes) 1 1a 2\nand\nIt must have a terminating condition (base case) to stop the calls 1 1a\n\n9(c) One mark for each of the following up to a maximum of two: 2\nMemory overheads of stack use with many recursive procedural calls\nDifficult to program / dry run/debug if there is a fault 1 1b\nStack overflow 1 1b\nInfinite loop 1 1b\n1 1b"
+ },
+ {
+  "id": "2017-Q10",
+  "year": 2017,
+  "q": 10,
+  "marks": 3,
+  "topics": [
+   "6. System design"
+  ],
+  "text": "10. A software company carries out a design review as part of its quality control procedures.\n\nIdentify three tasks that would be carried out during a design review. [3]",
+  "img": "images/unit3/2017/q10.webp",
+  "msImg": "images/unit3/2017/ms10.webp",
+  "msText": "10 Design review tasks: 3\nChecking the correspondence between the actual design and its specification / 1 1b\nuser requirements / objectives / safety issues\nConfirming that the most appropriate techniques have been used 1 1b\nConfirming the HCI is appropriate for the application 1 1b"
+ },
+ {
+  "id": "2017-Q11",
+  "year": 2017,
+  "q": 11,
+  "marks": 14,
+  "topics": [
+   "1. Data structures",
+   "3. Algorithms and programs"
+  ],
+  "text": "11. A linked list can be ordered or unordered.\n\n(a) Explain the difference between searching for an item in an ordered list compared with\nsearching an unordered list. [2]\n\n(b) The table below includes an unordered list of names.\n\nIndex Data Next Pointer (1) Next Pointer (2) Next Pointer (3)\n0 Smith\n1 Jones\n2 Ahmed\n3 Lewis\n4 Thomas\n5 Brown\n6\n7\n8\n9\n\n(i) Copy the table and complete the Next Pointer (1) column to link the list in ascending\nalphabetical order. [3]\n\n(ii) Add Murphy and Collins to the linked list and complete the Next Pointer (2)\ncolumn. [4]\n\n(iii) Complete the Next Pointer (3) column to delete Smith. [2]\n\n(c) Draw a representation of a binary tree using the data items from question 11(b) as key\nvalues. [3]",
+  "img": "images/unit3/2017/q11.webp",
+  "msImg": "images/unit3/2017/ms11.webp",
+  "msText": "11(a) One mark for each of the following up to a maximum of two: 2\n\nWhen searching an ordered list the search can be terminated when an item 1 1b\ngreater than the search value (or less than) is reached\n\nWhen searching an unordered list the search cannot be terminated until the last 1 1b\nitem has been reached.\n\nFor an ordered list a binary search can be used. 1 1b\n11(b)(i) 3\n\n1 2b\n1 2b\n1 2b\n\nStart pointer – one mark\nEnd pointer – one mark\nAll pointers correct – one mark\n11(b)(ii) 4\n\nMurphy in location 6 and Collins in location 7 – one mark 1 2b\nMurphy pointer points at 0 – 1 mark 1 2b\nBrown pointer changed to point at 7 – one mark 1 2b\nCollins pointer points at 1 – one mark 1 2b\n\n11(b)(iii) 2\n\nMarking\nMurphy pointer changed to point at 4 instead of 0 – one mark 1 2b\nSmith retained in the original list – 1 mark 1 2b\n\n11(c) 3\n\nCorrect root node\n1 2b Correct level 1 and correct level 2\n1 2b Correct level 3\n1 2b"
+ },
+ {
+  "id": "2017-Q12",
+  "year": 2017,
+  "q": 12,
+  "marks": 6,
+  "topics": [
+   "7. Software engineering"
+  ],
+  "text": "12. A debugging tool of an Integrated Development Environment (IDE) enables stepping, break\npoints and variable watches.\n\nDescribe the use of stepping, break points and variable watches in the debugging of programs.\n[6]",
+  "img": "images/unit3/2017/q12.webp",
+  "msImg": "images/unit3/2017/ms12.webp",
+  "msText": "12 Stepping. Execution of code one line at a time. 1 1b 6\nAllows the programmer to examine each line of code in isolation to check that it 1 1b\nis behaving as intended.\n\nBreak points. A special marker that pauses execution of code at a preset\nposition. Whilst paused the programmer inspects the test environment\n1 1b (registers, memory, files etc) to check that the program is functioning correctly.\n1 1b\n\nVariable watch. Used to view values in global and local variables as the code is\nexecuted in debug mode. 1 1b\nCan be set to continually inspect variables which will be updated as the code is\nstepped through. 1 1b"
+ },
+ {
+  "id": "2017-Q13",
+  "year": 2017,
+  "q": 13,
+  "marks": 10,
+  "topics": [
+   "4. Principles of programming",
+   "5. Systems analysis"
+  ],
+  "text": "13. Compare the Waterfall and Agile approaches to systems analysis and discuss suitable\nprogramming paradigms for each approach. [10]",
+  "img": "images/unit3/2017/q13.webp",
+  "msImg": "images/unit3/2017/ms13.webp",
+  "msText": "13 Indicative content 1b 10\n\nThe Waterfall approach\n Sequential design process, in which various developers draft up all of the\nrequirements for a system up front\n By having all the requirements beforehand, everyone knows exactly what’s\nneeded\n Client knows what to expect, including time frame, size, and cost of the project,\nand they know exactly what their product will do\n If employees leave or join the development team, the strong documentation\nallows bringing new people up to speed quickly\n Because the process is sequential, once a stage of development has been\ncompleted, you can’t go back to a previous stage to make changes\n If the initial requirements of the project are faulty in any way, the project is\nalmost guaranteed to fail\n The product is only tested once it is completed and if bugs were made early on,\na large amount of code will be affected\n If the client’s needs change as the project goes on, the project will take\nlonger than predicted\n\nThe Agile approach\n Incremental approach to development, in which developers start off with a\nsimple project design instead of a huge document, and work on small modules\nat a time\n It can be hard to employ new people into a team when you have less of a\nclearly defined structural process\n It can be difficult to predict when the project will be completed, or how much\nit will ultimately cost\n Changes can be made after the initial planning phase, and as the client makes\nchanges the program can be re- written\n Testing is done as the product is developed, ensuring that bugs are found\nearlier in the process\n A smaller team can work on the product because you are removing the\nupper layers of project managers\n There can be a closer relationship between the customer and the developer\n When the end goal of the product is not clearly defined, Agile development is\nthe most suitable approach\n Sprints of work on the project are done and priorities of the project are\ndiscussed, evaluated, and tested Then, a simple product is released to the\nconsumer and they are now able to use it and provide feedback\n\nWhich different programming paradigms would be suitable for each approach\n Procedural languages are suitable for both the Agile and Waterfall approach\n Scripting Languages are suitable for both the Agile and Waterfall approach\n Non-Procedural languages would be suitable for the Waterfall approach but\nsome might not work as well with the Agile approach\n Non-procedural programming languages require programmers to specify rules\nand facts which is more suitable for Waterfall\n Object Orientated languages are suitable for both the Agile and Waterfall\napproach\n Visual languages would be more suitable for Agile\n 4th Generation languages are suitable for both the Agile and Waterfall\napproach\nBand AO1b - Max 10 marks\n\n3 8 - 10 marks\n\nThe candidate has:\n written an extended response that has a sustained line of reasoning which\nis coherent, relevant, and logically structured\n shown clear understanding of the requirements of the question and a clear\nknowledge of the topics as specified in the indicative content. Clear knowledge\nis defined as responses that provide relevant detailed points of the implications\nof agile and waterfall approaches and suitable paradigms, which relate to an\nextensive amount of the indicative content.\n addressed the question appropriately with minimal repetition and no irrelevant\nmaterial\n has presented a balanced discussion and justified their answer with examples\n effectively drawn together different areas of knowledge, skills and\nunderstanding from all relevant areas across the course of study\n used appropriate technical terminology confidently and accurately.\n\n2 4 - 7 marks\n\nThe candidate has:\n written a response that has an adequate line of reasoning with elements of\ncoherence, relevance, and logical structure\n shown adequate understanding of the requirements of the question and a\nsatisfactory knowledge of the topics as specified in the indicative content.\nSatisfactory knowledge is defined as responses that provide relevant points of\nthe implications of agile and waterfall approaches and suitable paradigms,\nwhich relate to the indicative content.\n presented a discussion with limited examples\n drawn together different areas of knowledge, skills and understanding from a\nnumber of areas across the course of study\n used appropriate technical terminology.\n\n1 1- 3 marks\n\nThe candidate has:\n written a response that that lacks sufficient reasoning and structure\n produced a discussion which is not well developed\n attempted to address the question but has demonstrated superficial\nknowledge of the topics specified in the indicative content. Superficial\nknowledge is defined as responses that provide limited relevant points of the\nimplications of agile and waterfall approaches or suitable paradigms which\nrelate to a limited amount the indicative content.\n used limited technical terminology.\n\n0 Response not credit worthy or not attempted.\n\n1500U30 WJEC GCE A Level Computer Science Unit 3 NEW MS Summer 2017/JF"
+ },
+ {
+  "id": "2018-Q1",
+  "year": 2018,
+  "q": 1,
+  "marks": 8,
+  "topics": [
+   "1. Data structures"
+  ],
+  "text": "1. A binary tree structure is designed to contain strings and uses the following rules:\n\n• The left pointer indicates the condition “earlier or at the same position in the alphabet”\n\n• The right pointer indicates the condition “later in the alphabet”\n\n(a) Construct a binary tree using these rules and the data entered in the following order:\nGoat, Duck, Fox, Bear, Ant, Cat, Leopard, Owl, Mayfly, Insect, Jaguar, Emu.\n\nYou may use the initial letters if you wish. [2]\n\n(b) Carry out a pre-order traversal of the tree and give one use of pre-order traversals. [2]\n\n(c) Carry out an in-order traversal of the tree and give one use of in-order traversals. [2]\n\n(d) Carry out a post-order traversal of the tree and give one use of post-order traversals. [2]",
+  "img": "images/unit3/2018/q01.webp",
+  "msImg": "images/unit3/2018/ms01.webp",
+  "msText": "1a 2\n\nAward 1 mark root node\n1 2a\nAward 1 mark correct structure 1 2b\n1b G D B A C F E L I J O M 1 2a 2\n\nOne mark for each of the following up to a maximum of two 1 1b\n\nClone a tree\nCount the number of leaves\nConvert expression tree to prefix notation\n\n1c A B C D E F G I J L M O 1 2a 2\n\nSort/search a binary tree 1 1b\nAccept traversing alphabetically\n1d A C B E F D J I M O L G 1 2a 2\n\nOne mark for each of the following up to a maximum of two 1 1b\n\nDeleting / Undo a binary tree\nStack-based programming\nConvert postfix notation to expression tree"
+ },
+ {
+  "id": "2018-Q2",
+  "year": 2018,
+  "q": 2,
+  "marks": 8,
+  "topics": [
+   "6. System design"
+  ],
+  "text": "2. The evaluation of a computer based solution should consider system functionality and system\nperformance.\n\n(a) Identify a criterion for the evaluation of the functionality of a system and a criterion for the\nevaluation of the performance of a system. [2]\n\n(b) Developments in human-computer interaction include natural, immersive and experiential\ninterfaces.\n\nDescribe, giving examples, the main characteristics of natural and immersive human\ncomputer interfaces. [6]",
+  "img": "images/unit3/2018/q02.webp",
+  "msImg": "images/unit3/2018/ms02.webp",
+  "msText": "2a Functionality – the system must produce correct results for a 1 1b 2\ngiven set of inputs.\n\nPerformance – the system must produce results within an\n1 1b acceptable timeframe.\n\n2b A natural user interface uses relies on intuitive actions related to 1 1a 6\nnatural, everyday human behavior.\n\nOne mark for each of the following examples up to a maximum\n1b of two marks\nExamples include: 1b\n Touch screens, where uses touch or tap graphic icons.\n Gesture recognition systems which track and translate user 1\nmovements into instructions. 1\n Speech recognition systems that identify spoken words and\nphrases and convert them into instructions.\n\n1a An immersive interface places one or more of the user’s sense\ninto a computer generated virtual environment.\n\nOne mark for each of the following examples up to a maximum 1\nof two marks 1b\n1b\nExamples include:\n Virtual reality headsets or HMDs (head mounted displays)\nwhich receive video from a computer, possibly with head\ntracking (up and down movement).\n Binaural or 3D earphones to filter out natural sound and 1\nreplace with a chosen selected audio. 1\n Force feedback and touch controls provide sensation of\nusing hands within a virtual environment."
+ },
+ {
+  "id": "2018-Q3",
+  "year": 2018,
+  "q": 3,
+  "marks": 3,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "3. Use a truth table to prove De Morgan’s Law A + B = A . B. [3]",
+  "img": "images/unit3/2018/q03.webp",
+  "msImg": "images/unit3/2018/ms03.webp",
+  "msText": "3 3\n\n1 mark for correct column A + B 1 2a\n1 mark for correct column 𝐀̅ and column 𝐁̅1 mark for correct 1 2a\ncolumn 𝐀̅ . 𝐁̅ 1 2a"
+ },
+ {
+  "id": "2018-Q4",
+  "year": 2018,
+  "q": 4,
+  "marks": 8,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "4. (a) Simplify the following using De Morgan’s Law’s and Boolean identities.\nIdentify which law or identity you are using: [3]\n\nA.B + A\n\n(b) Simplify the following expression using Boolean identities and rules: [5]\n\nA.B.(B + C) + B.C + B",
+  "img": "images/unit3/2018/q04.webp",
+  "msImg": "images/unit3/2018/ms04.webp",
+  "msText": "4a Award one mark for each of the following: 3\nA.B + A\nUsing De Morgan’s Law A.B = A̅ + B̅ 1 2a\nA̅ + B̅ + A\nUsing Boolean identity A̅ + A = 1 1 2a\nB̅ + 1\nUsing Boolean identity B̅ + 1 =1 1 2a\n\n4b Award one mark for each of the following: 5\n\nA.B.(B̅ +C) + B.C + B\nA.B. B̅ + A.B.C + B.C + B 1 2a\nA.0 +A.B.C + B(C + 1) (B. B̅ = 0) 1 2a\nA.B.C + B (C + 1 = 1) 1 2a\nB(A.C + 1) 1 2a\nB (A.C + 1 = 1) 1 2a"
+ },
+ {
+  "id": "2018-Q5",
+  "year": 2018,
+  "q": 5,
+  "marks": 9,
+  "topics": [
+   "7. Software engineering"
+  ],
+  "text": "5. A code editor is an essential software engineering tool of an integrated development environment\n(IDE). It provides features designed to assist with the writing and editing of code.\n\n(a) Describe two features of a code editor designed to assist with the writing and editing of\ncode. [4]\n\n(b) An IDE will also include tools for translation and debugging of the code.\nState the purpose of code translation. [1]\n\n(c) Errors in the code will stop the program from working as intended. Some errors will\nprevent code translation, other errors may not be discovered until the program is in use.\nDescribe, giving examples, an error that will prevent program translation and an error that\nwill not be discovered during translation. [4]",
+  "img": "images/unit3/2018/q05.webp",
+  "msImg": "images/unit3/2018/ms05.webp",
+  "msText": "5a 1b 4\nAward two marks for each of the following, one for feature, one\nfor description, up to a maximum of 4:\n\nAuto completion or code completion\n1\nSuggests or completes the function being typed including\nvariables and arguments\n1\nOR\nBracket matching\n1\nUseful when coding in a language that uses blocks of code\ncontained within brackets, for detecting missing brackets.\n1\nOR\nSyntax checks\nRecognises and highlights errors in syntax during code input.\n1\nMaximum 4 marks. 2 marks for naming tools, 2 marks for\n1\nexpansions.\nOR\n1\nFormatting e.g. indentation or colour coding of variables\n5b  Converting the source code written by the programmer into 1 1b\nmachine code / executable code.\n\n5c  Errors in code syntax / syntax errors will prevent translation. 1 1b 4\n e.g. spelling mistakes in command works / incorrect 1\npunctuation.\n\n Logical errors / semantic errors / runtime errors. 1\n e.g. 2 + 2 = 4 included as 2 * 2 = 8, any error in logic. 1\n divide by 0, infinite loops, referencing missing files.\n\nMaximum 4 marks. 2 marks for naming errors, 2 marks for\ncorrect examples."
+ },
+ {
+  "id": "2018-Q6",
+  "year": 2018,
+  "q": 6,
+  "marks": 6,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "6. An algorithm is shown below.\n\n1 decNumber is integer\n2 bin is integer\n3 answer is string\n4\n5 while decNumber <> 0\n6 if decNumber MOD 2 = 0 then\n7 bin = 0\n8 else\n9 bin = 1\n10 end if\n11 answer = char(bin) + answer\n12 decNumber = decNumber DIV 2\n13 end while\n14\n15 output answer\n16\n17 end subroutine\n\n(a) Dry run the algorithm using the trace table below. [2]\n\ndecNumber decNumber MOD 2 bin answer\n137\n\n(b) State the purpose of the algorithm. [1]\n\n(c) Explain the selection of data types for “bin” and “answer” in the algorithm. [3]",
+  "img": "images/unit3/2018/q06.webp",
+  "msImg": "images/unit3/2018/ms06.webp",
+  "msText": "6a 2\n\nAward 1 mark for order of answer 1 3c\nAward one mark for correct answer (10001001) - 1 3c\n6b Converts decimal numbers to binary numbers 1 2b 1\n6c bin as integer, despite being either 1 or 0, because 1 2b 3\nvalues are to be used to form a binary number.\n\nanswer as string to represent the bit pattern of the\n1 2b denary numbers expressed as a binary number.\n\nEach time the loop is executed the result of the MOD\ncalculation is placed at the beginning of the output 1 2b\nstring."
+ },
+ {
+  "id": "2018-Q7",
+  "year": 2018,
+  "q": 7,
+  "marks": 6,
+  "topics": [
+   "9. Economic, moral, legal, ethical and cultural issues relating to computer science"
+  ],
+  "text": "7. An Institute for ICT technicians in schools and colleges operates a code of conduct.\n\n(a) Describe the purpose of the code of conduct. [2]\n\n(b) Identify two standards that should be included in the code for professional competence.\n[2]\n\n(c) Identify two standards that should be included in the code for professional integrity. [2]",
+  "img": "images/unit3/2018/q07.webp",
+  "msImg": "images/unit3/2018/ms07.webp",
+  "msText": "g\n7a  Sets out the professional standards required by the 1 2a 2\nInstitute as a condition of membership.\n1 2a  a code of conduct includes standards for professional\ncompetence and integrity.\n7b One mark for each of the following up to a maximum of 1 2b 2\ntwo\n\n Only undertake to do work or provide a service that is\nwithin your competence. 1 2b\n NOT claim any level of competence as an ICT\nTechnician that you do not possess.\n Develop your professional knowledge, skills and\ncompetence on a continuing basis, maintaining\nawareness of technological developments,\nprocedures, and standards that are relevant to school 1 2b\nICT systems\n Ensure that you have the knowledge and\nunderstanding of Legislation and that you comply with\nsuch Legislation, in carrying out your professional\nresponsibilities within the school.\n1 mark each point to a maximum of 2\n7c  Respect and value alternative viewpoints and, seek, 1 2b 2\naccept and offer honest criticisms of work by teachers\nand management\n Avoid injuring others, their property, reputation, or 1 2b\nemployment by false or malicious or negligent action\nor inaction.\n Reject and will not make any offer of bribery or 1 2b\nunethical inducement in relation to exams or\ncoursework\n Confidentiality, respect confidentiality of pupils, exams, 1 2b\nand staff\n\n1 mark each point to a maximum of 2"
+ },
+ {
+  "id": "2018-Q8",
+  "year": 2018,
+  "q": 8,
+  "marks": 11,
+  "topics": [
+   "1. Data structures"
+  ],
+  "text": "8. An online retailer offers a large range of stock items. They use a hash table to store details of\nthe stock items in their computer based stock control system. Each stock item has a key value.\n\n(a) Explain the operation of a hash table and why the time taken to perform search and\ninsertion operations is not affected by the number of stock items stored. [3]\n\n(b) The retailer needs to store customers’ delivery details, including their postal address. In\nthis system a postal address is made up of the street, town and postcode.\n\nStreet can be a house number or name followed by the name of the street.\nAll towns begin with an uppercase letter followed by lowercase letters.\nAll letters in a postcode will be uppercase.\nPostcodes can include two or three digits.\n\nProduce an appropriate Backus-Naur Form (BNF) definition for this postal address. [8]",
+  "img": "images/unit3/2018/q08.webp",
+  "msImg": "images/unit3/2018/ms08.webp",
+  "msText": "8a  Hash table stores data in an associative array and uses 1 2b 3\na hash technique to generate an index where details of\nstock items are to be inserted into the table.\n The index is a numeric value calculated from the stock 1\nitem’s key value.\n The hash table provides direct access to the stock item\nvia its index and therefore performance is not affected by 1\nthe number of items stored.\n\n8b One mark for each of the following as indicated up to a 4\nmaximum of four.\n\nDefinition of characters:\n<lowercase letter> ::= a|b|c . . . . . .|z\n<uppercase letter>::=A|B|C . . . . .|Z\n<digit>::= 0|1|2|3|4|5|6|7|8|9\n1\nDefinition of string / number:\n<string> ::= <lower case letter>|<string><lower case letter>\n<number>::= <digit>|<number><digit> 1\n\nDefinition of letters / digits\n<two letters> ::= <uppercase letter><uppercase letter>\n<two digits> ::= <digit><digit> 1\n\nDefinition of address:\n\n<house name> ::= <uppercase letter>|<uppercase 1\nletter><string>\n<street name> ::= <uppercase letter>|<uppercase\nletter><string>\n\n<postcode> ::= <two letters><two digits><two letters>|<two\nletters><two digits><digit><two letters>\n1\n<street> ::=<number><street name>|<house name><street\nname>\n<town> ::= <uppercase letter><string> 1\n\n<postal address> ::=<street><town><postcode>\n\n1"
+ },
+ {
+  "id": "2018-Q9",
+  "year": 2018,
+  "q": 9,
+  "marks": 8,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "9. The two sections of code below carry out the same task. One section of code uses iteration and\nthe other recursion.\n\nDeclare subFactorial function factorial(n) is integer\nfact = 1 if n <= 1 then\ninput n return 1\nfor i = 1 to n else\nfact = fact * i return factorial = n * factorial(n-1)\nnext i end if\nprint ”factorial of”, n ”is”, fact end function\nend sub\n\n(a) Describe iteration. [2]\n\n(b) Describe recursion. [2]\n\n(c) Describe two advantages of using an iterative function compared with a recursive function\nto solve a given problem. [4]",
+  "img": "images/unit3/2018/q09.webp",
+  "msImg": "images/unit3/2018/ms09.webp",
+  "msText": "9a  Iteration is repeating a set of instructions 1 1b 2\n a set number of times or until a logical condition is satisfied 1 1b\n\n9b  Recursion is a method where a function calls itself 1 1b 2\n with different input values until the base case is reached 1 1b\n\n9c Iterative solutions tend to be: 4\n\n Easier to program 1 1b\n Easier to understand / maintain. 1 1b\n\n Functions that just iterate make no demands on stack space,\nand may be more efficient where memory is limited. 1 1b\n\n Each time a recursive function is called, certain values are 1 1b\nplaced onto the stack - this takes time and uses memory and\nif not terminated could use all stack space causing the\nprogram to crash."
+ },
+ {
+  "id": "2018-Q10",
+  "year": 2018,
+  "q": 10,
+  "marks": 13,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "10. (a) Describe the purpose of data validation. [2]\n\n(b) Write an algorithm to validate a date in dd/mm/yyyy format. [11]",
+  "img": "images/unit3/2018/q10.webp",
+  "msImg": "images/unit3/2018/ms10.webp",
+  "msText": "10a One mark for each of the following up to a maximum of two 2\n Validation aims to make sure that data is sensible,\nreasonable, complete and within acceptable boundaries.\n1 1b  It is the process of checking the data against a set of\nvalidation rules set up in a program.\n1 1b  Validation only proves that the data entered has a\nreasonable value and cannot prove that the data entered is\n1 1b what the user intended\n10b Indicative content 11\n\nDeclare checkDate\nLeapYear is boolean\nYear is integer\nMonth is integer\nDay is integer\nflag is integer\ninput Date\nYear = val(mid(Date, 7, 4))\nMonth = val(mid(Date, 4, 2))\nDay = val(mid(Date, 1, 2))\nflag = 0\nif Year Mod 4 = 0 then\nLeapYear = True\nend If\nif Month < 13 then\nif Month = 1 Or Month = 3 Or Month = 5\nOr Month = 7 Or Month = 8 Or Month = 10\nOr Month = 12 then\nif Day <= 31 then\nflag = 0\nelse\nflag = 1\nend if\nelse\nif Month = 4 Or Month = 6 Or Month =\n9 Or Month = 11 then\nif Day <= 30 Then\nflag = 0\nelse\nflag = 1\nend if\nend if\nend if\nelse\nflag = 1\nend if\nif LeapYear = True then\nif Month = 2 then\nif Day <= 29 then\nflag = 0\nelse\nflag = 1\nend if\nelse\nif Month = 2 then\nif Date <= 28 then\nflag = 0\nelse\nflag = 1\nend if\nend if\nend if\nend if\nif flag = 0 then\nPrint \"date is correct\"\nelse\nPrint \"date is incorrect\"\nend if\nend subroutine\nAward one mark for: 3b\n Declare/initialise\n Setting a flag 1\n1 String handling year\n1 String handling month\n1 String handling day\n1 Calculation of leap year 1\n Month comparisons for 31 days 1\n Month comparisons for 30 days 1\n Month comparisons for 29 days 1\n Month comparisons for 28 days 1\n Output correct message 1"
+ },
+ {
+  "id": "2018-Q11",
+  "year": 2018,
+  "q": 11,
+  "marks": 10,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "11. (a) Describe what is meant by Object-Oriented Programming (OOP). [4]\n\n(b) Explain the relationship between classes and instances. [3]\n\n(c) Explain what is meant by a method. [3]",
+  "img": "images/unit3/2018/q11.webp",
+  "msImg": "images/unit3/2018/ms11.webp",
+  "msText": "11a One mark for each of the following up to a maximum of 4\nfour.\n OOP is a programming paradigm based on objects, 1 1b\n objects are made up of properties and methods 1 1b\n which are data structures. 1 1b\n operations or functions which are applied to the data 1 1b\nstructures\n and code in the form of procedures 1 1b\n1 1b  known as methods\n\n11b  A class is a programming template for creating objects 1 1b 3\n An object is built from a class, an instance is a variable that 1 1b\nholds the memory address of the object\n It is possible to have many objects from the same class 1 1b\nand many instances of each of these objects.\n\n11c One mark for each of the following up to a maximum of 3\nthree.\n\n A method is a program routine 1 1b\n within an object 1 1b\n designed to carry out a particular task on data within that 1 1b\nobject (private)\n or provided by another part of the program (public) 1 1b\n Methods can be inherited from parent classes 1 1b"
+ },
+ {
+  "id": "2018-Q12",
+  "year": 2018,
+  "q": 12,
+  "marks": 10,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "12. Explain the need for standardisation of computer languages and discuss the advantages arising\nfrom the use of algorithms and programming languages that have been standardised.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across\nyour Computer Science course when answering this question. [10]",
+  "img": "images/unit3/2018/q12.webp",
+  "msImg": "images/unit3/2018/ms12.webp",
+  "msText": "12 Indicative content 10 1b 10\n\nStandardisation allows changes and enhancements to be\nincorporated in a controlled manner. Programming languages\nare subject to continuous development resulting in multiple\nversions that are often not fully compatible with each other.\nStandardisation aims to avoid these incompatibilities and\nprovide advantages in design and programming such as;\n\nPortability of programs. There is a high possibility that\napplications written for a particular hardware platform may be\nused on different platforms if the applications were developed\nin a standardised language because compilers/interpreters for\nstandardised languages exist for diverse hardware platforms.\n\nPortability of programmers. A programming language is an\ninterface between the programmer and the computing system\nor a hardware platform. If the different platforms support a\nstandard programming interface, then the skills of the\nprogrammer is portable across these platforms.\n\nEasier to maintain the software. Most software requires\ncontinuous maintenance and enhancements after the original\nrelease. Most of the time, different programmers work on such\nmaintenance tasks. A standardised language ensures that\nthere will be sufficient skilled programmers available to carry\nout maintenance tasks.\n\nAcceptability. Most business organisations would not\nconsider using a programming language that is not\nstandardised. A non-standardised language is a big risk for\nbusiness-critical software development.\n\nFaster development. Standardisation promotes standard\nways of working and therefore speeds up team working in\ndevelopment.\n\nStandard library. In addition to the particular programming\nlanguage, a common set of library functions for that language\nmay be standardised, to support “generic programming”. This\nprovides a language abstraction a level above the language\nitself, promoting re-use and faster programming. Libraries have\nbeen written by experts and thoroughly tested.\n\nStandard algorithms, reference to binary search, quick sorts\netc. and benefits arising in design time and accuracy.\nBand AO1b - Max 10 marks\n3 AO1b– 8 - 10 marks\nThe candidate has:\n written an extended response that has a sustained line\nof reasoning which is coherent, relevant, and logically\nstructured\n shown clear understanding of the requirements of the\nquestion and a clear knowledge of the topics as specified\nin the indicative content. Clear knowledge is defined as\nresponses that provide relevant detailed points of the\nimplications of program standardisation, which relate to\nan extensive amount of the indicative content.\n addressed the question appropriately with minimal repetition\nand no irrelevant material\n has presented a balanced discussion and justified their\nanswer with examples\n effectively drawn together different areas of knowledge,\nskills and understanding from all relevant areas across\nthe course of study used appropriate technical\nterminology confidently and accurately.\n2 4 - 7 marks\nThe candidate has:\n written a response that has an adequate line of\nreasoning with elements of coherence, relevance, and\nlogical structure\n shown adequate understanding of the requirements of\nthe question and a satisfactory knowledge of the topics\nas specified in the indicative content. Satisfactory\nknowledge is defined as responses that provide relevant\npoints of the implications of program standardisation,\nwhich relate to the indicative content.\n presented a discussion with limited examples\n drawn together different areas of knowledge, skills and\nunderstanding from a number of areas across the course\nof study used appropriate technical terminology.\n1 1- 3 marks\nThe candidate has:\n written a response that that lacks sufficient reasoning and\nstructure\n produced a discussion which is not well developed\n attempted to address the question but has\ndemonstrated superficial knowledge of the topics\nspecified in the indicative content. Superficial knowledge\nis defined as responses that provide limited relevant\npoints and used limited technical terminology.\n0 No response of any worth\n\n1500U30-1 WJEC GCE A LEVEL (NEW) COMUTER SCIENCE - UNIT 3\nSUMMER 2018"
+ },
+ {
+  "id": "2019-Q1",
+  "year": 2019,
+  "q": 1,
+  "marks": 8,
+  "topics": [
+   "1. Data structures"
+  ],
+  "text": "1. (a) Explain the differences between stack and queue data structures. [4]\n\n(b) This is a diagram of a linked list in alphabetical order.\n\nA C G L\nØ\n\n(i) Redraw the linked list after the data item ‘E’ has been added. [2]\n\n(ii) Redraw the amended linked list after the data item ‘C’ has been deleted. [2]",
+  "img": "images/unit3/2019/q01.webp",
+  "msImg": "images/unit3/2019/ms01.webp",
+  "msText": "Q\n1(a) One mark for each principle plus one for the 4\ndescription 1.b\n1\n• A stack uses the last in first out (LIFO) principle. 1\n• In a stack the last or most recent item of data to\nbe added to the stack is removed first. 1\n• Adding data to a stack is known as pushing, whilst\nremoving data from a stack is known as popping.\n• A queue uses the first in first out (FIFO) principle. 1\n1 In a queue the last or most recent item of data\nadded to a queue is the last to be removed.\n\nGive credit for references to pointers.\n1(b)(i) 2.1 2\n\nA C G L\n\nE\n\nAward 1 mark for node in correct position 1\nAward 1 mark for both arrows to and from correct nodes. 1\n\n1(b)(ii) 2.1 2\nA E G L\n\nAward 1 mark for node in correct position\nAward 1 mark for both arrows to and from correct nodes.\n1\n1"
+ },
+ {
+  "id": "2019-Q2",
+  "year": 2019,
+  "q": 2,
+  "marks": 10,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "2. Clearly showing each step, simplify the following Boolean expressions using Boolean algebra,\nidentities and De Morgan’s Law.\n\n(a) A.A + A.B + A.B + B.B [5]\n\n(b) (A.B) + A.C + B [5]",
+  "img": "images/unit3/2019/q02.webp",
+  "msImg": "images/unit3/2019/ms02.webp",
+  "msText": "Q\n2(a) Correct answer can be established using different steps / 2.1 5\nlaws / rules / identities / dual relations.\n\nOne possible solution:\n\n5 A. Aഥ+ A. B + A. Bഥ+ B. Bഥ A. B + A. Bഥ + B. Bഥ A. B + A. Bഥ A. (B + Bഥ) A. 1 ACorrectly applying identities to arrive at correct answer 5\nmarks\nCorrectly applying identities but arriving at wrong answer\n1 mark for each correct step up to a maximum of 4\n2(b) Correct answer can be established using different steps / 2.1 5\nlaws / rules / identities / dual relations.\n\nOne possible solution:\n\n5 തതതതത+A. B A. C + B Aഥ+ Bഥ+ A. C + B Aഥ+ A. C + Bഥ+ B 1Aഥ + A. C 1 + C\nCorrectly applying identities to arrive at correct answer 5\nmarks\nCorrectly applying identities but arriving at wrong answer\n1 mark for each correct step up to a maximum of 4"
+ },
+ {
+  "id": "2019-Q3",
+  "year": 2019,
+  "q": 3,
+  "marks": 3,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "3. This is an eight-bit number:\n\n011010012\nInclude this number in a worked example to demonstrate how masking can be used to determine\nthe state of the most significant bit. [3]",
+  "img": "images/unit3/2019/q03.webp",
+  "msImg": "images/unit3/2019/ms03.webp",
+  "msText": "p p\n3 011010012 2.1 3\n100000002\nAND 00000000\nState of left hand bit is 0\n\nAward 1 mark for using an AND or XOR mask. 1\nAward 1 mark for correct result 1\nAward 1 mark for determining the state of the most 1\nsignificant left hand bit."
+ },
+ {
+  "id": "2019-Q4",
+  "year": 2019,
+  "q": 4,
+  "marks": 7,
+  "topics": [
+   "6. System design"
+  ],
+  "text": "4. (a) Describe the term natural language interface. [2]\n\n(b) Using an example, describe a potential use for natural language interfaces. [2]\n\n(c) Describe the potential problems that can be associated with natural language\ninterfaces. [3]",
+  "img": "images/unit3/2019/q04.webp",
+  "msImg": "images/unit3/2019/ms04.webp",
+  "msText": "Q\n4(a) 2 1.b 2\nA natural language interface is where speech and\nlinguistics is used (1 mark) to interact and control a\nsoftware application. (1 mark)\n4(b) Indicative content 1.b 2\n\nOne potential use for a natural language interface would\nbe in translation software. Natural language could be\nprocessed in real time to allow for a seamless translation\nservice.\n1\n1 mark for suitable example 1\n1 mark for justification\n4(c) One mark per example up to a maximum of 3 marks. 1.b 3\n\nColloquialisms and words can be interpreted differently 1\nregionally.\n\nAccents could make is difficult for a natural language 1\ninterface to identify the words being spoken.\n\nAmbiguity in spoken language where a word may have 1\nmore than one interpretation.\n\nBackground noise could cause problems. 1\n\nIllness such as sore throat 1"
+ },
+ {
+  "id": "2019-Q5",
+  "year": 2019,
+  "q": 5,
+  "marks": 8,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "5. Below is an algorithm.\n\nDeclare subprocedure myAlgorithm(myArray is integer, indexLow is\ninteger, indexHi is integer)\n\nDeclare pivot is integer\nDeclare tmpSwap is integer\nDeclare tmpLow is integer\nDeclare tmpHi is integer\n\nset tmpLow = indexLow\nset tmpHi = indexHi\n\nset pivot = myArray[(int((indexLow + indexHi)/2))]\n\nwhile (tmpLow <= tmpHi)\n\nwhile (myArray[tmpLow] < pivot and tmpLow < indexHi)\nset tmpLow = tmpLow + 1\nend while\n\nwhile (pivot < myArray[tmpHi] and tmpHi > indexLow)\nset tmpHi = tmpHi – 1\nend while\n\nif (tmpLow <= tmpHi) then\nset tmpSwap = myArray[tmpLow]\nset myArray[tmpLow] = myArray[tmpHi]\nset myArray[tmpHi] = tmpSwap\nset tmpLow = tmpLow + 1\nset tmpHi = tmpHi - 1\nend if\nend while\n\nif (indexLow < tmpHi) then myAlgorithm(myArray, indexLow, tmpHi)\nif (tmpLow < indexHi) then myAlgorithm(myArray, tmpLow, indexHi)\n(a) Describe the purpose of this algorithm. [2]\n\n(b) Describe the characteristics of this type of algorithm. [3]\n\n(c) Describe the advantages arising from the elegance of this algorithm. [3]",
+  "img": "images/unit3/2019/q05.webp",
+  "msImg": "images/unit3/2019/ms05.webp",
+  "msText": "5(a) The algorithm sorts an array (1 mark) into ascending 2 2.1 2\norder (1 mark).\n5(b) This a recursive (1 mark) algorithm that calls itself (1 3 2.1 3\nmark) and has a stopping condition (1 mark).\n5(c) One mark for each point. Max of three marks. 2.1 3\n\nRecursion has allowed for simpler design and for the 1\noriginal complex problem of sorting an array to be solved\nin a shorter time span than a non-recursive sorting\nalgorithm.\n1\nThe algorithm is very compact\n\nThe algorithm uses a divide and conquer design where 1\nthe main problem is recursively broken into sub\nproblems. 1\nThe solutions of the sub problems are then combined to\nproduce a solution for the original problem."
+ },
+ {
+  "id": "2019-Q6",
+  "year": 2019,
+  "q": 6,
+  "marks": 8,
+  "topics": [
+   "1. Data structures",
+   "3. Algorithms and programs"
+  ],
+  "text": "6. (a) Explain the purpose of a shortest path algorithm. [4]\n\n(b) This is a diagram of the costs of traversing a network.\n\n12 B\n3 D\nA\n6 10\n4\n\nC E\n\nThe traversal cost for each node is 2.\n\n(i) Show how this network and its traversal costs can be represented using a two\ndimensional array. [2]\n\n(ii) State the shortest path from node A to E and calculate its cost. [2]",
+  "img": "images/unit3/2019/q06.webp",
+  "msImg": "images/unit3/2019/ms06.webp",
+  "msText": "Q\n6(a) The purpose of a shortest path algorithm is to find the 1 1.b 4\nshortest path between two vertices on a graph.\n\nEach path between adjacent vertices is weighted with a 1\ncost.\n1\nThese weightings are used to calculate the total costs of\ndifferent paths between two vertices.\n1\nThe path with the smallest cost is the shortest path.\n\n6(b)(i) Node Cost Node 2.1 2\nA 3 B\nA 4 C\nB 12 D\nC 10 D\nD 6 E\n\nIndicative content\n1 Award one mark for correct paths\n1 Award one mark for correct costings\n6(b)(ii) p = {a,b},{b,d},{d,e} 2.1 2\n|p| = 3 + 2 + 12 + 2 + 6 = 25\nq = {a,c},{c,d},{d,e}\n|q| = 4 + 2 + 10 + 2 + 6 = 24\n|q| < |p| 1\n\nPath q is the shortest. 1"
+ },
+ {
+  "id": "2019-Q7",
+  "year": 2019,
+  "q": 7,
+  "marks": 10,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "7. (a) Explain what is meant by the term programming paradigm. [2]\n\n(b) Describe the difference between procedural and event-driven programming paradigms.\n[4]\n\n(c) Using examples, describe which programming paradigms would be most suitable when\ndeveloping different types of software applications. [4]",
+  "img": "images/unit3/2019/q07.webp",
+  "msImg": "images/unit3/2019/ms07.webp",
+  "msText": "Q\n7(a) A programming paradigm describes the different types or 2 1.b 2\napproaches in programming languages (1 mark) that are\nneeded to solve different problems more effectively (1\nmark).\n7(b) Procedural languages are those that solve a problem in a 1 1.b 4\nlinear fashion through a sequence of step-by-step\ninstructions and involve the use of selection, iteration and\ncallable procedures.\n1\nProcedural languages are more suited to problems that\nrequire a linear algorithm solution.\n1\nEvent-driven programming is used to solve problems that\nrequire heavy user interaction through a graphical\ninterface. Listeners are attached to objects i.e. buttons,\nwhich in turn will execute a subroutine based on the type\nof event triggered i.e. a single click.\n1\nEvent-driven programming language are more suited to\nproblems that require rapid application development and\na graphical user interface.\n7(c) Maximum of 4 marks. 4 1.b 4\n\nIndicative content\n\nObject orientated programming could be use the\ndevelopment of a large distributed software application\nthat requires a large team of developers.\n\nEvent driven programming could be use the development\nof a graphical user interface software application.\n\nLogic programming could be use the development of\nartificial intelligence software.\n\nFunctional programming could be use the development of\nsoftware applications requiring complex mathematical\ntransformations.\n\nProcedural programming could be use the development\nof command line interface software applications."
+ },
+ {
+  "id": "2019-Q8",
+  "year": 2019,
+  "q": 8,
+  "marks": 4,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "8. Draw a truth table to prove the following: [4]\n\nA NOR B = NOT A AND NOT B",
+  "img": "images/unit3/2019/q08.webp",
+  "msImg": "images/unit3/2019/ms08.webp",
+  "msText": "Q\n8 2.1 4\nA B A NOR NOT A AND NOT\nB B\n0 0 1 1\n0 1 0 0\n1 0 0 0\n1 1 0 0\nAward one mark for each correct row 4\nAccept additional columns"
+ },
+ {
+  "id": "2019-Q9",
+  "year": 2019,
+  "q": 9,
+  "marks": 10,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "9. Below are two algorithms that search for a data item in a one dimensional array. You can\nassume that the data in the array is in ascending order and that the data item being searched is\npresent. The Search_A algorithm has a time performance of O(n).\n\nAlgorithm Search_A\n\ndeclare searchKey, i as integer\ndeclare flag as Boolean\ndeclare myArray[] as integer[]\nInput searchKey\nSet i = 0\nflag = FALSE\n\nrepeat\nif myArray[i] = searchKey then\nset flag = TRUE\nend if\nset i = i + 1\nuntil (flag = TRUE)\noutput myArray[i]\n\nAlgorithm Search_B\n\ndeclare searchKey, first, last, m as integer\ndeclare myArray[] as integer[]\nInput searchKey\nSet first = 1\nSet last = len(myArray[])\n\nrepeat\nset m = (first + last) DIV 2\nif searchKey < myArray[m] then\nset last = m – 1\nelse\nset first = m + 1\nend if\nuntil (myArray[m] = searchKey)\noutput myArray[m]\n\n(a) Evaluate the efficiency of the Search_B algorithm and using Big O notation, determine\nthe growth rate for time performance. [5]\n\n(b) Draw a graph of the algorithms above to illustrate their order of time performance. Graph\npaper is not required. [4]\n\n(c) State which algorithm is more efficient when searching for a data item. [1]",
+  "img": "images/unit3/2019/q09.webp",
+  "msImg": "images/unit3/2019/ms09.webp",
+  "msText": "p\n9(a) Each iteration in the loop halves the number of elements 1 3.3 5\nuntil you get 1 left.\n\nFor n values we halve the number until we get one value 1\nleft which is log2 n.\n\nThere are two instructions in the loop there for 2log2 n. 1\n\nlog2 n dominates (1 mark) therefore time performance is 2\nO(log n) (1 mark)\n9(b) 2.1a 4\n\nO(n)\ncomplete\nto O(log n)\nTime\n\nSize of data\nAward one mark for both correct axes 1\nAward one mark for correct O(n) 1\nAward one mark for correct O(log n) 1\nAward one mark for correct graph 1\n9(c) O(log n) algorithms are more time efficient than O(n) 1 3.3 1\nalgorithms when searching for a data item."
+ },
+ {
+  "id": "2019-Q10",
+  "year": 2019,
+  "q": 10,
+  "marks": 6,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "10. Describe the term data compression and explain how data compression algorithms are used.[6]",
+  "img": "images/unit3/2019/q10.webp",
+  "msImg": "images/unit3/2019/ms10.webp",
+  "msText": "Q\n10 Data compression is reducing the amount of memory a 1 1.b 6\nfile uses.\n\nThe level of file compression is measured using a 1\ncompression ratio. A compression ratio is the size of the\ncompressed file divided by the original file size.\n\nA compression algorithms are used to employ different 1\nmethods to reduce file size depending on the type of file.\nAccept a suitable example.\n1\nThere a two main types of file compression algorithms\nlossy and lossless.\n1\nLossy compression algorithms reduce a file size but\nsome data is lost during this process and cannot be\nretrieved. 1\n\nLossless compression algorithms reduce a files size\nwithout the loss of any data and the original file can be\nretrieved."
+ },
+ {
+  "id": "2019-Q11",
+  "year": 2019,
+  "q": 11,
+  "marks": 6,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "11. (a) Describe what is meant by a class and an object, and describe the relationship between\nthem. [4]\n\n(b) Describe what is meant by the term method, and describe the relationship between object\nand method. [2]",
+  "img": "images/unit3/2019/q11.webp",
+  "msImg": "images/unit3/2019/ms11.webp",
+  "msText": "11(a) A class is a template or blueprint for a specific object. It 4\ndefines an object’s variables (attributes/properties) and\nbehaviour (methods). An object is an instance of a class.\n\n1 mark for template/blueprint/contract 1 1.b\n1 mark for defines variables (attributes/properties) 1 1.b\n1 mark for defines behaviour (methods) 1 1.b\n1 mark for stating an object is an instance of a class 1 1.b\n11(b) A method is a programmed behaviour/subroutine that is 2\nincluded in an object of a class. A method can only\naccess data within its own object (encapsulation).\n1 1.b\n1 mark for a method is a programmed 1 1.b\nbehaviour/subroutine\n1 mark for stating a method can only access its own\nobjects data (encapsulation)."
+ },
+ {
+  "id": "2019-Q12",
+  "year": 2019,
+  "q": 12,
+  "marks": 7,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "12. The algorithm in the flowchart is intended to sort an array in descending order. However, the\nalgorithm contains several errors. Write a corrected version of the algorithm in pseudo-code.\n[7]\n\nStart\n\nDeclare myArray[]\nint i = 1\n\nwhile i<=len (myArray[])\n\nTrue\n\nint j = 1\n\nwhile i<= len(myArray[] –1)\n\nTrue\n\nmyArray[j] > myArray [j+1]\nFalse\n\nTrue False\n\nFalse temp = myArray[j]\nmyArray[j] =myArray[j+1]\ntemp = myArray [j+1]\n\nj = j + 1\n\ni = i –1\n\nEnd",
+  "img": "images/unit3/2019/q12.webp",
+  "msImg": "images/unit3/2019/ms12.webp",
+  "msText": "Q\n12 Indicative Content 3.1 7\nStart Procedure Sort\ndeclare myArray[]\ni,j,temp is integer\nset i = 0\nwhile i <= len(myArray[])\nset j = 0\nwhile j <= len(myArray[] - 1)\nif myArray[j] < myArray[j + 1]\ntemp = myArray[j]\nmyArray[j] = myArray[j + 1]\nmyArray[j + 1] = temp\nend if\nj = j + 1\nend while\ni = i + 1\nend while\nEnd Procedure\nAward one mark for correct declarations 1\nAward one mark for correct outer loop structure 1\nAward one mark for correct inner loop structure 1\nAward one mark for correct if structure 1\nAward one mark for correct placement of swap 1\nAward one mark for correct placement of instantiation of j 1\nand i 1\nAward one mark for any corrections (in bold)\n• set j=0\n• set i=0\n• i = i + 1\n• myArray [j+1] = temp\n• temp set twice"
+ },
+ {
+  "id": "2019-Q13",
+  "year": 2019,
+  "q": 13,
+  "marks": 13,
+  "topics": [
+   "8. Program construction"
+  ],
+  "text": "13. Describe the purpose, and give examples of, the use of compilers, interpreters and assemblers\nand distinguish between them. [13]",
+  "img": "images/unit3/2019/q13.webp",
+  "msImg": "images/unit3/2019/ms13.webp",
+  "msText": "13 Indicative Content 1.b 13\n\n• Compilers, interpreters and assemblers are all\nexamples of a translators. Translators are pieces\nof software used to convert one type of\nprogramming languages to another.\n• Compilers coverts high-level programming\nlanguage source code into object and machine\ncode, run through a single executable file.\n• The compilation process can throw multiple errors\nwhich at times can make debugging more difficult.\n• Once software is compiled it does not need to go\nthrough recompilation unless changes are made\nto the original source code.\n• One executable file produced by compilation can\nbe executed many times.\n• Many languages such as C++ and VB.Net\nproduce a single executable targeted to one\nplatform or operating system i.e. an EXE file for a\nWindows platform.\n• If a program needs to be run on a different\nplatform is will need to be recompiled and\ntargeted at the required platform. i.e. Mach-O file\nfor Mac OS.\n• However, some programming languages such as\nJava are executed within its own virtual machine\nand can be compiled into byte code and executed\ncross-platform within an installed Java Virtual\nMachine (JVM).\n• Once an application is compiled it is difficult to\nreview the source code making intellectual\nproperty easier to protect.\n• Unlike compilers, interpreters covert high-level\nprogramming language source code line-by-line.\n• An interpreter translates a single line of code into\nmachine code then executes it before moving\nonto the next.\n• An interpreted application does not produce an\nexecutable file, meaning source code must be\ninterrupted each time the application is run.\n• To executed interpreted source code the needs to\nbe a relevant interpreter installed on the running\nplatform.\n• The same high-level source could can be\ninterpreted on many different platforms, making\nthe application highly portable.\n• Interpreted code could potentially be easier to\ndebug as it will throw an exception at the current\nline being translated.\n• Interrupted applications need the source code to\nrun, making intellectual property harder to protect.\n• An assembler is used to translate low-level\nassembly language mnemonics into machine\ncode to directly program the CPU.\n• Each assembly language instruction has a one-to-\none relationship with a machine code instruction\nunlike high-level languages where one instruction\nit translated into multiple machine code\ninstructions.\n• This means that assembly is faster that compiling\nand interrupting and allows greater control over\nmemory usage.\n• Directly writing code in binary machine code as\nthis method would be prone to errors and highly\ntime consuming hence using an assembly\nlanguage and assembler.\n\nTotal 100\nBand Q13 AO1b - Max 13 marks\n10 – 13 marks\nThe candidate has:\n• written an extended response that has a sustained line\nof reasoning which is coherent, relevant, and logically\nstructured\n• shown clear understanding of the requirements of the\nquestion and a clear knowledge of the topics as\nspecified in the indicative content. Clear knowledge is\ndefined as responses that provide relevant detailed\npoints of the purpose and differences between\n3 compilers, interpreters and assemblers, which relate to\nan extensive amount of the indicative content.\n• addressed the question appropriately with minimal\nrepetition and no irrelevant material\n• has presented a balanced discussion and justified their\nanswer with examples\n• effectively drawn together different areas of knowledge,\nskills and understanding from all relevant areas across\nthe course of study\n• used appropriate technical terminology confidently and\naccurately.\n5 - 9 marks\nThe candidate has:\n• written a response that has an adequate line of\nreasoning with elements of coherence, relevance, and\nlogical structure\n• shown adequate understanding of the requirements of\nthe question and a satisfactory knowledge of the topics\nas specified in the indicative content. Satisfactory\n2 knowledge is defined as responses that provide\nrelevant points of the purpose and differences between\ncompilers, interpreters and assemblers, which relate to\nthe indicative content.\n• presented a discussion with limited examples\n• drawn together different areas of knowledge, skills and\nunderstanding from a number of areas across the\ncourse of study\n• used appropriate technical terminology.\n1- 4 marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning\nand structure\n• produced a discussion which is not well developed\n• attempted to address the question but has\n1 demonstrated superficial knowledge of the topics\nspecified in the indicative content. Superficial\nknowledge is defined as responses that provide limited\nrelevant points of the purpose and differences between\ncompilers, interpreters and assemblers, which relate to\na limited amount the indicative content.\n• used limited technical terminology.\n0 Response not credit worthy or not attempted.\n1500U30-1 WJEC GCE A Level Computer Science - Unit 3 MS S19/DM"
+ },
+ {
+  "id": "2022-Q1",
+  "year": 2022,
+  "q": 1,
+  "marks": 8,
+  "topics": [
+   "1. Data structures"
+  ],
+  "text": "1. (a) Explain, giving a suitable example, the operation of a stack data structure. [4]\n\n(b) This is a graphical representation of a two-dimensional array:\n\nalphabet[ ]\n\n0 1 2 3 4 5 6\n\n0 ‘a’ ‘b’ ‘c’ ‘d’ ‘e’ ‘f’ ‘g’\n\n1 ‘h’ ‘i’ ‘j’ ‘k’ ‘l’ ‘m’ ‘n’\n\n2 ‘o’ ‘p’ ‘q’ ‘r’ ‘s’ ‘t’ ‘u’\n\n3 ‘v’ ‘w’ ‘x’ ‘y’ ‘z’ ‘ ‘ ‘.’\n\n(i) Describe how you would update the value ‘.’ to ‘!’ in the alphabet array. [2]\n\n(ii) Demonstrate how a two-dimensional array could be used to store pupil data in\nschool. [2]",
+  "img": "images/unit3/2022/q01.webp",
+  "msImg": "images/unit3/2022/ms01.webp",
+  "msText": "1. (a) Award one mark for each correct answer up to a 3 1b 4\nmaximum of three.\n\nA stack is a data structure of items that are added and\nremoved according to the last-in first-out (LIFO) / first-\nin last-out (FILO) principle.\n\nItems can only be added and removed from the stack\nfrom the top.\n\nPush adds an item to the top of the stack, pop\nremoves the item from the top.\n\nA stack can be used as a recursive data structure.\n\nUnderflow occurs when an attempt is made to pop an\nempty stack / overflow occurs when an attempt is\nmade to add to a full stack.\n\nPointers are used to keep track of the top of the stack.\n\nAward one mark for a correct example 1 1b\n\nAn example of the use of a stack would be to store\nwebpages for a back button in a web browser. Accept\nany suitable example.\n\n(b) (i) The value ‘.’ can be updated by setting alphabet [6,3] = 2\n‘!’\n\n1 mark for correct array assignment of char ‘!’ 1 2a\n1 mark for correct indices 1 2a\n\nAccept alphabet [3,6]\n(ii) 0 1 2 3 2\n0 ID firstname Surname Class\n1 1 Finn Jackson 7b\n2 2 Jakub Kowalski 7b\n3 3 Molly Wilcox 7a\n\n1 mark for suitable indices and structure of two- 1 2a\ndimensional array.\n\n1 mark for appropriate pupil data 1 2a"
+ },
+ {
+  "id": "2022-Q2",
+  "year": 2022,
+  "q": 2,
+  "marks": 8,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "2. (a) Define the term algorithm. [2]\n\n(b) Describe one method of defining algorithms. [2]\n\n(c) Explain the benefits and drawbacks of recursive and non-recursive algorithms. [4]",
+  "img": "images/unit3/2022/q02.webp",
+  "msImg": "images/unit3/2022/ms02.webp",
+  "msText": "2. (a) An algorithm is a step by step set of instructions or 2 1b 2\nrules (1 mark) which provides a solution to a specific\nproblem (1 mark)\n\n(b) One mark for identifying a method and 1 mark for a 2 1b 2\ndescription maximum of two marks\n\nFlow charts can be used to define algorithms.\nFlow charts are a diagrammatic visualisation of the\ninputs, outputs and processes completed by an\nalgorithm.\n\nPseudocode can be used define algorithms.\nPseudocode is a generic programming language than\ncannot be translated in to machine code but can be\ninterpreted by a developer.\n\nStructured English can be used to define algorithms.\nStructured English breaks down compiled algorithm\ninto simple English words to help show a step-by-step\nsolution.\n\n(c) One mark for each correct answer up to a 4 1b 4\nmaximum of four\n\nRecursive algorithms are more elegant than non-\nrecursive algorithms.\n\nNon-recursive algorithms are less complex than\nrecursive algorithms to program.\n\nRecursive algorithms generally use less code than\nnon-recursive algorithms.\n\nRecursive algorithms can be more difficult to debug\nthan non-recursive algorithms."
+ },
+ {
+  "id": "2022-Q3",
+  "year": 2022,
+  "q": 3,
+  "marks": 11,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "3. Clearly showing each step, simplify the following Boolean expressions using Boolean algebra,\nidentities and De Morgan’s Law where appropriate.\n\n(a) (A + C).(A.C + A.C) + A.C [6]\n\n(b) X.Y .(X + Y) + Z [5]",
+  "img": "images/unit3/2022/q03.webp",
+  "msImg": "images/unit3/2022/ms03.webp",
+  "msText": "3. (a) Correct answer can be established using different 6\nsteps / laws / rules / identities / dual relations.\n\nIndicative content\n\n(A + C). (A. C + A. C̅ ) + A. C\n(A + C). A. (C + C̅ ) + A. C\n(A + C). A. (1) + A. C\n(A + C). A + A. C\nA. (A + C) + C\nA. (A + C)\nA. A + A. C\nA + A. C\nA\n\nCorrectly applying identities to arrive at correct answer 6 2a\n6 marks.\nCorrectly applying identities but arriving at wrong\nanswer 1 mark for each correct application with a max\nof 5 marks.\n\n(b) Correct answer can be established using different 5\nsteps / laws / rules / identities / dual relations.\n\nIndicative content\n\nX. Y.̅̅̅̅̅ (X̅ + Y) + Z̅\nX̅ + Y̅. X̅ + Y̅. Y + Z̅\nX̅ + Y̅ + Y̅. Y + Z̅\nX̅ + Y̅. Y + Z̅\nX̅ + 0 + Z̅\nX̅ + Z̅\n\nCorrectly applying De Morgan’s Law 1 mark. 1 2a\nCorrectly applying identities to arrive at correct answer\n4 marks. 4\nCorrectly applying identities but arriving at wrong\nanswer\n1 mark for each correct application with a max of 3\nmarks."
+ },
+ {
+  "id": "2022-Q4",
+  "year": 2022,
+  "q": 4,
+  "marks": 8,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "4. Write a Binary Search algorithm to search for a value in an array of characters and output its\nposition. You may assume that the search value exists in the array. [8]",
+  "img": "images/unit3/2022/q04.webp",
+  "msImg": "images/unit3/2022/ms04.webp",
+  "msText": "4. Indicative content 8\n\ndeclare searchChar as char\ndeclare first, last, m as integer\ndeclare myArray[] as char[]\n\ninput searchChar\nset first = 0\nset last = len(myArray[])- 1\n\nrepeat\nset m = (first + last) DIV 2\nif searchChar < myArray[m] then\nset last = m – 1\nelse\nset first = m + 1\nend if\nuntil (myArray[m] = searchChar)\noutput m\n\nDeclare and initialise variables 1 3c\nUse of outer loop 1 3c\nCorrect condition in outer loop 1 3c\nCorrect use of DIV or INT (to force m into an integer) 1 3c\nCorrect calculation to identify midpoint 1 3c\nSet first using midpoint 1 3c\nSet last using midpoint 1 3c\nOutput position 1 3c"
+ },
+ {
+  "id": "2022-Q5",
+  "year": 2022,
+  "q": 5,
+  "marks": 8,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "5. The following is an algorithm.\n1 declare subprocedure DivMod\n2\n3 x, y, a, b, c, ds is integer\n4\n5 output “Enter a three-digit integer (100 – 999): “\n6 input x\n7 if x > 99 AND x < 1000 then\n8 a = x DIV 100\n9 b = x MOD 100\n10 c = x MOD 10\n11 b = (b – c) DIV 10\n12 output a\n13 output b\n14 output c\n15 ds = (a + b + c)\n16 output ds\n17 y = ((a * 100) + (b * 10) + c)\n18 output y\n19 else\n20 output “error“\n21 end if\n22\n23 end procedure\n(a) Select appropriate test data to dry run the algorithm and give all outputs. [6]\n\n(b) Explain the purpose of the algorithm. [2]",
+  "img": "images/unit3/2022/q05.webp",
+  "msImg": "images/unit3/2022/ms05.webp",
+  "msText": "5. (a) Indicative content 6 2a 6\n\nInput Output\nInvalid input e.g. 99 or error\n1000 but not ‘a’\n365 3\n6\n5\n14\n365\n\n1 mark per row\n\n(b) The purpose of the algorithm is to confirm the input (1 2 2a 2\nmark) and output the digit sum (sum of the digits) (1\nmark)"
+ },
+ {
+  "id": "2022-Q6",
+  "year": 2022,
+  "q": 6,
+  "marks": 12,
+  "topics": [
+   "5. Systems analysis"
+  ],
+  "text": "6. (a) Describe the approach to analysis and design in the following software development\nmethodologies:\n\n(i) Waterfall [4]\n\n(ii) Agile [4]\n\n(b) (i) Describe one piece of documentation that should be produced during the analysis\nstage of software development. [2]\n\n(ii) Describe one piece of documentation that should be used during the maintenance\nstage of software development [2]",
+  "img": "images/unit3/2022/q06.webp",
+  "msImg": "images/unit3/2022/ms06.webp",
+  "msText": "6. (a) (i) One mark for each correct response up to a 4\nmaximum of four.\n\nDevelopers draft the design of a system up front and 1 1b\nit does not change.\n\nOnly once the analysis and design stages are 1 1b\ncomplete, developers cannot go back to a to make\nany changes.\n\nIf the analysis or design of the project are inaccurate 1 1b\nor incorrect in any way, the project will fail due to the\nrigidness of the waterfall methodology.\n\nRequires less communication between the client 1 1b\nand the developer.\n\nClient input is only required during analysis and at 1 1b\ntimes the design stage.\n\n(ii) One mark for each correct response up to a 4\nmaximum of four.\n\nDevelopers start with a simple project design and 1 1b\nrequirements.\n\nIterative approach as analysis and design relies on 1 1b\neach other.\n\nAnalysis informs design and the design informs 1 1b\nfurther analysis to be undertaken.\n\nChanges can be made after each phase of 1 1b\ndevelopment, analysis can be revisited, and designs\nchanged.\n\nStrong communication between the client and the 1 1b\ndeveloper should be regular\n\nClients are involved during all stages of development. 1 1b\n(b) (i) Questionnaires 2\nThese should be undertaken by a variety of\nstakeholders to support the analysis of the existing\nsystem. These questionnaires should measure the\neffectiveness of the current systems from the\nviewpoints of various stakeholders.\n\nObservations\nFormal observations should be undertaken by the\nanalysis team. These observers should monitor the\ninteractions stakeholders have of the current systems, 1b\nmaking relevant notes.\n\nRequirements\nAfter the analysis has been completed a formal set of\nrequirements should be produced for any proposed\nchanges of an existing system or implementation of a\nnew system.\n\n1 mark for name and 1 mark for description. 2\n\n(ii) Annotated code listings 2\nTo ensure effective maintenance of the source code\nfor any developer. A complete list of the annotated\nsource code is required to resolve issues or extend the\nsystem.\n\nAlgorithm designs\nA complete collection of all algorithm designs in\npseudocode or flow chart format should be required.\nThese can aide a future developer in following the\nlogic of a program for maintenance purposes. 1b\n\nData dictionaries\nA data dictionary is a document that contains the\nstructures of all databases, data types and the\nrelationship between them. This is useful for\nmaintaining, debugging and extending the data within\nthe system\n\n1 mark for name and 1 mark for description. 2b"
+ },
+ {
+  "id": "2022-Q7",
+  "year": 2022,
+  "q": 7,
+  "marks": 6,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "7. Every book contains a unique 13-digit International Standard Book Number (ISBN). An ISBN\ncomprises five parts: a GS1 assigned prefix, registration group, publisher, title and a check\ndigit. Each individual part is separated with a space or hyphen.\n\n• The GS1 assigned prefix must be 978 or 979.\n• The registration group must be a number between 01 and 99\n• The publisher must be a number between 00001 and 99999.\n• The title must be a number between 01 and 99.\n• The check digit must be a single digit.\n• A separator of each part which can be either a space (‘ ’) or hyphen (‘-’).\n\nExample: 978-11-08412-72-8\nProduce a Backus-Naur Form (BNF) definition for a 13-digit ISBN. [6]",
+  "img": "images/unit3/2022/q07.webp",
+  "msImg": "images/unit3/2022/ms07.webp",
+  "msText": "7. <digit> ::= 0 |1|2 . . . 8|9 1 2b 6\n\n<digits> ::= <digit><digit> 1 2b\n<pub> ::= <digit><digit><digit><digit><digit> 1 2b\n<prefix> ::= 978|979 1 2b\n<separator>::= “ “| - 1 2b\n<ISBN> ::= <prefix> <separator><digits>\n<separator><pub> <separator><digits> <separator>< digit > 1 2b\n\nAnswer not correct if BNF notation used incorrectly.\nMax of four marks."
+ },
+ {
+  "id": "2022-Q8",
+  "year": 2022,
+  "q": 8,
+  "marks": 6,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "8. Functional programming and logic programming are both declarative programming paradigms.\nExplain these two paradigms, giving an example language in each case:\n\n(a) Functional programming [3]\n\n(b) Logic programming [3]",
+  "img": "images/unit3/2022/q08.webp",
+  "msImg": "images/unit3/2022/ms08.webp",
+  "msText": "8. (a) One mark for each correct response to a maximum 3 1b\nof two and one mark for example.\n\nFunctional programming uses a series of function 1\ndefinitions which are evaluated as a mathematical\nexpression to solve a problem.\n\nFunctional programming is a declarative language 1\nwhich uses when programmer code what problem they\nwant to solve rather than how they are going to a\nspecific problem.\n\nFunctional programming is used in research and 1\ntesting.\n\nAn example of a functional programming language is 1\nHaskell or SQL.\n\n(b) One mark for each correct response to a maximum 3 1b 6\nof two and one mark for example.\n\nLogic programming is used to solve programming\nproblems using a specific knowledge base.\n\nLogic programming takes a problem or question and\nwill produce a solution based on this knowledge base.\n\nLogic programming is used in expert systems,\nmachine learning and artificial intelligence.\n\nAn example of a logic programming language is\nPROLOG or Mercury."
+ },
+ {
+  "id": "2022-Q9",
+  "year": 2022,
+  "q": 9,
+  "marks": 4,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "9. All computer languages should follow the same standards.\n\n(a) Explain the need for standardisation of computer languages. [2]\n\n(b) Describe two potential difficulties involved in agreeing these standards. [2]",
+  "img": "images/unit3/2022/q09.webp",
+  "msImg": "images/unit3/2022/ms09.webp",
+  "msText": "9. (a) Award one mark for each correct response up to a 2 1b 2\nmaximum of two.\n\nWhen new hardware or software is developed it needs\nto ensure it is compatible with existing hardware and\nsoftware.\n\nProducts developed by different companies need to\nmeet standards to ensure combability across\nplatforms.\n\nThere must be interoperability between new products\nand with existing products to exchange and use data.\n\nUsing standards ensures products can work as part of\nlarger system or network.\n\nExamples of standardised computer languages are\nHTML5, CSS3 and JavaScript which are maintained\nby W3C (World Wide Web Consortium)\n\n(b) Award one mark for each correct response up to a 2 1b 2\nmaximum of two.\n\nAll standards must be very detailed to ensure\nconsistency in their implementation which has high\ncosts in terms of time and money.\n\nCompanies and business will only agree to standards\nwhen they are in their own best interests.\n\nMany companies have different targets and goals, and\nthis can cause difficulties when agreeing on unified\nstandards.\n\nStandards need to be broad enough to ensure they\nmeet the demands of a wide range of complex\nproblems but specific enough that they are\nimplemented correctly."
+ },
+ {
+  "id": "2022-Q10",
+  "year": 2022,
+  "q": 10,
+  "marks": 4,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "10. Draw a truth table to prove the following:\n\nB AND NOT (A NOR B) = B [4]",
+  "img": "images/unit3/2022/q10.webp",
+  "msImg": "images/unit3/2022/ms10.webp",
+  "msText": "10. 4\nA B A NOR B NOT (A NOR B) B AND NOT (A NOR B)\n0 0 1 0 0\n0 1 0 1 1\n1 0 0 1 0\n1 1 0 1 1\n\nAward one mark for each correct column 3 2b\nAward one mark for correct combinations of A and B 1 2b"
+ },
+ {
+  "id": "2022-Q11",
+  "year": 2022,
+  "q": 11,
+  "marks": 9,
+  "topics": [
+   "1. Data structures",
+   "3. Algorithms and programs"
+  ],
+  "text": "11. This algorithm duplicates a three-dimensional array of length n. You can assume the array\n(myArray) has already been populated with data.\n\n1 declare i,j,k,n as integer\n2 declare myArray[n,n,n]\n3 declare myArrayCopy[n,n,n]\n4\n5 set i = 0\n6 set j = 0\n7 set k = 0\n8\n9 for i = 0 to n - 1\n10\n11 for j = 0 to n - 1\n12\n13 for k = 0 to n - 1\n14\n15 set myArrayCopy[i,j,k] = myArray[i,j,k]\n16\n17 next k\n18\n19 next j\n20\n21 next i\n\n(a) Evaluate the efficiency of the algorithm and using Big O notation, determine the growth\nrate for time performance. [5]\n\n(b) Determine the growth rate of memory space during a single run of the algorithm. [2]\n\n(c) Identify the type of time complexity and draw a graph of the algorithm to illustrate the\norder of time performance. Graph paper is not required. [2]",
+  "img": "images/unit3/2022/q11.webp",
+  "msImg": "images/unit3/2022/ms11.webp",
+  "msText": "11. (a) 1 mark for identifying i loop will execute n times 1 3c 5\n1 mark for identifying j loop will execute n2 times 1 3c\n1 mark for identifying k loop will execute n3 times 1 3c\n1 mark for determining that the order will be dominated 1 3c\nby n3 1 3c\n1 mark for determining that the growth rate for time\nperformance is O(n3)\n\n(b) The algorithm only uses two data structures, 2 three- 1 2b 2\ndimensional arrays. Therefore, total storage\nrequirements = 1.\n\nAs there is no change to the amount of data structures 1 2b\nbeing used, the growth rate for memory will be\nconstant O(1).\n\n(c) 2\nO(n3) polynomial complexity\n\nTime and Size axes labelled correctly 1 2b\nCorrect gradient of line 1 2b"
+ },
+ {
+  "id": "2022-Q12",
+  "year": 2022,
+  "q": 12,
+  "marks": 4,
+  "topics": [
+   "5. Systems analysis"
+  ],
+  "text": "12. Describe how data may be recovered if lost. [4]",
+  "img": "images/unit3/2022/q12.webp",
+  "msImg": "images/unit3/2022/ms12.webp",
+  "msText": "12. Data can be recovered from back-up of data simply by 1 1b 4\ncopying the back-up data back to the original location.\n\nTemporary data can be searched to find an autosaved 1\nversion of any files or data.\n\nData may be recovered using specialist software to 1\ndeep search for any deleted or lost data.\n\nUndergo a complete system restore to a previous point 1\nin time where the data is still available.\n\nArchived files kept off site could be used (eg after flood 1\nor fire)\n\nReturning to a previous version if data was lost during 1\nan update then running the update again.\n\nOne mark for each correct response to a maximum\nof four."
+ },
+ {
+  "id": "2022-Q13",
+  "year": 2022,
+  "q": 13,
+  "marks": 12,
+  "topics": [
+   "9. Economic, moral, legal, ethical and cultural issues relating to computer science"
+  ],
+  "text": "13. Discuss the importance of codes of conduct in promoting professional behaviour throughout\nthe software development stages.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across\nyour computer science course when answering this question. [12]",
+  "img": "images/unit3/2022/q13.webp",
+  "msImg": "images/unit3/2022/ms13.webp",
+  "msText": "13. Indicative content 1b 12\n\nA code of conduct is a formal written document that\noutlines the acceptable workplace and ethical\nstandards to which employees must abide.\n\nEach employee or stakeholder agrees to act according\nto the clear guidelines outlines in a code of conduct\nusually by signing a formal contract.\n\nA code of conduct may include standards on privacy,\nsecurity, damage, access levels, copyright\ninfringement, ethics and wellbeing.\n\nIf an employee or stakeholder breaks a code of\nconduct, then action can be taken against them for\nbreaching this contract.\n\nDisciplinary proceedings and policies are usually\nclearly laid out within a code of conduct which outline\nwhat action is taken in a breach.\n\nIn software development when working with both\ninternal and external stakeholders abiding by a code of\nconduct is essential.\n\nThere are other codes of conduct professionals should\nadhere to outside of their employment based on their\nchosen career.\nThe British Computer Society outlines its own code of\nconduct for Computing and IT professionals to ensure\nintegrity in their profession.\n\nThe BCS code of conduct compromises of four key\nprinciples: public interest, professional competence\nand integrity, duty to relevant authority and duty to the\nprofession.\n\nEach principle outlines standards to which each\nprofessional should abide to ensure their professional\nintegrity in IT and Computing.\n\nPublic interest standards include having due regard for\npublic health, privacy, security, the environment and of\nthe wellbeing of others; conduct professional activity\nwithout discrimination on the grounds of sex, sexual\norientation, nationality, ethnic origin etc.\n\nDuring the analysis stage of development there will be\na lot of communication with external stakeholders such\nas third-party businesses or clients. It is essential that\nwhen dealing with the public that employees act with\nthis due regard.\nProfessional competence and integrity standards\ninclude only undertaking work for that is in your\nprofessional competence, not claim a level of skill you\ndo not possess and reject and not make offer or\nbribery in your work.\n\nDuring the analysis and design stages of the software\ndevelopment process it is essential that a company or\nprofessional only undertakes work of which they\ncapable and do not overpromise on what the can\ndeliver.\n\nProfessional competence and integrity standards\ninclude only undertaking work for that is in your\nprofessional competence, not claim a level of skill you\ndo not possess and reject and not make offer or\nbribery in your work.\n\nDuty to relevant authority standards include avoid any\nsituation that may cause a conflict of interest, accept\nany responsibility for your work and not disclose any\nconfidential information for personal gain.\n\nDuring design and testing stages of development is it\nessentials that employees to not disclose any\nconfidential information, many software companies\ninclude a non-disclosure agreement within their\nemployment contracts.\n\nDuty to the profession standards include upholding the\nreputation of the BCS, encourage others in\nprofessional development and seek to improve\nprofessional standards at all times.\n\nThroughout all stage of the software development\nprocess it is essential to continually reflect professional\ndevelop and maintain recognised standards.\n\nOther code of conducts with in the Computing\nprofession include Association for Computing\nMachinery (ACM) code of ethics and professional\nconduct.\n\nTotal 100\nBand Q12 AO1b - Max 12 marks\n\n9 – 12 marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which is coherent,\nrelevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear knowledge of the\ntopics as specified in the indicative content. Clear knowledge is defined as responses that\n3 provide relevant detailed points of the indicative content, which relate to an extensive amount\nof the indicative content.\n• addressed the question appropriately with minimal repetition and no irrelevant material\n• has presented a balanced discussion and justified their answer with examples\n• effectively drawn together different areas of knowledge, skills and understanding from all\nrelevant areas across the course of study\n• used appropriate technical terminology confidently and accurately.\n\n5 - 8 marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements of coherence,\nrelevance, and logical structure\n• shown adequate understanding of the requirements of the question and a satisfactory\nknowledge of the topics as specified in the indicative content. Satisfactory knowledge is\n2 defined as responses that provide relevant points of the indicative content, which relate to the\nindicative content.\n• presented a discussion with limited examples\n• drawn together different areas of knowledge, skills and understanding from a number of areas\nacross the course of study\n• used appropriate technical terminology.\n\n1- 4 marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n• produced a discussion which is not well developed\n1 • attempted to address the question but has demonstrated superficial knowledge of the topics\nspecified in the indicative content. Superficial knowledge is defined as responses that provide\nlimited relevant points of the indicative content, which relate to a limited amount the indicative\ncontent.\n• used limited technical terminology.\n\n0 Response not credit worthy or not attempted.\n\n1500U30-1 WJEC GCE A Level Computer Science – Unit 3 MS S22/CB"
+ },
+ {
+  "id": "2023-Q1",
+  "year": 2023,
+  "q": 1,
+  "marks": 8,
+  "topics": [
+   "1. Data structures"
+  ],
+  "text": "1. (a) Explain the operation of a hash table. [4]\n\n(b) This is a diagram of a hash table:\n\nKey Value\n\n1001 Apple\n\n1002 Berry\n\n1003 Kiwi\n\n1004 Lime\n\n1005 Mango\n\n1006 Pear\n\n1007 Pineapple\n\n(i) Redraw the hash table after “1008, Orange” has been added and “1003, Kiwi” has\nbeen deleted. [2]\n\n(ii) Starting from the modified hash table resulting from (b)(i) redraw the hash table\nafter “1006, Peach” has been added. [2]",
+  "img": "images/unit3/2023/q01.webp",
+  "msImg": "images/unit3/2023/ms01.webp",
+  "msText": "1. (a) One mark for each correct answer up to a maximum of four. 4\n\nA hash table stores data using a key/index and a value. 1\n\nA hashing algorithm is used to generate a key to identifying at 1\nwhich location the data can be stored.\n\nThe MOD operation is commonly used in a hashing algorithm to 1\ngenerate the key.\n\nData can be retrieved using the key to return the value which is 1\ndirect access.\n\nIf the hashing algorithm generate a key that is already present in 1\n1b\nthe hash table problems can occur such data collision.\n\nTo avoid this one solution would be to used separate chaining 1\nwhere the hash table would use a dynamic data structure like a\nlinked list to so values of the same key.\n\nSeparate chaining would slow the down the overall retrieval for 1\ndata as both the hash table and linked list would both need to be\nsearched.\n\nAnother solution would linear probing which would store the data 1\nin the next available location and assign a new key.\n\n(b) (i) Key Value 2\n1001 Apple\n1002 Berry\n1004 Lime\n1005 Mango 2a\n1006 Pear\n1007 Pineapple\n1008 Orange\n\n1 mark for correct position of Orange. 1\n1 mark for correct removal of Kiwi. 1\n(ii) 1 mark for identifying linear probing or suitable description of 1 2\nadding the value in the next available position.\n\nKey Value\n1001 Apple\n1002 Berry\n1004 Lime\n1005 Mango\n1006 Pear\n1007 Pineapple\n1005 Orange\n1 1006 Peach\n\n1 mark for correct position of 1006, Peach.\n\nOR 2a\n\n1 mark for identifying separate chaining or suitable description of\n1 placing the value in a separate data structure.\n\nKey Value\n1001 Apple\n1002 Berry\n1004 Lime\n1005 Mango\n1006 Pear → ⚫ Peach 1\n1007 Pineapple\n1005 Orange\n\n1 mark for correct position of 1006, Peach."
+ },
+ {
+  "id": "2023-Q2",
+  "year": 2023,
+  "q": 2,
+  "marks": 8,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "2. Explain the differences between procedural and object orientated programming paradigms,\ngiving suitable examples for each. [8]",
+  "img": "images/unit3/2023/q02.webp",
+  "msImg": "images/unit3/2023/ms02.webp",
+  "msText": "2. One mark for each correct answer up to a maximum of 8\neight.\n\nProcedural programming supports a logical step-by-step 1\nprocess such as implementing an algorithm.\n\nProcedural programming follows a top down approach. 1\n\nAllows the programmer to define precisely each step when 1\nperforming a task.\n\nProvides close control over the underlying operation of the 1\nhardware\n\nPrograms are divided into functions. 1\n\nProcedural programming relies of the use of iteration, sequence 1 1b\nand section.\n\nExamples of PP include Pascal and C. 1\n\nObject orientated programs are divided into objects, classes and 1\nmethods.\n\nCan use inheritance to reduce code duplication and flexibility. 1\n\nAllows data to be encapsulated making data more secure. 1\n\nEasier to expand programs and multiple developers can work on 1\none project without affecting one and others code.\n\nExamples of OOP are C++ and Java. 1"
+ },
+ {
+  "id": "2023-Q3",
+  "year": 2023,
+  "q": 3,
+  "marks": 4,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "3. Using the following Truth Table express p as a Boolean expression:\n\nA B C p\n\n0 0 0 0\n\n0 0 1 1\n\n0 1 0 1\n\n0 1 1 1\n\n1 0 0 0\n\n1 0 1 1\n\n1 1 0 0\n\n1 1 1 0\n[4]",
+  "img": "images/unit3/2023/q03.webp",
+  "msImg": "images/unit3/2023/ms03.webp",
+  "msText": "3. 4\nA B C 𝐴 𝐵 𝐶 𝐴. 𝐵. 𝐶 𝐴. 𝐵. 𝐶 𝐴. 𝐵. 𝐶 𝐴. 𝐵. 𝐶\n0 0 0 1 1 1 0 0 0 0\n0 0 1 1 1 0 1 0 0 0\n0 1 0 1 0 1 0 1 0 0\n0 1 1 1 0 0 0 0 1 0\n1 0 0 0 1 1 0 0 0 0\n1 0 1 0 1 0 0 0 0 1\n1 1 0 0 0 1 0 0 0 0\n1 1 1 0 0 0 0 0 0 0 2b\n\np = A. B. C + A. B. C + A. B. C + A. B. C\n\nAward one mark for each correct expression (as in the columns)\n1\nB. A + C. B 1\n1\nAward full marks for correct simplified expression 1"
+ },
+ {
+  "id": "2023-Q4",
+  "year": 2023,
+  "q": 4,
+  "marks": 10,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "4. Clearly showing each step, simplify the following Boolean expressions using Boolean algebra,\nidentities and De Morgan’s Law where appropriate.\n\n(a) A.(1+ C) + B.(A + B) [5]\n\n[5] (b) X. ( Y + Z )+ Z.X",
+  "img": "images/unit3/2023/q04.webp",
+  "msImg": "images/unit3/2023/ms04.webp",
+  "msText": "4. (a) Correct answer can be established using different steps / laws / 5\nrules / identities / dual relations.\n\nA. (1 + C) + B̅. (A + B)\nA. 1 + A. C + B̅. (A + B)\nA. 1 + A. C + B̅. A + B̅. B 2a\nA + A. C + B̅. A + B̅. B\nA + A. C + B̅. A + 0\nA + B̅. A\nA\n\nCorrectly applying identities to arrive at correct answer 5 marks\nCorrectly applying identities but arriving at wrong answer 1 mark 5\n\n(b) Correct answer can be established using different steps / laws / 5\nrules / identities / dual relations.\n\nX. (Y + Z̅̅̅̅̅̅̅) + Z̅ . X\nX. (Y̅ . Z̅) + Z̅ .X\n2a\nX. Y̅ . X. Z̅ + Z̅ . X\nX. Y̅. Z̅ + Z̅. X\nZ̅. X\nX. Z̅\n\nCorrectly applying identities to arrive at correct answer 5 marks 5\n\nCorrectly applying identities but arriving at wrong answer 1 mark"
+ },
+ {
+  "id": "2023-Q5",
+  "year": 2023,
+  "q": 5,
+  "marks": 8,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "5. Write a quicksort algorithm, to sort an array of integers into ascending order. [8]",
+  "img": "images/unit3/2023/q05.webp",
+  "msImg": "images/unit3/2023/ms05.webp",
+  "msText": "5. Indicative content 8\n\n1 Declare subprocedure QuickSort(myArray is integer, indexLow\nis integer, indexHi is integer)\n2\n3 Declare pivot is integer\n4 Declare temp is integer\n5 Declare low is integer\n6 Declare high is integer\n7\n8 set low = indexLow\n9 set high = indexHi\n10\n11 set pivot = myArray [(int((indexLow + indexHi)/2))]\n12\n13 while (low <= high)\n14\n15 while (myArray[low] < pivot and low < indexHi)\n16 set low = low + 1\n17 end while 3a\n18\n19 while (pivot < myArray[high] and high > indexLow)\n20 set high = high – 1\n21 end while\n22\n23 if (low <= high) then\n24 set temp = myArray[low]\n25 set myArray[low] = myArray[high]\n26 set myArray[high] = temp\n27 set low = low + 1\n28 set high = high - 1\n29 end if\n30 end while\n31\n32 if (indexLow < high) then QuickSort(myArray , indexLow, high)\n33 if (low < indexHi) then QuickSort(my Array, low, indexHi)\n34\n35 End Procedure\n\nOne mark for each of the following up to a maximum of 8:\n\nDeclare / call sub procedure ‘QuickSort’ with a parameter– Line\n1\n1\n\nDeclaring variables – Lines 3 to 4 1\n\nInitialise pointers (high and low) – Lines 8 to 9 1\n\nSet pivot to data at midpoint – Lines 11 1\n\nOuter loop with terminating condition – Line 13 1\n\nCompare data with pivot – Lines 15 and 19 1\n\nIncrement / decrement pointers – Lines 16 and 20 1\n\nSwap elements – Lines 24 to 26 1\n\nRecursion index low, temp high – Line 32 1\n\nRecursion index high, temp low – Line 33\n1"
+ },
+ {
+  "id": "2023-Q6",
+  "year": 2023,
+  "q": 6,
+  "marks": 4,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "6. State the purpose of validation and verification, giving a suitable method for each. [4]",
+  "img": "images/unit3/2023/q06.webp",
+  "msImg": "images/unit3/2023/ms06.webp",
+  "msText": "6. One mark for each correct answer up to a maximum of four. 4\n\nValidation is used to ensure any data that is entered by the user 1\nis meets specific requirements / is reasonable / accurate.\n\nValidation and verification are used to minimise the risk of 1\nhuman error when inputting data.\n\nValidation check can include format checks, range check, types 1 1b\nchecks and presence checks.\n\nVerification is used to check that the data entered by the user is 1\nconsistent.\n\nThe main methods of verification is double entry and comparing 1\nthe data to the original source such a proof reading."
+ },
+ {
+  "id": "2023-Q7",
+  "year": 2023,
+  "q": 7,
+  "marks": 10,
+  "topics": [
+   "1. Data structures",
+   "3. Algorithms and programs"
+  ],
+  "text": "7. An online grocery store uses binary trees. These binary trees can be traversed using a variety\nof methods.\n\n(a) Describe the following methods of traversal and give an example of why each method\nwould be used in the grocery store.\n\n(i) In-order traversal [3]\n\n(ii) Post-order traversal [3]\n\n(iii) Pre-order traversal [3]\n\n(b) Draw an example of a balanced binary tree for grocery items. [1]",
+  "img": "images/unit3/2023/q07.webp",
+  "msImg": "images/unit3/2023/ms07.webp",
+  "msText": "7. (a) (i) In-order traversal is applied by visiting the left subtree first 1 3\n(1 mark) then root (1 mark) and finally the right subtree. This 1\nmethod could be when searching for a grocery item (1 mark). 1\n2a\n\nAccept any suitable example.\n\n(ii) Post-order traversal is applied by visiting the left subtree first 1 3\n(1 mark) then right subtree (1 mark) and finally the root. This 1\nmethod could be used to delete all the grocery store data 1\n(1 mark). 2a\n\nAccept any suitable example.\n\n(iii) Pre-order traversal is applied by visiting the root first (1 mark) 1 3\nthen left subtree (1 mark) and finally the right subtree. This 1\nmethod could be used to create a copy of the grocery store data 1\n(1 mark). 2a\n\nAccept any suitable example.\n\n(b) 1 Cheese\n\nApples Tomatoes\n\n2a\nBanana Swede\n\n1 mark for suitable example of a balanced tree. 1"
+ },
+ {
+  "id": "2023-Q8",
+  "year": 2023,
+  "q": 8,
+  "marks": 9,
+  "topics": [
+   "7. Software engineering"
+  ],
+  "text": "8. Giving suitable examples, describe the types of software tool that have been designed to\nassist in the following:\n\n(a) Analysis and planning [3]\n\n(b) Software development [3]\n\n(c) Version management [3]",
+  "img": "images/unit3/2023/q08.webp",
+  "msImg": "images/unit3/2023/ms08.webp",
+  "msText": "8. (a) One mark for each correct answer up to a maximum of three 3\n\nAnalysis and planning software tools are used in the producing 1\nof designs.\n\nPlanning a system structure can be through the uses of flow 1\nchart software or UML software.\n\nThese pieces of software allow the developers to produce 1\nplanning and design documents for individual cases such as the 1b\nend use or another developer.\n\nAnalysis software tools are also available to be used in 1\nrequirements engineering and management. This software can\nbe used to record and monitor requirements, use and test\ncases.\n\nCASE development tools (specific) / Rational Rose 1\n\n(b) One mark for each correct answer up to a maximum of three 3\n\nIntegrated development environments (IDEs) are typical pieces 1\nof software used in development.\n\nIDEs can provide a wide range of tools including debugging 1\nsuch as automatic error checking and break points.\n1b IDEs also allow developers to produce test cases for their 1\nsoftware as they develop.\n\nIDEs can also be used to support multiple developers in the 1\ndevelopment of a single project.\n\n(c) One mark for each correct answer up to a maximum of three 3\n\nProgram version management software is used as repository for 1\ndifferent stages of code development.\n\nVersion can be submitted to a version management software to 1\ntrack and record the changes in projects.\n\nVersion management software is useful when multi developers 1\nare working on a single project, it ensures not one develop 1b\noverwrites someone else code.\n\nVersion management software can also be used to roll-back 1\nsoftware if a program becomes corrupt during the development\nprocess.\n\nAccept a suitable example of VCS e.g. Git / Github 1"
+ },
+ {
+  "id": "2023-Q9",
+  "year": 2023,
+  "q": 9,
+  "marks": 5,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "9. A QR code generator uses a string to produce a WiFi access QR code. The string comprises\nthe QR code type, encryption type, network name (SSID) and password. The string is\nseparated using colons.\n\n• The QR code type is WIFI.\n• Colon (:)\n• Encryption can be either WEP or WPA.\n• The network name can contain only lowercase letters, uppercase letters and digits.\n• The password can contain lowercase letters, uppercase letters, special characters and\ndigits.\n\nExample: WIFI:WEP:WJECWiFiPublic:Pa$$w0rd1\n\nProduce a Backus-Naur Form (BNF) definition for the string. [5]",
+  "img": "images/unit3/2023/q09.webp",
+  "msImg": "images/unit3/2023/ms09.webp",
+  "msText": "9. One mark for each correct answer up to maximum of five. 5\n\n<upper> ::= A|B|C . . . Y|Z 1\n<lower> ::= a|b|c . . . y|z\n<digit> ::= 0|1|2 . . . 8|9\n<special> ::= !|“|£ . . . @|*\n\n<letterdigit>::=<upper>|<lower>|<digit> 1\n<character>::= <letterdigit>|<special> 2a\n<name>::=<letterdigit >|< letterdigit ><name> 1\n<password> ::= <character>|<character><password > 1\n<encryption>::=WEP|WPA 1\n<string>::=WIFI: <encryption>:<name>:<password> 1\n\nAnswer not correct if BNF notation used incorrectly.\nMust include colon (:) for full marks."
+ },
+ {
+  "id": "2023-Q10",
+  "year": 2023,
+  "q": 10,
+  "marks": 4,
+  "topics": [
+   "8. Program construction"
+  ],
+  "text": "10. Giving suitable examples, describe the differences between translation and execution errors.\n[4]",
+  "img": "images/unit3/2023/q10.webp",
+  "msImg": "images/unit3/2023/ms10.webp",
+  "msText": "10. One mark for definition, one mark for example. 2 4\n\nTranslation errors – usually identified by a compiler where the\ninstructions given cannot be translated to machine code due\nerrors.\n\nSyntax error\ne.g. IF without ENDIF or punctuation error or spelling error if\ncorrect words given\n\nLinking error\ne.g. calling a standard function where the correct library has not\nbeen linked to the program\n\n1a Semantic Error\ne.g. Variable declared illegally\n\nOne mark for definition, one mark for example. 2\n\nExecution/Runtime errors – Even though a program will compile\nand execute it could unexpectedly crash or produce incorrect\nresults.\n\nLogical error\ne.g. division by 0 or use of incorrect logical/comparative operator\n\nFile handling e.g. When an attempt is made to write to a file that\ndoes not exist."
+ },
+ {
+  "id": "2023-Q11",
+  "year": 2023,
+  "q": 11,
+  "marks": 8,
+  "topics": [
+   "8. Program construction"
+  ],
+  "text": "11. Describe the difference between compilers and interpreters. Give one example of a language\nwhich is compiled and one example of a language which is interpreted. [8]",
+  "img": "images/unit3/2023/q11.webp",
+  "msImg": "images/unit3/2023/ms11.webp",
+  "msText": "11. One mark for each correct answer up to maximum of eight. 8\n\nCompilers and interpreters are all examples of translators.\nTranslators are pieces of software used to convert one type of 1\nprogramming language to another.\n\nCompilers convert high-level programming language source\ncode into object and machine code, run through a single 1\nexecutable file.\n\nThe compilation process can throw multiple errors which at\ntimes can make debugging more difficult than using an 1\ninterpreter.\n\nMany languages such as C++ and VB.Net are compiled and\nproduce a single executable targeted to one platform or 1\noperating system.\n1b Once an application is compiled it is difficult to review the source\n1\ncode making intellectual property easier to protect.\n\nUnlike compilers, interpreters convert high-level programming\n1\nlanguage source code line-by-line.\n\nAn interpreter translates a single line of code into machine code\n1\nthen executes it before moving onto the next.\n\nAn interpreted application does not produce an executable file,\nmeaning source code must be interpreted each time the 1\napplication is run.\n\nTo execute interpreted source code the code needs to be freely 1\navailable making intellectual property harder to protect.\n\nAn example of an interpreted language is Python."
+ },
+ {
+  "id": "2023-Q12",
+  "year": 2023,
+  "q": 12,
+  "marks": 9,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "12. This is an algorithm which searches for consecutive data items in three separate one\ndimensional arrays all of size n. You can assume all the arrays have already been populated\nwith data.\n\nAlgorithm Search\ndeclare i as integer\ndeclare myArray1[n] as integer[]\ndeclare myArray2[n] as integer[]\ndeclare myArray3[n] as integer[]\ndeclare found as string\nset i = 0\nset found = “”\ndo\nif myArray1[i] = myArray1[i+1] then\nset found = found + myArray1[i] + “ “\nend if\nif myArray2[i] = myArray2[i+1] then\nset found = found + myArray2[i] + “ “\nend if\nif myArray3[i] = myArray3[i+1] then\nset found = found + myArray3[i] + “ “\nend if\nset i = i + 1\nwhile (i < n)\noutput “Consecutive data items found: “ , found\n\n(a) Evaluate the efficiency of the algorithm and using Big O notation, determine the growth\nrate for time performance. [5]\n\n(b) Draw a graph of the algorithm to illustrate and identify its order of time performance.\nGraph paper is not required. [4]",
+  "img": "images/unit3/2023/q12.webp",
+  "msImg": "images/unit3/2023/ms12.webp",
+  "msText": "12. (a) 1 mark for identifying i loop will execute n times 1 5\n1 mark for 3 operations outside the loop 1\n1 mark for correct numbers of possible operations 7n + 3 1\n1 mark for determining that the order will be dominated by n 1 3c\n1 mark for determining that the growth rate for time performance 1\nis O(n)\n\n(b) 4 Linear Complexity O(n)\n\nO(n)\ncomplete 2a\nto\nTime\n\nSize of data\n\nTime axis labelled correctly 1\nSize axis labelled correctly 1\nCorrect gradient of line 1\nCorrect identifying linear (complexity). 1"
+ },
+ {
+  "id": "2023-Q13",
+  "year": 2023,
+  "q": 13,
+  "marks": 13,
+  "topics": [
+   "6. System design"
+  ],
+  "text": "13. Discuss contemporary approaches to human-computer interaction.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across\nyour computer science course when answering this question. [13]",
+  "img": "images/unit3/2023/q13.webp",
+  "msImg": "images/unit3/2023/ms13.webp",
+  "msText": "13. Indicative content 13\n\n• Contemporary devices including smart phones and tablets\nnow do not adopt the traditional interaction technologies\nsuch as a keyboard and mouse.\n• Many devices now employ different methods of human-\ncomputer interaction including voice input, touch screen,\nforce feedback, virtual and augmented reality.\n• Voice input is not common in the everyday smart device\nincluding mobile phones and digital assistants.\n• Many voice-controlled devices use a trigger word to activate\nthem and can carry out a number of computation operations\nsuch as playing a song or ordering washing powder.\n• Sometimes the ambiguity of the spoken language can have\nan effect on how these operate.\n• For example, accents and background noise could impact on\nthe quality of the interaction and cause issues.\n• Phrases that are pronounced the same such as to, two and\ntoo also can sometimes cause issues for voice controlled.\n• This could have impacts on privacy as many companies\nstore all the phrases that are spoken to each device.\n• Also, people may overhear what commands you are saying\nwhereby your interaction instantly becomes public.\n1b\n• Touch screen are also now commonplace in everyday life,\ntouch screen allows gesture-controlled operations such a\npinch-zoom and swiping.\n• Touch screens are simple and natural to use and can be\nlearnt very quickly.\n• Although touch screen requires dexterity which may not be\nsuitable for all users.\n• Touch screen technology can also be fragile and expensive\nto replace. More often than not, if a touch screen interface\nbreaks the device becomes unusable.\n• Virtual and augmented reality interfaces are also growing\nexponentially within the computing industry.\n• Virtual reality allows full immersive experience for users and\nallows user to interact with digital interfaces like never\nbefore.\n• Hardware such as omnidirectional treadmills, VR headsets,\nin-ear aural headphones and touch controllers all heighten\nthe sense of a different reality.\n• Augmented reality allows the virtual work to mixed with the\nreal world.\n• Examples of AR are in mobile games and mobile phone app\nfilters.\n\nTotal 100\nBand Q13 AO1b - Max 13 marks\n\n10-13 marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which is coherent,\nrelevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear knowledge of\nthe topics as specified in the indicative content. Clear knowledge is defined as responses\n3 that provide relevant detailed points of the indicative content, which relate to an extensive\namount of the indicative content.\n• addressed the question appropriately with minimal repetition and no irrelevant material\n• has presented a balanced discussion and justified their answer with examples\n• effectively drawn together different areas of knowledge, skills and understanding from all\nrelevant areas across the course of study\n• used appropriate technical terminology confidently and accurately.\n\n5-9 marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements of coherence,\nrelevance, and logical structure\n• shown adequate understanding of the requirements of the question and a satisfactory\nknowledge of the topics as specified in the indicative content. Satisfactory knowledge is\n2\ndefined as responses that provide relevant points of the indicative content, which relate to\nthe indicative content.\n• presented a discussion with limited examples\n• drawn together different areas of knowledge, skills and understanding from a number of\nareas across the course of study\n• used appropriate technical terminology.\n\n1-4 marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n• produced a discussion which is not well developed\n1 • attempted to address the question but has demonstrated superficial knowledge of the\ntopics specified in the indicative content. Superficial knowledge is defined as responses\nthat provide limited relevant points of the indicative content, which relate to a limited\namount the indicative content.\n• used limited technical terminology.\n\n0 Response not credit worthy or not attempted.\n\n1500U30-1 WJEC GCSE Computer Science - Unit 3 MS S23/DM"
+ },
+ {
+  "id": "2024-Q1",
+  "year": 2024,
+  "q": 1,
+  "marks": 8,
+  "topics": [
+   "1. Data structures"
+  ],
+  "text": "1. (a) Explain, giving a suitable example for each, the difference between a two-dimensional\nand a three-dimensional array. [4]\n(b) This is a graphical representation of a two-dimensional string array:\n\njuly[n,n]\n0 1 2 3 4 5 6\n0 Mon Tue Wed Thu Fri Sat Sun\n1 01 02 03 04 05 06 07\n2 08 09 10 11 12 13 14\n3 15 16 17 18 19 20 21\n4 22 23 24 25 26 27 28\n5 29 30 31 X X X\n\nDescribe how you would update the empty element in the array to X. [2]\n\n(c) This is a representation of a two-dimensional integer array containing the values 1 to 9:\n2D = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nDescribe how you would change the value 8 to 10 in the 2D array. [2]",
+  "img": "images/unit3/2024/q01.webp",
+  "msImg": "images/unit3/2024/ms01.webp",
+  "msText": "1 (a) Award 1 mark for edit for 2D and 3D maximum of 2 4\nmarks.\n\nA two-dimensional array is a collection of values stored 1\nin rows and columns.\n\nA two-dimensional array can be thought of as a table of 1\nvalues or a matrix.\n\nEach value in a two-dimensional array can be 1\naccessed using two indices e.g. 2D [1][1]\n\nA three-dimensional array is a collection of values 1\nstored in rows, columns and layers.\n\nA three-dimensional array can be thought of as a cube 1\nof values or a tensor. 1b\nEach value in a three-dimensional array can be 1\naccessed using three indices e.g. 3D [1][1][1]\n\nAward 1 mark for each correct example up to a\nmaximum of two marks.\n\nAn example use of a two-dimensional array would be 1\nto store a table of player scores in a game.\n\nAn example use of a three-dimensional array would be 1\nto store the RGB colour channel values of a specific\npixel in an image.\n\nAccept any suitable example(s).\n\n1 (b) The value can be updated by setting july[5,6] =\n\"X\"\n1\nAward 1 mark for correct array name july and 1\nassignment of string \"X\" 2a 2\nAward 1 mark for correct indices [6,5]/[5,6]\n\nAccept [6][5]\n1 (c) The value can be updated by setting 2D[2,1] = 10\n\nAward 1 mark for correct array 2D and assignment 1\nof integer 10 1\n2a 2 Award 1 mark for correct indices [2,1]\n\nAccept [2][1]"
+ },
+ {
+  "id": "2024-Q2",
+  "year": 2024,
+  "q": 2,
+  "marks": 8,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "2. Computer languages such as HTML and CSS are standardised.\n\n(a) Describe the need for the standardisation of computer languages. [4]\n\n(b) Explain, giving a suitable example, the potential difficulties involved in agreeing and\nimplementing standards. [4]",
+  "img": "images/unit3/2024/q02.webp",
+  "msImg": "images/unit3/2024/ms02.webp",
+  "msText": "2 (a) Award 1 mark for each correct response up to a 4\nmaximum of 4 marks.\n\nStandardisation of computer languages ensures that 1\ndifferent systems can understand and communicate\nwith each other using the same language.\n\nStandardisation helps to avoid bugs and errors that can 1\noccur when different systems use the same language\nin different ways.\n\nStandardisation enables interoperability, making it 1\neasier to develop software that works across different\nplatforms and devices.\n\nStandardisation makes the software development 1 1b\nprocess simpler by providing a clear set of rules for\nwriting and understanding code.\n\nStandardisation makes it easier for developers to learn 1\nand use a language as they only need to learn one\nstandard rather than multiple variations.\n\nStandardisation enable developers to create secure 1\nand high-quality software across different devices.\n\nAn example of a computer language standard is 1\nECMAScript which is the syntax standard used for\nJavaScript.\n\nAccept any suitable example(s).\n2 (b) Award 1 mark for each correct response up to a 4\nmaximum of 3 marks.\n\nDifferent companies may have different goals and 1\npriorities, making it difficult to agree on what should be\nincluded in a standard.\n\nThe process of developing a standard can be time- 1\nconsuming and complex, involving multiple iterations\nand revisions.\n\nThere may be opposition from developers who are 1\nused to working with a different, non-standard version\nof the language.\n\nExisting software systems may not be compatible with 1 1b\nnew agreed standards, leading to a resistance for\nchange from some companies.\n\nThere may be a potential conflict or disagreement 1\nbetween competing business interests of companies.\n\nAward 1 mark for correct example\n\nAn example of a computer language standard that 1\nfaced difficulties is HTML5 which took several years,\nand multiple development iterations led by the World\nWide Web Consortium (W3C).\n\nAccept any suitable example(s)."
+ },
+ {
+  "id": "2024-Q3",
+  "year": 2024,
+  "q": 3,
+  "marks": 12,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "3. Clearly showing each step, simplify the following Boolean expressions using Boolean algebra,\nidentities and De Morgan’s Law where appropriate.\n\n(a) (1.X + Y.Y).X + X.Z [6]\n\n(b) (A.A + A.A).1 + B.C.0 [6]",
+  "img": "images/unit3/2024/q03.webp",
+  "msImg": "images/unit3/2024/ms03.webp",
+  "msText": "3 (a) Correct answer can be established using different 6\nsteps / laws / rules / identities / dual relations.\n\nIndicative content\n\n(1. X + Y. Y̅̅̅̅̅ ). X̅ + X. Z\n(1. X + Y̅ + Y̅). X̅ + X. Z De Morgan’s\n(X + Y̅ + Y̅). X̅ + X. Z Identity\n(X + Y̅). X̅ + X. Z Idempotent\nX̅. X + X̅. Y̅ + X. Z Distribution\n0 + X̅. Y̅ + X. Z Complement\n2a X̅. Y̅ + X. Z Identity\n\nAward 1 mark for correctly applying De Morgan’s 1\nLaw.\n\nAward 5 marks for applying identities to arrive at 5\ncorrect answer.\n\nCorrectly applying identities but arriving at wrong\nanswer 1 mark for each correct application with a max\nof 4 marks.\n\n3 (b) Correct answer can be established using different 6\nsteps / laws / rules / identities / dual relations.\n\nIndicative content\n\n(A.̅ A + A.A). 1 + B. C. 0\n(A.̅ A + A.A). 1 + 0 Identity\n(A.̅ A + A.A). 1 Identity\nA.̅ A + A. A Identity\nA.̅ A + A Idempotent\n0 + A Complement 2a\nA Complement\n\nAward 6 marks for correctly applying identities to\narrive at correct answer. 6\n\nCorrectly applying identities but arriving at wrong\nanswer\n1 mark for each correct application with a max of 5\nmarks."
+ },
+ {
+  "id": "2024-Q4",
+  "year": 2024,
+  "q": 4,
+  "marks": 8,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "4. Write an algorithm to search an unsorted one-dimensional array of strings and replace any\nduplicate values with the string “X” and then output the array. [8]",
+  "img": "images/unit3/2024/q04.webp",
+  "msImg": "images/unit3/2024/ms04.webp",
+  "msText": "4 Indicative content 8\n\ndeclare i, j, length as integer\ndeclare myArray as string[]\n\nset i = 0\nset length = len(myArray[])- 1\n\nfor i to length\nif myArray[i] <> \"X\" then\nset j = i + 1\nfor j to length\nif myArray[j] <> \"X\" then\nif myArray[i] = myArray[j] then\nset myArray[j] = \"X\"\nend if\n3c end if\nnext j\nend if\nnext i\n\noutput myArray\n\nDeclare and initialise variables 1\nCorrect determination of length 1\nUse of outer loop 1\nUse of inner loop 1\nCorrect starting condition for inner loop 1\nCorrect condition to check for duplication 1\nSet any duplicate values to \"X\" 1\nOutput array 1"
+ },
+ {
+  "id": "2024-Q5",
+  "year": 2024,
+  "q": 5,
+  "marks": 8,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "5. This algorithm validates a password for a given string.\n\n1 declare password as string\n2 declare digits as char[]\n3 declare special as char[]\n4 declare length, i as integer\n5 declare valid, w, x, y, z as Boolean\n6 set digits = {'0','1','2','3','4','5','6','7','8','9'}\n7 set special = {'!','@','£','*','?'}\n8 set length = 8\n9 set i, j = 0\n10 set valid, x, y, z = FALSE\n11\n12 do\n13 output \"Enter a password: \"\n14 input password\n15 if len(password) >= length\n16 set x = TRUE\n17 end if\n18 for i = 0 to len(password) - 1\n19 for j = 0 to len(digits) - 1\n20 if password[i] = digits[j]\n21 set y = TRUE\n22 end if\n23 next j\n24 next i\n25 set j = 0\n26 for i = 0 to len(password) - 1\n27 for j = 0 to len(special) - 1\n28 if password[i] = special[j]\n29 set z = TRUE\n30 end if\n31 next j\n32 next i\n33 if NOT x OR NOT y OR NOT z then\n34 output \"message 1\"\n35 else\n36 output \"message 2\"\n37 set valid = TRUE\n38 while valid = FALSE\n\n(a) Using a table, select three appropriate pieces of test data to dry-run the algorithm and\ntrace the variables x, y, z, valid and the expected output. [6]\n\n(b) Suggest suitable text for message 1 and message 2. [2]",
+  "img": "images/unit3/2024/q05.webp",
+  "msImg": "images/unit3/2024/ms05.webp",
+  "msText": "5 (a) Indicative content 6\n\nPassword Expected x y z valid\nOutput\n\nabc message 1 FALSE FALSE FALSE FALSE\n\nabc123 message 1 FALSE TRUE FALSE FALSE\n\npassword message 1 TRUE FALSE FALSE FALSE\n\nP@ssw0rd message 2 TRUE TRUE TRUE TRUE\n2a\npass12345 message 1 TRUE TRUE FALSE FALSE\n\n!@#$%^&* message 1 TRUE FALSE TRUE FALSE\n\np@ss message 1 FALSE FALSE TRUE FALSE\n\n1!2!3 message 1 FALSE TRUE TRUE FALSE\n\nAward 2 marks per row to a maximum of 6 marks. 6\nOne mark for test data and one mark for correct\noutputs\n5 (b) Message 1: “Password must be at least 8 characters 1 2\nlong and contain at least one digit and one special\ncharacter.”\n\n2a\nMessage 2: “Password accepted.” 1\n\nAccept any suitable response."
+ },
+ {
+  "id": "2024-Q6",
+  "year": 2024,
+  "q": 6,
+  "marks": 8,
+  "topics": [
+   "6. System design"
+  ],
+  "text": "6. When evaluating computer-based solutions, there are several criteria that can be considered.\n\nDescribe the following criteria when evaluating computer-based solutions and give suitable\nexamples:\n\n(a) Usability [2]\n\n(b) Performance [2]\n\n(c) Scalability [2]\n\n(d) Security [2]",
+  "img": "images/unit3/2024/q06.webp",
+  "msImg": "images/unit3/2024/ms06.webp",
+  "msText": "6 (a) The solution should be easy to use and understand 1 2\nfor the intended users.\n\nAn example is a website that has clear navigation, 1\n1b\nand an intuitive design would be highly usable.\n\nAccept any suitable example.\n\n6 (b) The solution should be able to complete tasks within 1 2\nan acceptable time frame and allocated memory\nusage.\n\nAn example is a software application that can 1\n1b\nprocess large data efficiently and quickly without\nslowing down, would be high performing.\n\nAccept any suitable example.\n\n6 (c) The solution should be able to adapt to changing 1 2\nusage and be able to scale up or down as\nnecessary.\n1\nAn example is an online ticket platform that can\n1b\nscale up and handle a sudden surge in traffic would\nbe considered highly scalable.\n\nAccept any suitable example.\n\n6 (d) The solution should protect data and be resilient to 1 2\nhacking and other security threats.\n\nAn example is online banking system that uses two- 1\nfactor authentication to protect users from\n1b\nunauthorised access would be considered highly\nsecure.\n\nAccept any suitable example."
+ },
+ {
+  "id": "2024-Q7",
+  "year": 2024,
+  "q": 7,
+  "marks": 6,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "7. A website URL is made up of a protocol, a domain name, and an optional file path.\n\n• The protocol can only be “http” or “https”.\n• The domain name can only consist of alphanumeric characters, hyphens and full stops.\n• The protocol and domain name must be separated by a colon and two forward slashes.\n• The optional file path must start with a forward slash and can only contain alphanumeric\ncharacters and forward slashes.\n\nExample: https://www.wjec.co.uk/home/\n\nProduce a Backus-Naur form (BNF) definition for a valid website URL. [6]",
+  "img": "images/unit3/2024/q07.webp",
+  "msImg": "images/unit3/2024/ms07.webp",
+  "msText": "7 Indicative content 6\n\n<alpha> ::= a|b|c…x|y|z|A|B|C…X|Y|Z\n<digit> ::= 0|1|2 . . . 8|9\n\n<alpha-digit> ::= <alpha>|<digit>\n\n<protocol> ::= \"http\" | \"https\"\n\n<domain-char> ::= <alpha-digit> | \"-\" | \".\"\n\n<domain> ::= <domain-char> | <domain-char><domain>\n\n<path-char> ::= <alpha-digit> | <alpha-digit> <path-char> | 2b\n“/”<path-char> | ”/”\n\n<optional-path> ::= \"/\"<path-char> | \"\"\n\n<url>::=<protocol> \"://\"<domain> <optional-path>\n\nOne mark awarded for correct definition of alpha and\ndigit.\nOne mark awarded for each correct definition up to a\nmaximum of 5 marks.\n\nAnswer not correct if BNF notation used incorrectly.\nMax of 5 marks."
+ },
+ {
+  "id": "2024-Q8",
+  "year": 2024,
+  "q": 8,
+  "marks": 6,
+  "topics": [
+   "7. Software engineering"
+  ],
+  "text": "8. Explain program version management. [6]",
+  "img": "images/unit3/2024/q08.webp",
+  "msImg": "images/unit3/2024/ms08.webp",
+  "msText": "8 Award 1 mark for each correct response up to a 6\nmaximum of 6 marks.\n\nProgram version management or version control 1\nsystems (VCS) is the process of managing different\nversions of a software program throughout its\ndevelopment lifecycle.\n\nProgram version management involves tracking 1\nchanges made to the program's source code and\nmanaging different versions or releases of the\nprogram.\n\nVersion control systems help developers keep track of 1\nchanges made to the source code over time and\ncollaborate with other developers on the same project.\n\nVCS can help prevent conflicts or overwriting of code 1\nand allows developers to revert to earlier versions of\nthe code if necessary.\n\nProgram version management typically involves 1\ncreating a repository for the program's source code,\nwhere all changes and versions are stored such as\nGitHub.\n\nDevelopers can make changes to the code in their own 1 1b\nworking copies and then commit those changes back\nto a repository.\n\nThe version control system keeps track of the changes 1\nand allows developers to view the entire history of the\ncodebase.\n\nProgram version management also allows for the 1\ncreation of different branches or forks of the code.\n\nThese branches can then be merged back into the 1\nmain codebase once they are ready.\n\nProgram version management helps to ensure that 1\ncode is organised and changes are tracked and\nmanaged.\n\nLocal version control stores all the changes on the 1\nlocal computer, whereas centralised version control\nhas a single central repository, each user then gets\ntheir version, but only the centralised copy gets\nupdated.\n\nAn example of a VCS/version management tool is Git.\n\nAccept any suitable example.\nAward 1 mark for each correct response to a 8\nmaximum of 6 marks. Do not accept the reverse\npoints more than once.\n\nDifferent sorting algorithms have varying time and 1\nspace complexities.\n\nDepending on the size and type of the data to be 1\nsorted different sorting algorithms need to be chosen.\n\nRecursive sorting algorithms operate by dividing the 1\ndataset into smaller sub-datasets and then recursively\nsorting those datasets.\n\nRecursive sorting algorithms have good time 1\ncomplexity for larger datasets.\n\nRecursive sorting algorithms are often easier to 1\nimplement.\n\nRecursive can have higher space requirements given 1\nthey make use of recursive calls"
+ },
+ {
+  "id": "2024-Q9",
+  "year": 2024,
+  "q": 9,
+  "marks": 8,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "9. Explain, using suitable examples, recursive and non-recursive sorting algorithms. [8]",
+  "img": "images/unit3/2024/q09.webp",
+  "msImg": "images/unit3/2024/ms09.webp",
+  "msText": "they make use of recursive calls. 1b\n9\n\nNon-recursive sorting algorithms operate by iteratively 1\nrearranging the dataset until all elements are sorted.\n\nNon-recursive sorting algorithms are usually faster than 1\nrecursive algorithms for smaller datasets.\n\nNon-recursive sorting algorithms usually have lower 1\nspace requirements.\n\nAward 1 mark for each example to a maximum of\ntwo\n\nAn example of a recursive algorithms is a Merge Sort 1\nor Quicksort.\n\nAn example of a non-recursive algorithms is an 1\nInsertion Sort or Bubble Sort.\n\nAccept any suitable example(s)."
+ },
+ {
+  "id": "2024-Q10",
+  "year": 2024,
+  "q": 10,
+  "marks": 3,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "10. This is a signed 8-bit integer:\n000011112\nInclude this integer in a worked example to demonstrate how masking can be used to\ndetermine the sign of the integer. [3]",
+  "img": "images/unit3/2024/q10.webp",
+  "msImg": "images/unit3/2024/ms10.webp",
+  "msText": "10 000011112 3\n100000002\nAND 00000000\nState of sign bit is 0 which is positive 2a\n\nAward 1 mark for using an AND or XOR mask. 1\nAward 1 mark for correct result 1\nAward 1 mark for determining the state of sign bit. 1"
+ },
+ {
+  "id": "2024-Q11",
+  "year": 2024,
+  "q": 11,
+  "marks": 9,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "11. This algorithm merges two one-dimensional arrays of length n. Assume the arrays\n(myArray1 and myArray2) have already been populated with data.\nnum(array) returns the number of elements currently in the array.\n\n1 declare i,j as integer\n2 declare myArray1[n]\n3 declare myArray2[n]\n4 declare myArray3[]\n5\n6 set i = 0\n7 set j = 0\n8\n9 for i = 0 to len(myArray1) - 1\n10 set myArray3[num(myArray3)] = myArray1[i]\n11 next i\n12\n13 for j = 0 to len(myArray2) - 1\n14 set myArray3[num(myArray3)] = myArray2[j]\n15 next j\n16\n17 output myArray3\n\n(a) Evaluate the efficiency of the algorithm and, using Big O notation, determine the growth\nrate for time performance. [5]\n\n(b) Determine the growth rate of memory space during a single run of the algorithm. [2]\n\n(c) Identify the type of time complexity and draw a graph of the algorithm to illustrate the\norder of time performance. Graph paper is not required. [2]",
+  "img": "images/unit3/2024/q11.webp",
+  "msImg": "images/unit3/2024/ms11.webp",
+  "msText": "11 (a) 1 mark for identifying i loop will execute n times i.e. n 1 5\n1 mark for identifying j loop will execute n times i.e. 2n 1\n1 mark for identifying 3 instructions executed 1\n3 marks for correctly identifying 2n + 3 3\n1 mark for determining that the order will be dominated 1 3c\nby n\n1 mark for determining that the growth rate for time 1\nperformance in Big O notation is O(n)\n\n11 (b) • The algorithm uses three data structures, three 1 2\none-dimensional arrays.\n• Two input arrays of size n are combined to create a\nthird. 2b\n• Therefore, total storage requirements = n.\n\nGiven this, the growth rate for memory will be O(n). 1\n\n11 (c) 2\n\nLinear Complexity O(n)\n\nO(n)\ncomplete\nto\nTime 2b\n\nSize of data\n\nTime and Size axes labelled correctly 1\nCorrect gradient of line 1"
+ },
+ {
+  "id": "2024-Q12",
+  "year": 2024,
+  "q": 12,
+  "marks": 4,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "12. Explain, giving a suitable example, the shortest path algorithm. [4]",
+  "img": "images/unit3/2024/q12.webp",
+  "msImg": "images/unit3/2024/ms12.webp",
+  "msText": "12 Award 1 mark for each correct response up to a 4\nmaximum of 3 marks.\n• A shortest path algorithm is a method used to find 1\nthe shortest path between two nodes or points.\n• It achieves this by calculating the distance/weight\nbetween nodes and selecting the path with the 1\nlowest total distance/cost.\n• A shortest path algorithm calculates a value for the\ndistance from the starting node to each adjacent 1\nnode.\n• The distance value is then updated if a shorter path\nis found. 1\n• This process is repeated until the destination node 1b\n1 is reached.\n• A shortest path algorithm can be used in network\nrouting / transportation (GPS) to find the most\n1 efficient path.\n\nAward 1 mark for correct example\n\nAn example of a shortest path algorithm is Dijkstra's\nalgorithm.\n1\nAccept any suitable example."
+ },
+ {
+  "id": "2024-Q13",
+  "year": 2024,
+  "q": 13,
+  "marks": 12,
+  "topics": [
+   "6. System design"
+  ],
+  "text": "13. Discuss the potential use of natural language interfaces in human-computer communication to\naddress the problem of communicating with computers.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across\nyour computer science course when answering this question. [12]",
+  "img": "images/unit3/2024/q13.webp",
+  "msImg": "images/unit3/2024/ms13.webp",
+  "msText": "13 Indicative content 1b 12\n\nNatural language interfaces enable communication\nwith computers in a more intuitive and user-friendly\nmanner.\n\nThey can facilitate communication for individuals with\ndisabilities, such as those with motor or visual\nimpairments.\n\nNatural language interfaces can reduce the need for\ntraining and technical expertise, making technology\nmore accessible to the public.\n\nThese interfaces simplify complex tasks, such as data\nanalysis and software programming, by allowing users\nto express their intentions in natural language.\n\nThese interfaces have the potential to improve the\nefficiency of user interactions with computers by\nreducing the need for input.\nThey can enhance the personalisation of computer\nsystems by allowing users to express preferences and\nconstraints in natural language.\n\nNatural language interfaces can enable more efficient\ncommunication in industries such as healthcare, where\ntime and accuracy are crucial.\n\nThey can improve the accuracy of information retrieval\nby allowing users to express their queries in natural\nlanguage, rather than relying on pre-defined keywords.\n\nThese interfaces can enable more natural and\nengaging communication in virtual and augmented\nreality applications.\n\nNatural language interfaces can provide a more\nseamless integration of voice and text-based\ncommunication channels such as in smart speakers\nand phones.\n\nAs natural language processing and AI technology\nadvances, they will become more capable of\nunderstanding the nuances and ambiguities in human\nlanguage.\n\nWords can have multiple meanings. For example, \"bat\"\ncan refer to a flying mammal or a piece of sports\nequipment.\n\nPhrases can be interpreted in different ways based on\ncontext. For example, \"bank\" can mean a financial\ninstitution or the side of a river.\n\nDifferent people may express the same idea in different\nways, using synonyms or completely different phrases.\n\nIdioms and Colloquialisms\n\nDetecting sarcasm and irony is challenging because it\noften relies on tone of voice or context clues.\n\nAccents and Dialects, variations in pronunciation can\naffect the accuracy of speech recognition systems.\n\nHomophones, words that sound the same but have\ndifferent meanings, like \"there\", \"their\", and \"they’re\",\ncan cause confusion.\nUnderstanding cultural references or jokes requires\nknowledge of the relevant culture.\n\nNew words and slang are constantly being created,\nwhich can be challenging for computers to keep up\nwith.\n\nMachine Learning: Using large datasets to train models\nthat can better understand and predict human\nlanguage patterns.\n\nContextual Models: Implementing models like GPT-4\nthat consider context to interpret language more\naccurately.\n\nContinuous Learning: Systems that can learn and\nadapt over time, improving their understanding of new\nwords and usage patterns.\n\nMultimodal Inputs: Combining text with other inputs like\nvoice tone, facial expressions, and body language to\nbetter understand intent and emotion.\n\nTotal 100\nBand Q12 AO1b - Max 12 marks\n\n9 – 12 marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which\nis coherent, relevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear\nknowledge of the topics as specified in the indicative content. Clear\nknowledge is defined as responses that provide relevant detailed points of\n3 the indicative content, which relate to an extensive amount of the indicative\ncontent.\n• addressed the question appropriately with minimal repetition and no irrelevant\nmaterial\n• has presented a balanced discussion and justified their answer with examples\n• effectively drawn together different areas of knowledge, skills and\nunderstanding from all relevant areas across the course of study\n• used appropriate technical terminology confidently and accurately.\n5 - 8 marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements\nof coherence, relevance, and logical structure\n• shown adequate understanding of the requirements of the question and a\nsatisfactory knowledge of the topics as specified in the indicative content.\n2 Satisfactory knowledge is defined as responses that provide relevant points\nof the indicative content, which relate to the indicative content.\n• presented a discussion with limited examples\n• drawn together different areas of knowledge, skills and understanding from\na number of areas across the course of study\n• used appropriate technical terminology.\n1- 4 marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n• produced a discussion which is not well developed\n• attempted to address the question but has demonstrated superficial\n1 knowledge of the topics specified in the indicative content. Superficial\nknowledge is defined as responses that provide limited relevant points of\nthe indicative content, which relate to a limited amount the indicative\ncontent.\n• used limited technical terminology.\n\n0 Response not credit worthy or not attempted.\n\n1500U30-1 WJEC GCSE Computer Science - Unit 3 MS S24/MLS"
+ },
+ {
+  "id": "2025-Q1",
+  "year": 2025,
+  "q": 1,
+  "marks": 6,
+  "topics": [
+   "1. Data structures"
+  ],
+  "text": "1. (a) Describe a queue data structure. Give an example of where a queue data structure\nmight be used. [3]\n(b) A stack is another type of data structure.\n\n(i) Draw a diagram to show how a stack would store the following names in the order\nthey are received, where Jamie is received first.\n\nJamie, Elena, Arjun, Piotr, Julia, Morgan [1]\n\n(ii) Redraw the diagram to show the stack after two names are popped, and David\nand then Eleri are pushed. [2]",
+  "img": "images/unit3/2025/q01.webp",
+  "msImg": "images/unit3/2025/ms01.webp",
+  "msText": "1 (a) Describe a queue data structure and give an example where it 3\nmight be used.\n\nAward 1 mark for each description to a maximum of two and 1\nmark for a use.\n\n• A queue uses the first in first out (FIFO) principle. 1\n• In a queue the last or most recent item of data added to a 1\nqueue is the last to be removed.\n• Queues can be implemented using various data structures, 1\nsuch as arrays or linked lists.\n• Adding an element is called enqueuing and removing an 1\nelement is called dequeuing\n\nExample\n• Queues are often used to manage processes or tasks waiting 1\nto be executed in an operating system.\n• Print jobs are often placed in a queue and are processed in 1\nthe order they are received.\n• Buffering uses queues to temporarily hold data until they have 1\nbeen processed.\n• Storing browsing history on a web browser\n\n(b) A stack is another type of data structure\n\n(i) Draw a diagram to show how a stack would store the following 1\nnames in the order in which they are received, where Jamie is\nreceived first.\nJamie, Elena, Arjun, Piotr, Julia, Morgan\n\nAward 1 mark awarded for table created with Jamie at the bottom 1\nand in order as received.\n\nMorgan\nJulia\nPiotr\nArjun\nElana\nJamie\n(ii) Redraw the diagram to show the stack after two names are 2\npopped, and David and then Eleri are pushed.\n\nAward 1 mark for the correct removal of Julia and Morgan from 1\nthe top\nAward 1 mark for the correct addition of Eleri and David in the 1\ncorrect order\n\nEleri\nDavid\nPiotr\nArjun\nElana\nJamie"
+ },
+ {
+  "id": "2025-Q2",
+  "year": 2025,
+  "q": 2,
+  "marks": 4,
+  "topics": [
+   "1. Data structures"
+  ],
+  "text": "2. This is a diagram of a linked list of names in alphabetical order.\n\nDylan Joel Lily Stevie Xander\n\n(a) Redraw the linked list after Joel has been deleted. [2]\n\n(b) Redraw the linked list from part (a) after Wiktoria has been added. [2]",
+  "img": "images/unit3/2025/q02.webp",
+  "msImg": "images/unit3/2025/ms02.webp",
+  "msText": "2 This is a diagram of a linked list of names in Alphabetical order.\n\n(a) Redraw the linked list after Joel has been deleted. 2\n\nAward 1 mark for removal/bypass of Joel. 1\nAward 1 mark for entire diagram being correct. 1\n\n(b) Redraw the linked list from part (a) after Wiktoria has been 2\nadded.\n\nAward 1 mark for the addition of Wiktoria. 1\nAward 1 mark for entire diagram being correct. 1"
+ },
+ {
+  "id": "2025-Q3",
+  "year": 2025,
+  "q": 3,
+  "marks": 14,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "3. (a) Draw a truth table to show the value of Q for all possible values of A, B and C for the\nfollowing Boolean expression: [4]\n\nQ = A. (B + C)\n\n(b) Simplify the following Boolean expressions, clearly showing each step. Use Boolean\nalgebra, identities and De Morgan’s law where appropriate.\n\n(i) A.(A¯ + B) + B. (A + C) + A.B [5]\n\n(ii) Z.(Z + Y) + X.Y.(Z + Z) [5]",
+  "img": "images/unit3/2025/q03.webp",
+  "msImg": "images/unit3/2025/ms03.webp",
+  "msText": "3 (a) Draw a truth table to show the value of Q for all possible values of 4\nA, B and C for the following Boolean Expression:\n\nQ = 𝐴. (𝐵̅ + 𝐶)\n\nA B C 𝑩̅ (𝑩̅ + 𝑪) Q\n\n0 0 0 1 1 0\n\n0 0 1 1 1 0\n\n0 1 0 0 0 0\n\n0 1 1 0 1 0\n\n1 0 0 1 1 1\n\n1 0 1 1 1 1\n\n1 1 0 0 0 0\n\n1 1 1 0 1 1\n1 Award 1 mark for each possible A, B and C are correct\n1 Award 1 mark for 𝐵̅ column correct\n1 Award 1 mark (𝐵̅ + 𝐶) correct\n4 Award full marks if column Q correct\n\n(b) Clearly showing each step, simplify the following Boolean 5\nexpressions using Boolean algebra, identities and De Morgan’s\nlaw where appropriate\n(i) 𝐴. (𝐴̅ + 𝐵) + 𝐵.̅ (𝐴+ 𝐶) + 𝐴. 𝐵\n\nAward 1 mark for each of the following up to a maximum of 4 for\nincorrect answer:\n\n𝐴. 𝐴̅ + 𝐴. 𝐵+ 𝐵.̅ 𝐴+ 𝐵.̅ 𝐶+ 𝐴. 𝐵 1\n0 + 𝐴. 𝐵+ 𝐵̅. 𝐴+ 𝐵̅. 𝐶+ 𝐴. 𝐵 1\n𝐴. 𝐵+ 𝐵.̅ 𝐴+ 𝐵.̅ 𝐶 1\n𝐴. (𝐵+ 𝐵̅) + 𝐵̅. 𝐶 1\n𝐴. (1) + 𝐵.̅ 𝐶 1\n𝐴+ 𝐵̅. 𝐶\n\nAward full marks for correct answer\n𝐴+ 𝐵̅. 𝐶\n\n(ii) 𝑧. (𝑧+ 𝑦̅̅̅̅̅̅̅) + 𝑥. 𝑦. (𝑧̅ + 𝑧) 5\n\nAward 1 mark for each of the following up to a maximum of 4 for\nincorrect answer:\n\n𝑧. (𝑧̅ ⋅𝑦̅) + 𝑥. 𝑦. (𝑧̅ + 𝑧) 1\n𝑧. 𝑧̅. 𝑦̅ + 𝑥. 𝑦. (1) 1\n𝑧. 𝑧.̅ 𝑦+ 𝑥. 𝑦 1\n0 + 𝑥. 𝑦 1\n𝑥. 𝑦 1\nAward full marks for correct answer\n𝑥. 𝑦"
+ },
+ {
+  "id": "2025-Q4",
+  "year": 2025,
+  "q": 4,
+  "marks": 4,
+  "topics": [
+   "2. Logical operations"
+  ],
+  "text": "4. (a) Determine the logical operation described by this truth table. [1]\n\nInput Output\n0 0 1\n0 1 1\n1 0 1\n1 1 0\n\n(b) (i) Using the key 110110102 show how the XOR operation can be used to encrypt\n101101012. [1]\n\n(ii) Show how the encrypted value can be decrypted. [2]",
+  "img": "images/unit3/2025/q04.webp",
+  "msImg": "images/unit3/2025/ms04.webp",
+  "msText": "4 (a) Determine the logical operation described by this truth table. 1\n\nInput Output\n\n0 0 1\n\n0 1 1\n\n1 0 1\n\n1 1 0\n\nAward 1 mark for correctly identifying NAND operator 1\n\n(b) Using the key 110110102 show how the XOR operation can be 1\n(i) used to encrypt 101101012.\n\nAward 1 mark for correctly using XOR to encrypt an original 1\nvalue\n\nOriginal Data 101101012\nKey 110110102 XOR\nEncrypted Data 011011112\n\n(b) Show how the encrypted value can be decrypted 2\n(ii)\n\nAward 1 mark for using the encrypted value when decrypting. 1\nAward 1 mark for correctly using XOR to decrypt the encrypted.\n1\nEncrypted Data 011011112\n\nKey 110110102 XOR\n\nDecrypted Data 101101012"
+ },
+ {
+  "id": "2025-Q5",
+  "year": 2025,
+  "q": 5,
+  "marks": 8,
+  "topics": [
+   "7. Software engineering"
+  ],
+  "text": "5. Discuss how Computer Aided Software Engineering (CASE) tools can assist with the design\nand development of a system. [8]",
+  "img": "images/unit3/2025/q05.webp",
+  "msImg": "images/unit3/2025/ms05.webp",
+  "msText": "5 Discuss how Computer Aided Software Engineering (CASE) tools 8\ncan assist with the designs and development of a system.\n\nIndicative Content 8\n\n• Upper CASE tools are used to support during the planning,\nanalysis and design stage of development.\n• UML (Unified modelling language diagrams) are often used\nas visual representations to help developers better\nunderstand the structure and behaviour of a system.\n• UML diagrams can consist of class diagrams, sequence\ndiagrams and activity diagrams.\n• Diagramming tools can help demonstrate system elements,\ncontrol flow and data flow of a system.\n• Central repository tools provides a single point for data\ndiagrams, reports and other related documents for the\nsystem.\n• Analysis tools will focus on inconsistent specifications and\ninvolved in diagrams and data flow.\n• Project management can be used in effective software\ndevelopment process. This CASE tool can support strategic\nplanning, project scheduling, tracking progress, and resource\nallocation.\n• Requirement analysis tools are a feature of CASE tools that\ncan establish links between requirements and design\nelements.\n• Collaboration tools allow for all team members and\ndevelopers to work on design documents at the same time\nand track changes.\n• Documentation tools, documentation for a software project\nshould start at the beginning of the software process. It\nshould include all phases of the software development life\ncycle.\n• CASE tools often have debuggers built in, which can help\nidentify and fix errors, consider other debugging features,\nsuch as breakpoints, step through, memory inspection.\n• Integration with version control systems enables developers\nto debug code across different versions of the software\nproject.\n• CASE tools offer capabilities for analysing various metrics\nrelated to software quality, performance, and maintainability.\nThese metrics provide insights into the software's complexity,\ncode duplication, cyclomatic complexity, and other factors that\nimpact the overall quality of the system.\n• Visualisation of metrics through graphs, charts, and reports\nassists developers and project managers in making data-\ndriven decisions to improve the software's design and\nmaintainability.\n• CASE tools provide graphical user interface (GUI) design\nsystems that allow developers to create intuitive and visually\nappealing user interfaces for their software applications.\n• Drag-and-drop interface builders, layout managers, and\nwidget libraries simplify the process of designing GUI\ncomponents and arranging them on the screen.\n• Integration with prototyping and wireframing tools allows\ndesigners and developers to collaborate effectively during the\nGUI design phase, iterating on designs based on feedback\nand usability testing.\n• Preview functionality enables developers to visualise how the\nGUI will appear to end users across various devices and\nscreen resolutions.\n• Some CASE tools come with integrated compilers or support\nfor multiple programming languages, allowing developers to\nwrite, compile, and execute code within the same\nenvironment.\n\nBand AO1\n\n7-8 Marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which is coherent,\nrelevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear knowledge of the\n3 topics as specified in the indicative content.\n• clearly addressed the question appropriately with minimal repetition and no irrelevant material\n• effectively drawn together different areas of knowledge, skills and understanding from all\nrelevant areas across the course of study\n• used appropriate technical terminology referring to the indicative content confidently and\naccurately.\n\n4-6 Marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements of coherence,\nrelevance, and logical structure\n• shown adequate understanding of the requirements of the question and a satisfactory\n2 knowledge of the topics as specified in the indicative content.\n• satisfactory knowledge is defined as a response that makes four to six points in areas\nsignalled in the indicative content.\n• drawn together different areas of knowledge, skills and understanding from at least two areas\nacross the course of study used appropriate technical terminology referring to the indicative\ncontent.\n\n1-3 Marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n1 • attempted to address the question but has demonstrated superficial knowledge of the topics\nspecified in the indicative content. Superficial knowledge is defined as a response that makes\nup to three points in all areas signalled in the indicative content.\n• used limited technical terminology referring to the indicative content.\n\n0 Marks\n0\nResponse not credit worthy or not attempted."
+ },
+ {
+  "id": "2025-Q6",
+  "year": 2025,
+  "q": 6,
+  "marks": 8,
+  "topics": [
+   "5. Systems analysis"
+  ],
+  "text": "6. (a) Describe the benefits of creating detailed documentation at each stage of the Waterfall\napproach to system analysis and design. [2]\n\n(b) Describe the documentation required for the maintenance stage of the Waterfall\napproach. [6]",
+  "img": "images/unit3/2025/q06.webp",
+  "msImg": "images/unit3/2025/ms06.webp",
+  "msText": "6 (a) Describe the benefits of producing detailed documentation at each 2\nstage of the Waterfall approach to system analysis and design.\n\n1 Mark answer 1\nDetailed documentation is needed to inform the next stage.\n2 mark answer\nDetailed documentation is needed to inform the next stage. As those 2\nthat are involved in the next stage may not have been involved in the\ncurrent stage and will have limited knowledge without effective\ndocumentation.\n\n(b) Describe the documentation that is needed for the maintenance 6\nstage of the Waterfall approach.\n\nIndicative Content: 6\n\n• Maintenance documentation is essential for ensuring the system\nremains functional, secure and adaptable over time.\nMaintenance documentation includes:\n• annotated listings – Code listings that abide by the coding\nstandards set out by the development company.\n• variable lists – lists of all the variables that are used in the\nprogram and their assigned data type and value, where\nappropriate\n• algorithms – normally written in flowcharts or pseudocode\n• data dictionaries –describes all the fields that need to be stored\nin the data structure, including data types, size and relationship\nwith other tables.\n• testing and test reports – all fixes and adaptions should be\ntested. Evidence of testing through testing strategies and reports\nshould show what was tested, how and the results of testing.\n• maintenance logs - A log documenting all maintenance activities,\nincluding the date, nature of the change, individuals involved,\nand any issues encountered. This log serves as a historical\nrecord and aids in tracking changes over time.\n\nBand AO1\n\n5 – 6 marks\nA very good description, which shows:\n3 • thorough knowledge and understanding of what technical documentation is produced during the\nmaintenance stage of the Waterfall method of analysis.\n• a confident grasp of the different technical documentation produced.\n\n3 - 4 marks\nA good description, which shows:\n2 • generally secure knowledge and understanding of what technical documentation is produced\nduring the maintenance stage of the Waterfall method of analysis.\n• a generally secure grasp of the different technical documentation produced.\n\n1 - 2 marks\nA basic description, which shows:\n1 • some knowledge and understanding of what technical documentation is produced during the\nmaintenance stage of the Waterfall method of analysis.\n• some grasp of the different technical documentation produced.\n\n0 marks\nResponse not creditworthy or not attempted."
+ },
+ {
+  "id": "2025-Q7",
+  "year": 2025,
+  "q": 7,
+  "marks": 9,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "7. (a) Describe a situation where an insertion sort would be more suitable than other sorting\nalgorithms. [2]\n\n(b) Write an insertion sort algorithm for integer values, using pseudo-code, to sort an array\nof unknown length into ascending order. [7]",
+  "img": "images/unit3/2025/q07.webp",
+  "msImg": "images/unit3/2025/ms07.webp",
+  "msText": "7 (a) Describe a situation where an insertion sort is more suitable than 2\nother sorting algorithms.\n\nAward 1 mark up to a maximum of 2\n\n• Insertion sort has a space complexity of O(1) 1\n• It is a suitable algorithm for small datasets 1\n• situations where memory usage needs to be minimised.\n• Scalability is limited, and for larger datasets, other sorting\nalgorithms with better time complexity may be more\nappropriate.\n\n(b) Write an Insertion Sort algorithm for integer values, using 7\npseudo-code, to sort an array of unknown length in ascending\norder.\n\nIndicative content\n\nDeclare InsertionSort(myArray)\ni is integer\nj is integer\ncurrentItem is integer\nset n = len(myArray)\nfor i = 1 to (n - 1)\nset currentItem = myArray[i]\nset j = i - 1\nwhile (j >= 0 AND myArray[j] > currentItem)\nset myArray[j + 1] = myArray[j]\nset j = j - 1\nend while\nset myArray[j + 1] = currentItem\nnext i\nEnd Subroutine\n\nAward 1 mark for declare and initialise variables 1\nAward 1 mark for setting length of array 1\nAward 1 mark for use of outer loop 1\nAward 1 mark for use of inner loop 1\nAward 1 mark for correct condition of a loop 1\nAward 1 mark for swapping of data in array (moving data in the 1\narray)\nAward 1 mark for assigning currentItem (accept any other variable 1\nname) into correct position in an array"
+ },
+ {
+  "id": "2025-Q8",
+  "year": 2025,
+  "q": 8,
+  "marks": 6,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "8. This algorithm initialises two arrays.\n\nfor i = 0 to N – 1\narrayA(i) = itemA\nnext i\nfor j = 0 to N – 1\narrayB(j) = itemB\nnext j\n(a) (i) Evaluate the efficiency of the algorithm using Big O notation. [3]\n\n(ii) Determine the growth rate for time performance. [1]\n\n(b) Draw a graph of the algorithm to illustrate and identify its order of time performance.\nGraph paper is not required. [2]",
+  "img": "images/unit3/2025/q08.webp",
+  "msImg": "images/unit3/2025/ms08.webp",
+  "msText": "8 (a) This algorithm initialises two arrays.\n\nfor i = 0 to N -1\narrayA(i) = itemA\nnext i\n\nfor j = 0 to N – 1\narrayB(j) = itemB\nnext j\n\n(i) Evaluate the efficiency of the following algorithm using Big O 3\nNotation.\n\nAward 1 mark for identifying that both the first loop and second 1\nloop are both O(N)\nAward 1 mark for the time complexity for both loops is O(2N) 1\nAward 1 mark for determining that the order will be dominated by 1\nN\n\n(ii) Determine the growth rate for time performance. 1\n\nAward 1 mark for determining that the growth rate for time 1\nperformance is O(N)\n\n(b) Draw a graph of the algorithm to illustrate and identify its order of 2\ntime performance. Graph paper is not required.\n\nAward 1 mark for Time and Size axes labelled correctly 1\nAward 1 mark for correct gradient of line 1"
+ },
+ {
+  "id": "2025-Q9",
+  "year": 2025,
+  "q": 9,
+  "marks": 5,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "9. A company called Parkwood Vale Cosmetics has a specific structure for email addresses for\ncompany employees depending on whether they work in sales or admin.\n\nThe email addresses are made up of:\n\n• surname with an uppercase letter to start\n• an uppercase letter to represent a first name initial\n• an integer\n• @ sign\n• followed by either ‘salespvc.co.uk’ or ‘adminpvc.co.uk’.\n\nExample: DaviesL12@salespvc.co.uk\n\nProduce a Backus-Naur form (BNF) definition for an email address used by the company. [5]",
+  "img": "images/unit3/2025/q09.webp",
+  "msImg": "images/unit3/2025/ms09.webp",
+  "msText": "9 A company called Parkwood Vale Cosmetics has a specific 5\nstructure for email addresses for company employees depending\non whether they work in sales or admin.\n\nThe email addresses are made up of:\n\n• Surname with an uppercase letter to start\n• an uppercase letter to represent a first name initial\n• an integer\n• @ sign\n• followed by either ‘salespvc.co.uk’ or ‘adminpvc.co.uk’\n\nExample: DaviesL12@salespvc.co.uk\n\nProduce a Backus-Naur Form (BNF) definition for an email\naddress for the company.\n\n<uppercase>::= “A” | “B” | “C”……….| “Z” 1\n<lowercase>::= “a” | “b” | “c” ………. | “z”\n<digit>::= “0” | “1” | “2” | “3” | “4” | “5” | “6” | “7” | “8” | “9”\n<string>::= <lowercase>|<lowercase> <string>\n\n<integer>::=<digit>|<digit><integer> 1\n<surname>::= <uppercase><string> 1\n<department>::= “salespvc.co.uk”| “adminpvc.co.uk” 1\n\n<email>::=<surname><uppercase><integer> “@” <department> 1\n\nAward 1 mark for each correct BNF notation up to a maximum of\n4 marks if incorrect notation used."
+ },
+ {
+  "id": "2025-Q10",
+  "year": 2025,
+  "q": 10,
+  "marks": 5,
+  "topics": [
+   "3. Algorithms and programs"
+  ],
+  "text": "10. (a) State the difference between the two data compression types. [2]\n\n(b) A source image file in its original state has a size of 64,000 bytes and is compressed\ninto a file size of 16,000 bytes. This compression algorithm takes 0.03 seconds per\n1000 bytes to compress.\n\n(i) Calculate the compression ratio. [1]\n\n(ii) Calculate the saving percentage. [1]\n\n(iii) Calculate the compression time. [1]",
+  "img": "images/unit3/2025/q10.webp",
+  "msImg": "images/unit3/2025/ms10.webp",
+  "msText": "10 (a) State the difference between the two data compression types 2\n\nAward 1 mark for each statement up to a maximum of two\n\n• Lossy compression reduces a file size 1\n• some data is lost during this process and cannot be retrieved.\n• Lossless compression reduces a files size without loss 1\n• original file can be retrieved\n\nDo not accept the reverse points for lossy and lossless\n\n(b) A source image file in its original state has a size of 64,000 bytes 3\nand is compressed into a file size of 16,000 bytes.\n\n(i) Calculate the compression ratio 1\n\n𝑠𝑖𝑧𝑒 𝑏𝑒𝑓𝑜𝑟𝑒 𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛\n𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛 𝑟𝑎𝑡𝑖𝑜=\n𝑠𝑖𝑧𝑒 𝑎𝑓𝑡𝑒𝑟 𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛\n\n64000\n𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛 𝑟𝑎𝑡𝑖𝑜=\n16000\n\n𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛 𝑟𝑎𝑡𝑖𝑜= 4: 𝟏\n\nAward 1 mark for correct answer 1\n\n(ii) Calculate the saving percentage 1\n\n𝑠𝑖𝑧𝑒 𝑏𝑒𝑓𝑜𝑟𝑒 𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛−𝑠𝑖𝑧𝑒 𝑎𝑓𝑡𝑒𝑟 𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛\n𝑠𝑎𝑣𝑖𝑛𝑔 𝑝𝑒𝑟𝑐𝑒𝑛𝑡𝑎𝑔𝑒= ( ) ∗100\n𝑠𝑖𝑧𝑒 𝑏𝑒𝑓𝑜𝑟𝑒 𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠𝑖𝑜𝑛\n\n𝑠𝑎𝑣𝑖𝑛𝑔 𝑝𝑒𝑟𝑐𝑒𝑛𝑡𝑎𝑔𝑒= (64000 −16000 ) ∗100\n64000\n\n𝑠𝑎𝑣𝑖𝑛𝑔 𝑝𝑒𝑟𝑐𝑒𝑛𝑡𝑎𝑔𝑒= 𝟕𝟓%\n\nAward 1 mark for correct answer 1\n\n(iii) Calculate the compression time 1\n\n64 x 0.03 = 1.92 seconds 1\n\nAward 1 mark for correct answer"
+ },
+ {
+  "id": "2025-Q11",
+  "year": 2025,
+  "q": 11,
+  "marks": 14,
+  "topics": [
+   "9. Economic, moral, legal, ethical and cultural issues relating to computer science"
+  ],
+  "text": "11. (a) Other than privacy and monitoring, describe the contents typically found within a code\nof conduct. [8]\n\n(b) Describe the methods that can be used to monitor an employee's use of computer\nsystems and compliance with the code of conduct. [6]",
+  "img": "images/unit3/2025/q11.webp",
+  "msImg": "images/unit3/2025/ms11.webp",
+  "msText": "11 (a) Other than privacy and monitoring, describe the contents typically 8\nfound within a code of conduct.\n\nIndicative Content 8\n\nProfessionalism:\n• Guidelines on professional behaviour, including respect for\ncolleagues, clients, and stakeholders when communicating\nacross a network.\n• Expectations regarding punctuality, communication, and\noverall work ethic.\nConflicts of interest and disclosure requirements:\n• Guidelines on how employees should handle situations where\npersonal interests may conflict with the organisation's\ninterests.\nCopyright and Intellectual Property:\n• Rules about the use and protection of intellectual property,\nboth belonging to the organisation and third parties.\n• Guidelines on respecting copyrights, trademarks, and\nproprietary information.\nAbiding by Laws and Regulations:\n• A commitment to abide by laws such as DPA and GDPR and\nComputer Misuse Act\n• Guidelines on reporting any illegal or unethical activities within\nthe organisation.\nDamage:\n• Include guidelines on responsible use of computer systems,\nnetworks, and associated resources.\n• Guidelines on the prevention and precautions to protect\ncomputer systems from physical damage.\nAccess Levels:\n• Specifying that users should only access computer resources\nfor which they have authorisation.\n• Ensuring staff only have access to data and software that is\nappropriate to their job requirements.\nSocial Responsibility:\n• A commitment to corporate social responsibility and ethical\nbusiness practices.\n• Guidelines on sustainability, environmental responsibility, and\ncommunity engagement.\nEnforcement and Consequences:\n• Procedures for investigating and addressing violations of the\nCode of Conduct.\n• Clearly defined consequences for breaches of the Code of\nConduct.\nBand AO1 Max 8 Marks\n\n7-8 Marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which is coherent,\nrelevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear knowledge of the\n3 topics as specified in the indicative content.\n• clearly addressed the question appropriately with minimal repetition and no irrelevant material\n• effectively drawn together different areas of knowledge, skills and understanding from all\nrelevant areas across the course of study\n• used appropriate technical terminology referring to the indicative content confidently and\naccurately.\n\n4-6 Marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements of coherence,\nrelevance, and logical structure\n• shown adequate understanding of the requirements of the question and a satisfactory\n2 knowledge of the topics as specified in the indicative content.\n• satisfactory knowledge is defined as a response that makes four to six points in areas signalled\nin the indicative content.\n• drawn together different areas of knowledge, skills and understanding from at least two areas\nacross the course of study used appropriate technical terminology referring to the indicative\ncontent.\n\n1-3 Marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n1 • attempted to address the question but has demonstrated superficial knowledge of the topics\nspecified in the indicative content. Superficial knowledge is defined as a response that makes\nup to three points in all areas signalled in the indicative content.\n• used limited technical terminology referring to the indicative content.\n\n0 Marks\n0\nResponse not credit worthy or not attempted.\n11 (b) Describe the methods which can be used to monitor an 6\nemployee's use of computer systems and compliance with the\ncode of conduct.\n\nIndicative Content 6\n\nWays of Monitoring:\n• Network Traffic Analysis:\no Analysing data packets moving across the network to\nunderstand user activities and identify potential security\nthreats.\no monitor bandwidth usage.\n• Email Monitoring:\no Monitoring email communications to prevent\nunauthorised disclosure of sensitive information.\no Detecting potential security risks of emails, such as\nviruses and phishing.\n• Web Usage Monitoring:\no Tracking employees' internet usage to prevent access to\ninappropriate content.\no Managing bandwidth.\no Monitoring downloading from web.\n• Application Usage Monitoring:\no Monitoring the usage of applications and software to\nensure compliance with licensing agreements.\no prevent unauthorised software installations.\no manage software resources.\n\nContents regarding monitoring could include:\n• Transparency and Communication:\no Transparency and communication about the types of\nmonitoring that may occur should be emphasised.\no Include information that employees will be informed\nabout the types of monitoring conducted, and consent\nmay be sought where legally and ethically required.\no Clearly communicate the purposes of monitoring.\n• Security and Compliance:\no Outline in the Code of Conduct that monitoring is\nessential for maintaining network security, compliance\nwith policies, and protection against potential threats.\no Emphasise the role of employees in contributing to a\nsecure work environment.\n• Acceptable Use Policy:\no Clearly include the acceptable use policies in the Code of\nConduct, explaining that monitoring activities aim to\nenforce these policies.\n• Training and Awareness:\no Include a plan and details within the Code of Conduct for\nongoing training and awareness programs to educate\nemployees about the importance of responsible network\nusage, the reasons for monitoring.\nBand AO1 Max 6 Marks\n\n5-6 Marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which is coherent,\nrelevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear knowledge of the\n3 topics as specified in the indicative content.\n• clearly addressed the question appropriately with minimal repetition and no irrelevant material\n• effectively drawn together different areas of knowledge, skills and understanding from all\nrelevant areas across the course of study\n• used appropriate technical terminology referring to the indicative content confidently and\naccurately.\n\n3-4 Marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements of coherence,\nrelevance, and logical structure\n• shown adequate understanding of the requirements of the question and a satisfactory\n2 knowledge of the topics as specified in the indicative content.\n• satisfactory knowledge is defined as a response that makes four to six points in areas signalled\nin the indicative content.\n• drawn together different areas of knowledge, skills and understanding from at least two areas\nacross the course of study used appropriate technical terminology referring to the indicative\ncontent.\n\n1-2 Marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n1 • attempted to address the question but has demonstrated superficial knowledge of the topics\nspecified in the indicative content. Superficial knowledge is defined as a response that makes\nup to three points in all areas signalled in the indicative content.\n• used limited technical terminology referring to the indicative content.\n\n0 Marks\n0\nResponse not credit worthy or not attempted."
+ },
+ {
+  "id": "2025-Q12",
+  "year": 2025,
+  "q": 12,
+  "marks": 5,
+  "topics": [
+   "1. Data structures"
+  ],
+  "text": "12. A binary tree needs to be created by inserting the following fruits in sequence: Pineapple,\nStrawberry, Lemon, Melon, Pomegranate and Apple.\n\n(a) Construct a binary tree using the following rules:\n\n• The left pointer indicates the condition “earlier or at the same position in the\nalphabet”.\n• The right pointer indicates the condition “later in the alphabet”.\n\nYou can abbreviate the fruit names if you wish. [2]\n\n(b) Carry out an in-order traversal of the tree. [1]\n\n(c) Carry out a pre-order traversal of the tree. [1]\n\n(d) Carry out a post-order traversal of the tree. [1]",
+  "img": "images/unit3/2025/q12.webp",
+  "msImg": "images/unit3/2025/ms12.webp",
+  "msText": "12 A binary tree needs to be created by inserting the following\nfruits in sequence: Pineapple, Strawberry, Lemon, Melon,\nPomegranate and Apple.\n\n(a) Construct a binary tree using the following rules: 2\n• The left pointer indicates the condition “earlier or at the\nsame position in the alphabet”.\n• The right pointer indicates the condition “later in the\nalphabet”.\nYou can abbreviate the fruit names if you wish.\n\nAward 1 mark for correct root node 1\nAward 1 mark for correct structure 1\n\n(b) Carry out an in-order traversal of the tree 1\n\nApple, Lemon, Melon, Pineapple, Pomegranate, Strawberry\n\nAward 1 mark for correct order 1\n\n(c) Carry out a pre-order traversal of the tree 1\n\nPineapple, Lemon, Apple, Melon, Strawberry, Pomegranate\n\nAward 1 mark for correct order 1\n\n(d) Carry out a post-order traversal of the tree 1\n\nApple, Melon, Lemon, Pomegranate, Strawberry, Pineapple\n\nAward 1 mark for correct order 1"
+ },
+ {
+  "id": "2025-Q13",
+  "year": 2025,
+  "q": 13,
+  "marks": 12,
+  "topics": [
+   "4. Principles of programming"
+  ],
+  "text": "13. Describe the features of the following programming paradigms and identify possible situations\nin which they might be used. [12]\n\n• Procedural languages\n• Object-oriented languages\n• Specific purpose languages",
+  "img": "images/unit3/2025/q13.webp",
+  "msImg": "images/unit3/2025/ms13.webp",
+  "msText": "13 Describe in detail the features of the following programming 12\nparadigms and identify possible situations that they might be\nused.\n• Procedural languages\n• Object-oriented languages\n• Specific purpose languages\n\nIndicative Content 12\n\nProcedural Languages\n• Procedural languages are those that solve a problem in a\nlinear fashion through a sequence of step-by-step\ninstructions and involve the use of selection, iteration and\ncallable procedures.\n• Procedural programming supports a logical step-by-step\nprocess such as implementing an algorithm.\n• Procedural languages organise code into procedures or\nfunctions that carry out specific tasks.\n• Procedural programming follows a top down approach.\n• Allows the programmer to define precisely each step\nwhen performing a task.\n• Provides close control over the underlying operation of\nthe hardware\n• Programs are divided into functions.\n• Procedural programming relies of the use of iteration,\nsequence and section.\n• Procedures act on data, and there is a clear separation\nbetween data and the procedures that manipulate it.\n• Code is modular, making it easier to understand,\nmaintain, and reuse.\n\nUses\n• Examples of Procedural Languages include Pascal and\nC.\n• Procedural languages are more suited to problems that\nrequire a linear algorithm solution.\n• Procedural languages like C are often used for system-\nlevel programming due to their close relationship with\nhardware.\n• Procedural languages are suitable for algorithmic\nproblem-solving where step-by-step execution is\nimportant.\n• In situations where low-level control over hardware and\nmemory is required, procedural languages are commonly\nused.\n• Procedural programming could be use the development\nof command line interface software applications.\nObject-Oriented Languages\n• Object orientated programs are divided into objects,\nclasses and methods.\n• Classes define the blueprint for objects.\n• Can use inheritance to reduce code duplication and\nflexibility.\n• Inheritance enables the creation of new classes based on\nexisting classes.\n• Allows data to be encapsulated making data more secure.\n• Data and methods are encapsulated providing a clear\ninterface for interaction.\n• Abstracts complex systems by modelling entities as\nobjects with defined behaviours.\n• Easier to expand programs and multiple developers can\nwork on one project without affecting each other’s code.\n\nUses\n• Examples of OOP are C++ and Java.\n• Object orientated programming could be use the\ndevelopment of a large-scale distributed software\napplication that requires a large team of developers.\n• GUI applications benefit from the encapsulation and\nabstraction features of object-oriented languages.\nSystems that require user interface development.\n• OOP are suitable for modelling real-world entities making\nit suitable for simulations and games.\n\nSpecific Purpose Languages\n• Special-purpose language is a programming language\ndesigned to solve a finite class of problems.\n• Often comes with specialised libraries and frameworks\ntailored to the specific domain or task.\n• Provides high-level abstractions to simplify complex tasks\nwithin the targeted domain.\n• Syntax is often optimised for expressing concepts within\nthe specialised domain.\n• Includes built-in functions and tools specific to the\nproblem it aims to solve.\n\nUses\n• Machine Learning and Data Analysis - Languages like\nPython with libraries such as TensorFlow and scikit-learn\nare used for machine learning and data analysis tasks.\n• Expert Systems - Prolog, a logic programming language,\nis commonly used in the development of expert systems\nand AI.\n• SQL is used to manipulate databases\n• Scientific Computing - MATLAB is often used in scientific\ncomputing for its specialised functions and toolboxes.\n10 - 12 marks\nAn excellent description, which shows:\n• thorough knowledge and understanding of the features of the following programming\nparadigms.\n• a confident grasp of where these programming paradigms might be used.\n• Clear knowledge is defined as responses that provide relevant detailed points of the indicative\n4 content, which relate to an extensive amount of the indicative content.\n• addressed the question appropriately with minimal repetition and no irrelevant material.\n• has presented a balanced discussion and justified their answer with examples.\n• effectively drawn together different areas of knowledge, skills and understanding from all\nrelevant areas across the course of study\n• used appropriate technical terminology confidently and accurately.\n6 – 9 marks\nA good description, which shows:\n• generally secure knowledge and understanding of the features of the following programming\nparadigms.\n• a generally secure grasp of where these programming paradigms might be used.\n3 • A generally secure knowledge is defined as responses that provide relevant points of the\nindicative content, which relate to the indicative content.\n• presented a discussion with some examples.\n• drawn together different areas of knowledge, skills and understanding from a number of areas\nacross the course of study.\n• used appropriate technical terminology\n3 – 5 marks\nA basic description, which shows:\n• some knowledge and understanding of the features of the following programming paradigms.\n• some grasp of the different features of where these programming paradigms might be used.\n• satisfactory knowledge is defined as responses that provide relevant points of the indicative\n2\ncontent, which relate to the indicative content.\n• presented a discussion with limited examples.\n• drawn together different areas of knowledge, skills and understanding from a some areas\nacross the course of study.\n• used some appropriate technical terminology\n1 - 2 marks\nA limited description, which shows:\n• little knowledge and understanding of the features of the following programming paradigms.\n• little grasp of the different features of where these programming paradigms might be used.\n1 • attempted to address the question but has demonstrated superficial knowledge of the topics\nspecified in the indicative content.\n• superficial knowledge is defined as responses that provide limited relevant points of the\nindicative content, which relate to a limited amount the indicative content.\n• used limited technical terminology.\n0 marks\nResponse not creditworthy or not attempted.\n\n1500U30-1 WJEC GCE Computer Science - Unit 3 MS S25/MLS"
+ }
+]

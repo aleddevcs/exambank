@@ -32,7 +32,8 @@ select, input[type=search], textarea { font: inherit; font-size: .95rem; color: 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 16px; }
 .card.flash { outline: 3px solid var(--accent); }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-.qid { font-weight: 650; }
+.qid { font-weight: 650; cursor: pointer; }
+.qid:hover { text-decoration: underline; }
 .marks { font-size: .85rem; background: var(--ink); color: #fff; border-radius: 999px; padding: 1px 10px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: .8rem; background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 999px; padding: 1px 10px; cursor: pointer; font-family: inherit; }

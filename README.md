@@ -3,17 +3,32 @@
 One site for past paper questions and mark schemes, sorted by topic.
 
 - `index.html`, `style.css`, `app.js`: the site. Open `index.html` in a browser, or host the folder (Netlify, Cloudflare Pages, GitHub Pages).
-- `data/unit1.json` (and `data/unit1.js`, the same data for the page): every Unit 1 question with its year, number, marks, topics, text and image paths.
-- `data/unit1_topics.json`: the Unit 1 topic list from the WJEC specification (pages 9 to 17) and the spec topic numbers for each question. Edit this to change a question's topics, then rebuild.
-- `images/unit1/<year>/qNN.webp` and `msNN.webp`: each question and its mark scheme, cropped from the WJEC PDFs.
+- `data/unitN.json` (and `data/unitN.js`, the same data for the page): every question in Units 1, 3 and 4 with its year, number, marks, topics, text and image paths.
+- `data/unitN_topics.json`: that unit's topic list from the WJEC specification and the spec topic numbers for each question. Edit this to change a question's topics, then rebuild.
+- `images/unitN/<year>/qNN.webp` and `msNN.webp`: each question and its mark scheme, cropped from the WJEC PDFs.
 - `source/`: the original WJEC PDFs (`unit1`, `unit3`, `unit4`).
-- `legacy/`: the old single-file pages. Units 3 and 4 are still served from here.
+- `legacy/`: the old single-file pages, kept for reference only.
 
-## Rebuilding Unit 1
+## Linking to the exam bank
+
+The page reads its filters from the address, so other sites can link straight to a view:
+
+| Link | Opens |
+| --- | --- |
+| `index.html?unit=1` | AS Unit 1 |
+| `index.html?unit=1&topic=9` | Unit 1, spec topic 9 (Algorithms and programs) |
+| `index.html?unit=3&year=2019` | the 2019 Unit 3 paper |
+| `index.html?unit=4&q=biometric` | Unit 4 questions mentioning "biometric" |
+| `index.html?unit=4&id=2019-Q5` | Unit 4, 2019 Question 5 |
+
+Topic numbers are the specification's topic numbers for that unit. The address bar updates as filters change, and clicking a question's title copies a link to it.
+
+## Rebuilding
 
 ```bash
 pip install pymupdf pillow
-python3 scripts/build_unit1.py
+python3 scripts/build.py            # all units
+python3 scripts/build.py unit3      # one unit
 ```
 
-The script checks that every paper adds up to 100 marks, that each question's marks match the paper's cover page, and that every question has a mark scheme.
+The script checks that every paper adds up to 100 marks, that each question's marks match the paper's cover page where there is one, that every question has a mark scheme and that every question has topic tags.

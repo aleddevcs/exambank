@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "2017-Q1",
+  "year": 2017,
+  "q": 1,
+  "marks": 8,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "1. Two tables have been created in a database using SQL commands. They are:\n\nCUSTOMER\nCustNum CustName DateOfFlight FlightNum\n12455 McClintock 02-Dec-17 370\n13670 Storey 03-Jun-17 378\n14777 Rice 23-Aug-17 345\n14756 Radford 28-Feb-17 370\n21328 George 18-Jan-17 378\n\nFLIGHT\nFlightNum Destination Terminal\n370 Rome 1\n345 Florida 5\n378 Bahrain 1\n\n(a) Write an SQL command to output the names and flight numbers of all the customers. [1]\n\n(b) Write an SQL command to output all details of customers who are on flight number 370.\n[1]\n\n(c) Write an SQL command to output the names of all the customers flying from Terminal 1.\n[2]\n\n(d) Write an SQL command to create a new table FREQUENTFLYER to contain the Customer\nNumber and Frequent Flyer points of each customer. [2]\n\n(e) Write an SQL command to enter the following data into the new table.\n\n• Customer 21328 should have 210 points\n• Customer 14777 should have 300 points [2]",
+  "img": "images/unit4/2017/q01.webp",
+  "msImg": "images/unit4/2017/ms01.webp",
+  "msText": "1(a) Award one mark for:\nSELECT CustName, FlightNum from CUSTOMER 1 3.1b 1\n\n(b) Award one mark for:\nSELECT * FROM CUSTOMER WHERE FlightNum 1 3.1b 1\n= '370'\n\nOr\n\nSELECT CustNum, CustName, DateOfFlight 1 3.1b\nFROM CUSTOMER WHERE FlightNum='370'\n(c) Award one mark for:\nSELECT CustName FROM CUSTOMER WHERE 1 3.1b 2\nFlightNum =\nAward one mark for:\n(SELECT FlightNum FROM FLIGHT WHERE 1 3.1b\nTerminal = '1')\n\nAccepted but not expected:\n\nSELECT CustName FROM CUSTOMER JOIN 2 3.1b\nFLIGHT WHERE Terminal = '1'\n(d) Award 1 mark for table; 1 mark for fields (any\nsuitable field size (or type) acceptable):\nCREATE TABLE FREQUENTFLYER ( 2 3.1b 2\nCustNum Char(5)\nPoints Char(5))\n(e) Award 1 mark for insert; 1 mark for values\ninserted:\nINSERT INTO FREQUENTFLYER VALUES 2 3.1b 2\n('21328' , '210')\nINSERT INTO FREQUENTFLYER VALUES\n('14777' , '300')"
+ },
+ {
+  "id": "2017-Q2",
+  "year": 2017,
+  "q": 2,
+  "marks": 5,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "2. Describe the advantages of using a distributed database. [5]",
+  "img": "images/unit4/2017/q02.webp",
+  "msImg": "images/unit4/2017/ms02.webp",
+  "msText": "( , 300 )\n2 Award 1 mark for each point, up to a maximum\nof 5: 5 1.1b 5\n Resilient. A problem in one site will not stop\nother sites from working.\n Security. Staff access can be limited to only\ntheir portion of the database.\n Network traffic is reduced so reducing\nbandwidth costs.\n A single site database still works even if the\nconnection between sites is temporarily\nbroken).\n Scaling: If demand increases then it is straight\nforward to add an extra node to the distributed\ndatabase. (A large company, the demand will\nlikely increase/decrease when a market\nchanges and the system can be scaled\nquickly).\n High performance: Queries and updates are\nlargely local so the there is no network\nbottleneck (The queries/updates are likely to be\nlocal to the sites, and there will be no local\nbottlenecking).\n Expense: either cheaper or more expensive but\nhas to be properly qualified"
+ },
+ {
+  "id": "2017-Q3",
+  "year": 2017,
+  "q": 3,
+  "marks": 9,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "3. A certain computer has an 8 bit accumulator with the following data stored in memory.\n\n• Memory location 1A holds the number 010\n• Memory location 1B holds the number 110\n• Memory location 1C holds the number 910\n\nThe computer’s assembly language instruction set contains the following commands.\n\nAssembly Language Command Description\n\nLDA X Load the accumulator with the contents of memory location X\n\nJump to LABEL if the contents of the accumulator are greater JGT LABEL than zero\n\nADD X Add the contents of memory location X to the accumulator\n\nSTA X Copy the contents of the accumulator to memory location X\n\nCLR Clear the contents of the accumulator\n\nOUT Output the contents of the accumulator\n\nDecrement the accumulator by the contents of memory DEC X location X\n\n(a) Write a simple program using only the assembly language commands above to output the\nintegers 010 to 910. [4]\n\n(b) Two extra commands are defined as follows:\n\nASR R Performs an arithmetic shift right one place on register R\n\nLDR P, Q Load register P with the contents of memory location Q\n\nDemonstrate what the following fragment of code does, by showing the contents of\nregisters and memory locations at each step. [5]\n\n• Memory location 1D holds the number 0111 10002\n• Memory location 1E holds the number 0100 01102\n\nLDR R, 1D\nLDR S, 1E\nASR R\nLDA R\nADD S\nSTA R",
+  "img": "images/unit4/2017/q03.webp",
+  "msImg": "images/unit4/2017/ms03.webp",
+  "msText": "3(a) Award 1 mark for outputting a valid digit (0-9) 1 3.1b 4\nAward 1 mark for incrementing / decrementing 1\nthe output values 1\nAward 1 mark for the jump 1\nAward 1 mark for a working solution\n\nCLR\nJUMP: LDA 1A\nOUT\nADD 1B\nSTA 1A\nLDA 1C\nDEC 1B\nSTA 1C\nJGT JUMP\nCLR - good practice but not required\nfor mark\n\nOr any similar solution that works.\n\n(b) Award one mark for each correct command: 5\n\nRegister R 0111 10002 (after instruction LDR R, 2.1a\n1D).\n\nRegister S 0100 01102 (after instruction LDR S, 1 2.1a\n1E). [Both required for one mark]\n\nRegister R 0011 11002 (after instruction ASR R) 1 2.1a\n\nAccumulator 0011 11002 (after instruction LDA R) 1 2.1a\nAccumulator 1000 00102 (after instruction ADD S) 1\nRegister R 1000 00102 (after Instruction STA R) 1 2.1a"
+ },
+ {
+  "id": "2017-Q4",
+  "year": 2017,
+  "q": 4,
+  "marks": 7,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "4. (a) Explain the meaning of the term parallel processing; your answer should make reference\nto how parallel processing carries out a single task. [3]\n\n(b) Give four limiting factors of parallel processing. [4]",
+  "img": "images/unit4/2017/q04.webp",
+  "msImg": "images/unit4/2017/ms04.webp",
+  "msText": "4(a) Award one mark for each correct point 3\nTwo or more processors working together to 1 1.1b\nperform a single task.\n\nThe task is split into smaller sub-tasks (threads). 1 1.1b\nThese tasks are executed simultaneously by all\navailable processors (any task can be processed 1 1.1b\nby any processor.\n(b) Award one mark for each of the following up to 4 1.1b 4\na maximum of four:\n More complex to program\n Multiple processors may not be available\n Software may not allow parallel processing\n Advantages may be minimal due to\nimproved processing speed\n Sequential processing may still be\nimportant so limit to speed gained\n Not all tasks are suitable for parallel\nprocessing\n May be less efficient overall due to\nintroducing additional functions not needed\nin an equivalent sequential program."
+ },
+ {
+  "id": "2017-Q5",
+  "year": 2017,
+  "q": 5,
+  "marks": 7,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "5. (a) Explain the difference between truncation and rounding giving a binary example of\ntruncation and a denary example of rounding. [4]\n\n(b) State which method generally produces a more accurate result. [1]\n\n(c) Describe how absolute and relative errors are calculated when truncating and rounding.\n[2]",
+  "img": "images/unit4/2017/q05.webp",
+  "msImg": "images/unit4/2017/ms05.webp",
+  "msText": "5(a) Award one mark for each point 4\nTruncation removes the least significant bits 1 1.1b\n(moves it nearer to zero)\n\nIn rounding the number is approximated to the 1 1.1b\nnearest whole number/tenth/hundredth etc.\n\n0.10011 truncated to 4 bits 0.100 1 1.1b\n3.75 rounded to 2 digits 3.8 1 1.1b\n\nAny valid example where the outcome is different\n\n(b) Award one mark for: 1 1.1b 1\nRounding.\n\n(c) Award one mark for each description 2\nAbsolute error = Original – New 1 1.1b\nOr\nAbsolute error = New – Original\n\nRelative error = Absolute error / Original 1 1.1b"
+ },
+ {
+  "id": "2017-Q6",
+  "year": 2017,
+  "q": 6,
+  "marks": 10,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "6. (a) Convert the hexadecimal numbers -716 and A16 into two 8 bit binary numbers, using two’s\ncomplementation. Using binary addition, calculate the binary number that would result\nfrom adding them.\n\nYou must show all of your working. [4]\n\n(b) In a certain computer system, real numbers are stored in floating point form using 16 bits\nas shown below.\n\nMantissa Exponent\n12 bits in two’s complement form. The binary 4 bits in two’s complement form\npoint in the mantissa is immediately after the\nleft bit.\n\nClearly showing your working, convert 42.87510 into this format. [3]\n\n(c) In a different computer system, real numbers are stored in floating point form, an 8 bit\nsigned mantissa and a 4 bit signed exponent.\n\nClearly showing your working, calculate the decimal value of 0.1111011 01012 [3]",
+  "img": "images/unit4/2017/q06.webp",
+  "msImg": "images/unit4/2017/ms06.webp",
+  "msText": "6(a) Award one mark for each stage 4\nA16 -> 000010102 1 2.1a\n-716 -> 111110012 1 2.1a\n\n000010102\n111110012 + 1(addi\n000000112 tion) 2.1a\n1111100002 1 2.1a\n(carry)\n(b) Award one mark for each point 3\nMantissa = 101010.1112 1 2.1a\nExponent = 01102 1 2.1a\nAnswer = 0.10101011100 01102 1 2.1a\n\n(c) Award one mark for each point 3\nCalculate exponent: +5 1 2.1a\nMove binary point: 011110.11 1 2.1a\nDecimal Equivalent: 30.7510 1 2.1a"
+ },
+ {
+  "id": "2017-Q7",
+  "year": 2017,
+  "q": 7,
+  "marks": 13,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "7. (a) When scheduling, name and describe the three basic states of a process. [6]\n\n(b) Interrupts cause the operating system to respond to system events. Give two examples\nof common interrupts. [2]\n\n(c) Describe a single buffer and a double buffer. Explain the role of a single buffer and a\ndouble buffer. Explain why double buffering is usually preferred. [5]",
+  "img": "images/unit4/2017/q07.webp",
+  "msImg": "images/unit4/2017/ms07.webp",
+  "msText": "7(a) 1 mark for each state correctly named 6\n1 mark for each definition\n Running: when the process has control of the 2 1.1a\nCPU / currently executing.\n Ready to run: a process is in a queue waiting 2 1.1a\nfor the CPU.\n Blocked (Condone Suspended): a process is 2 1.1a\nwaiting on an input/output (I/O) operation such\nas reading from the hard drive.\n(b) Award one mark for each point up to a 2\nmaximum of two:\n May arise from an input/output request, e.g. 2 1.1b\nHard drive ready for more data to save or it has\nretrieved requested data.\n May arise from a timer interrupt occurring.\n May arise from a peripheral, e.g. key has been\npressed or requires more data (for example a\nprinter or a scanner).\n May arise from hardware, e.g. the on/off button\nhas been pressed.\n May arise from a hardware failure or problem\nencountered.\n May arise from a run time error.\n May arise from a user request (must be\nqualified)\n(c) Award one mark for each point, up to a 5 1.1b 5\nmaximum of five\n A buffer is a small block of memory inside\nhardware devices such as printers, keyboards\nand hard drives.\n A buffer holds data sent from a device.\n Double buffering can be used for emptying one\nbuffer while filling the other.\n There is no delay while an interrupt is being\nprocessed.\n The device will have a much higher active time."
+ },
+ {
+  "id": "2017-Q8",
+  "year": 2017,
+  "q": 8,
+  "marks": 9,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "8. Cryptography uses asymmetric or symmetric encryption methods.\n\nSymmetric encryption methods use a single key which encrypts and decrypts data. Asymmetric\nencryption methods use a public key for encryption and a private key for data decryption.\n\n(a) Describe the advantages of asymmetric encryption and the advantages of symmetric\nencryption. [4]\n\n(b) The Boolean operation XOR is often used in cryptography.\n\nIn the 8 bit ASCII character set, the characters OK! are represented by the following\nbinary numbers.\n\nO = 010011112\nK = 010010112\n! = 001000012\nUse XOR to encrypt the string OK! with the 8 bit binary key 111100112 [3]\n\n(c) Describe two deficiencies of the key used in question 8(b). [2]",
+  "img": "images/unit4/2017/q08.webp",
+  "msImg": "images/unit4/2017/ms08.webp",
+  "msText": "g\n8(a) Award 1 mark for each point 4 1.1b 4\nAward mark for reverse, e.g. Asymmetric slower\nto encrypt but don’t award the same mark twice.\n\nAsymmetric:\n Anybody can have access to the encrypt key.\nbut decrypt access can be restricted.\n Not everyone has to have access to the key\nthat encrypts and decrypts.\n More secure than symmetric.\n Most suitable for online transactions\n\nSymmetric:\n Fewer keys to generate.\n Keys are easier to generate.\n Faster to encrypt.\n The longer the key the more secure the\nalgorithm.\n Most suitable for encrypting documents on your\nown computer\n Both the sender and receiver must know the\nkey\n(b) Award one mark for each of: 3 2.1b 3\n\nO: 010001111 XOR 11110011 = 10111100\nK: 01001011 XOR 11110011 = 10111000\n!: 00100001 XOR 11110011 = 11010010\n(c) Award one mark for each of up to a maximum of 2 2 2.1b 2\n The key is short and easy to crack.\n It cannot be publically shared.\n XOR encryption is very common so it could be one\nof the first entry points\n Because it's short it's difficult to use on a machine\nwith a larger word length e.g. on a 64 bit machine\nyou should have a 64 bit key"
+ },
+ {
+  "id": "2017-Q9",
+  "year": 2017,
+  "q": 9,
+  "marks": 7,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "9. A company with a large office building operates a “Bring Your Own Device to Work” (BYOD)\nscheme allowing employees to use personal devices (e.g. tablet or laptop) on the company’s\nnetwork.\n\n(a) Describe the hardware necessary to connect a device to the company’s network wirelessly\nand provide an Internet connection. [3]\n\n(b) Identify and describe two network applications that could be used by an employee with a\nconnected device. [4]",
+  "img": "images/unit4/2017/q09.webp",
+  "msImg": "images/unit4/2017/ms09.webp",
+  "msText": "y y\n9(a) Award one mark for:: 1 2.1a 3\n Wireless Interface Card (accept Network Interface\nCard) in the device.\nAward one mark for the following up to a maximum of\ntwo: 2 2.1a\n An available Wireless Access Point (WAP) to provide\nthe connection.\n Switch / Hub to connect the WAP.\n Router to route the traffic to the Internet.\n(b) Award one mark for 2 instances of: 4\nAny suitable application named 2 2.1a\ndescription of it usage 2 2.1a\n\nIndicative content\n\nFile sharing – being able to upload and download files to\nthe company’s servers.\n\nPresentation Control – Being able to control slide content\nfrom a mobile device.\n\nEmail / Messaging – access to corporate email or internal\nmessaging services.\n\nWeb browsing / Intranet – via the company Wi-Fi.\n\nNetwork based apps e.g. VNC – either a corporate app\nor being able to view other screens via remote access."
+ },
+ {
+  "id": "2017-Q10",
+  "year": 2017,
+  "q": 10,
+  "marks": 8,
+  "topics": [
+   "7. The need for different types of software systems and their attributes"
+  ],
+  "text": "10. Expert systems are widely used by organisations for a variety of purposes. Describe the benefits\nto an organisation of using an expert system. [8]",
+  "img": "images/unit4/2017/q10.webp",
+  "msImg": "images/unit4/2017/ms10.webp",
+  "msText": "10 Award one mark for each of up to a maximum of 8 8 1.1b 8\n Can store more knowledge than one person.\n Can easily be kept up to date.\n Helps to give a more accurate decision.\n Does not get ill, retire, go on holiday, etc.\n Gives a second opinion.\n Available 24/7.\n Allows access to an expert where not available\nlocally.\n Provide significant clerical time and labour savings.\n Increase competitive advantage / Improve company\nefficiency / Significantly increase company\nprofitability.\n Used to centralise decision making (more\nconsistency).\n Allow lower management levels to make decisions /\nAllow better use of management time.\n Allow broader distribution of expertise throughout\nthe company.\n A good expert system explains its decision so that a\nuser can decide whether to accept the decision or\nnot\n Expert systems can learn from experience\n Allows employees to learn from the system"
+ },
+ {
+  "id": "2017-Q11",
+  "year": 2017,
+  "q": 11,
+  "marks": 6,
+  "topics": [
+   "4. Organisation and structure of data"
+  ],
+  "text": "11. Explain the use of multi-level indexes and draw a diagram to demonstrate the operation of a\nthree-level index. [6]",
+  "img": "images/unit4/2017/q11.webp",
+  "msImg": "images/unit4/2017/ms11.webp",
+  "msText": "11 Award 1 mark for each point up to a maximum 1.1b 6\nof three\nAward 1 mark for three tables with appropriate\nlabels , 1 mark for showing the indexes with\nthree appropriate arrows and 1 mark for\npointing to the actual data.\n3\n An index is used to improve (read) access\ntimes to records\n There is a main that contains the location of\nthe next index\n This process may extend to several levels.\n The last index contains the physical address of\nthe record.\n\nDiagram: 3"
+ },
+ {
+  "id": "2017-Q12",
+  "year": 2017,
+  "q": 12,
+  "marks": 11,
+  "topics": [
+   "1. Hardware and communication",
+   "8. Data security and integrity processes"
+  ],
+  "text": "12. Khan’s Pharmaceuticals currently uses an ID card system to control employee access to its\npremises. This has proved problematical with employees swapping cards and the company now\nwishes to use a voice print recognition system in its place.\n\nDescribe how this system would operate and explain the benefits and drawbacks associated\nwith a biometric system used for this purpose. [11]",
+  "img": "images/unit4/2017/q12.webp",
+  "msImg": "images/unit4/2017/ms12.webp",
+  "msText": "12 Band marked 11 2.1b 11\n\nIndicative content\nTechnical Content\n The voice print of each employee will initially be\nrecorded when they join the company.\n This is stored in a secure format (encryption).\n On attempted entry to the building, the original\nvoiceprint record is compared with the current\nvoice print of the employee.\n If they match, entry is permitted.\n A number of attempts are permitted.\n\nBenefits:\n More secure as it is difficult to replicate the\ndata / unique voice print.\n Can’t be lost, stolen or forgotten.\n Can’t be phished or tricked out of someone.\n Can speed up queues at the entrance / exit.\n\nDrawbacks:\n Not always reliable under some circumstances,\ne.g. background noise.\n People's voice change over time.\n Privacy concerns.\n Expensive to set-up.\nBand AO2.1b\n\nMax 11 Marks\n\n3 9-11 Marks\n\nThe candidate has:\n written an extended response that has a sustained line of reasoning which is coherent,\nrelevant, and logically structured\n shown clear understanding of the requirements of the question and a clear knowledge of\nthe topics as specified in the indicative content. Clear knowledge is defined as a response\nthat makes nine to eleven points in all areas signalled in the indicative content. The top of\nthe mark range would require a clear response in all areas.\n addressed the question appropriately with minimal repetition and no irrelevant material\n has presented a balanced argument and justified their arguments\n effectively drawn together different areas of knowledge, skills and understanding from all\nrelevant areas across the course of study\n used appropriate technical terminology referring to the indicative content confidently and\naccurately.\n\n2 4-8 Marks\n\nThe candidate has:\n written a response that has an adequate line of reasoning with elements of coherence,\nrelevance, and logical structure\n shown adequate understanding of the requirements of the question and a\nsatisfactory knowledge of the topics as specified in the indicative content.\n Satisfactory knowledge is defined as a response that makes four to eight points in all\nareas signalled in the indicative content. The top of the mark range would require a\nsatisfactory response in the technical area and at least one other\n presented an argument with limited justification\n drawn together different areas of knowledge, skills and understanding from at least two\nareas across the course of study used appropriate technical terminology referring to the\nindicative content.\n\n1 1-3 Marks\n\nThe candidate has:\n written a response that that lacks sufficient reasoning and structure\n produced a discussion which is not well developed, and the justification is weak\n attempted to address the question but has demonstrated superficial knowledge of the\ntopics specified in the indicative content. Superficial knowledge is defined as a response\nthat makes one to two points in all areas as signalled in the indicative content. The top of\nthe mark range would require a superficial response in all areas.\n used limited technical terminology referring to the indicative content.\n\n0 0 Marks\nResponse not credit worthy or not attempted.\n\n1500U40-1 WJEC GCE A Level Computer Science Unit 4 NEW MS Summer 2017/JF"
+ },
+ {
+  "id": "2018-Q1",
+  "year": 2018,
+  "q": 1,
+  "marks": 14,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "1. (a) Describe the function of two of the buses involved in the fetch-execute cycle. [4]\n\n(b) Explain the sequence of operations that will occur during the execute phase of the\nfetch-execute cycle, making clear the role of the Program Counter, the Memory Address\nRegister and the Memory Data Register. [4]\n\n(c) An assembly language application processes the results of a laboratory experiment. A\nseries of positive numbers is entered. A negative rogue value is used to terminate the\nseries. The program then outputs a total and count for the data values entered.\n\nFor example:\n\ninput 6 3 7 9 -1\n\noutput 25\n4\n\nThe processor has registers R, S and T. Commands available in the assembly language\nare:\n\nAssembly Language Command Description\n\nLOD R, X Load register R with the numerical value X\n\nMOV R, S Copy the contents of register R to register S\nAdd the contents of register R to register S, ADD R, S leaving the result in register R\nINC R Add 1 to the contents of register R\n\nDEC R Subtract 1 from the contents of register R\nJump to LABEL if the contents of register R are JGE R, LABEL equal to or greater than zero\nJump to LABEL if the contents of register R are JLZ R, LABEL less than zero\nJMP LABEL Jump unconditionally to LABEL\n\nIN R Input a numerical value and store in register R\n\nOUT R Output the contents of register R\n\nUsing appropriate assembly language commands from the table above, write a program\nto calculate the total and count of a series of input data values, terminated by a negative\nrogue value. [6]",
+  "img": "images/unit4/2018/q01.webp",
+  "msImg": "images/unit4/2018/ms01.webp",
+  "msText": "1(a) 1 mark for naming and 1 mark for describing the 4 1.1b 4\nfunction of any two buses, up to a maximum of 4\nmarks.\n Address bus, used to transmit the address in RAM\nof the next line of program code to be fetched.\nUsed to transmit the address of a RAM location or\ninput/output port where data is to be stored or\nloaded.\n Data bus, used to transfer program code between\nRAM memory and the processor. Used to transfer\ndata between the processor and RAM memory or\ninput/output ports.\n Control bus, used to send control signals from the\nprocessor to the RAM memory or input/output\nports to initiate data transfer. Carries interrupt\nsignals to the processor to indicate that\nhardware/software requires attention.\n\n1(b) The program command is accessed from the current 4 1.1b 4\ninstruction register. The processor then carries out\nactions which depend on the command:\nOn completion of the execute phase, the program\ncounter is updated, ready to fetch the next program\ncommand.\n\n1 mark for stating that the program instruction is held\nin the current instruction register.\n1 mark for correctly describing a load or save\noperation, including reference to the memory address\nregister and memory data register.\n1 mark for correctly describing one other processing\noperation, i.e. Calculation, Logic or Jump operation\n1 mark for stating that the program counter is\nincremented at the end of the execute phase.\n1(c) LOD S, 0 {initialise the count variable} 6\nLOD T, 0 {initialise the total variable}\nLOOP: IN R {start loop,\ninput a value and store in R}\nJLZ R, END {jump out of loop if value is\nnegative, but continue if the\nvalue input is positive}\nINC S {add 1 to the count}\n\nADD T, R {add current data value to the\ntotal}\nJMP LOOP {repeat the loop}\nEND: OUT T {loop ends, output total}\nOUT S {output count}\n\n1 mark for initialising count or total to zero 1 3.1b\n\n1 marks for label marking start of the loop 1\n3.1b\n2 marks for correct operation of the loop\n(Award 1 mark for checking for negative rogue value, 1 2 3.1b\nmark for jump(s) which correctly continue or end the\nloop. Other possible combinations of jump commands\nallowed, provided the rogue value is not added to the\ntotal or count)\n\n1 mark for updating total or count 1 3.1b\n\n1 mark for output of total or count 1 3.1b"
+ },
+ {
+  "id": "2018-Q2",
+  "year": 2018,
+  "q": 2,
+  "marks": 9,
+  "topics": [
+   "4. Organisation and structure of data"
+  ],
+  "text": "2. (a) (i) A programmer chooses to use a random access file system with separate overflow\narea to store records.\n\nExplain what is meant by an overflow area. [2]\n\n(ii) Another programmer recommends using the following progressive overflow\nstrategy:\n\n• If the memory location calculated for storing a record is already occupied, the\nrecord is stored within the main file in the next available empty location in the\nsequence.\n• If the end of the main file is reached whilst searching for an available location,\nthe search continues from the beginning of the main file.\n\nGive one advantage and one disadvantage of using this progressive overflow strategy\ncompared with a separate overflow area. [2]\n\n(b) Daily sales records are stored in a random access file. The key field of each record\nconsists of three letters representing the month, followed by two numbers representing\nthe day, and two numbers representing the year, e.g. a record for 8 October 2018 would\nhave the key field: OCT0818\n\nThe file has 1000 memory locations, numbered 0 - 999.\n\nA hashing method is considered for the file:\n\n• Take the alphabet sequence number of each letter and add them together.\n• Add the day number.\n• Add the year number.\n• Calculate the memory location using the hash function:\ntotal MOD 1000\n\nFor example:\nMAR2418 => 13 + 1 + 18 + 24 + 18 = 74\n74 MOD 1000 = 74\nSo the record is stored in location 74\n\n(i) The largest number generated by this hashing method is given by NOV3099.\nCalculate the memory location for this date. [1]\n\n(ii) Explain why this would be an unsuitable hashing method. [2]\n\n(iii) Suggest an improved hashing method for storing records with key fields in the\nsame format e.g. OCT0322. [2]",
+  "img": "images/unit4/2018/q02.webp",
+  "msImg": "images/unit4/2018/ms02.webp",
+  "msText": "2(a) (i) 4\n1 mark for the overflow area is a separate file. 2 1.1b\n\n1 mark for the overflow area uses serial storage.\n\n(ii) Award one mark for each correct point up to a 2 2.1b\nmaximum of 2 marks:\nAdvantage any one of:\n Records are likely to be stored at or close to\nthe calculated location, so access will be fast.\n If a record is not in the file, this will be known\nas soon as the first empty location is reached.\n Less total storage space needed\nDisadvantage:\n The main file has a fixed maximum capacity, so\nstorage of further records may be prevented.\n2(b) (i) NOV3099 (14+15+22+30+99) = 180, 180 MOD 1 2.1b 5\n1000 = 180\n\n(ii)\n The records would be grouped near the start 1\nof the file,\n so collisions would be frequent. 1 2.1b\n\n(iii) A variety of answers are possible.\nUp to 2 marks for a suitable hash method which:\n incorporates the month, day and year figures\nand can generate hash values over most of the\nrange 0-1000 1 mark\n will avoid collisions between records for similar\ndates in successive years (e.g MAR0218 and\nMAR0119). 1 mark\n\n produce a number in excess of 1000 by using\npowers or multiples (1 mark) of the day, month\n2 2.1b and year values, then apply the hash function:\ntotal MOD 1000"
+ },
+ {
+  "id": "2018-Q3",
+  "year": 2018,
+  "q": 3,
+  "marks": 6,
+  "topics": [
+   "2. Data transmission"
+  ],
+  "text": "3. The transmission speeds between the nodes of a network have the values shown in the diagram\nbelow.\nB 50 Kbps 250 Kbps\n\nA D\n200 Kbps\n500 Kbps\n100 Kbps\n\nC E\n50 Kbps\n\nA cost for routing data packets between nodes is calculated by dividing 1Mbps by the transmission\nspeed of the link. For example:\n\n1 Mbps 1 000 000 cost for the link A to B = = = 20\n50 Kbps 50 000\n\nPackets are transmitted between source and destination by the route which has the lowest total\ncost.\n\n(a) Calculate the costs for each of the remaining 5 links in the network. [2]\n\n(b) Copy and complete the table below to show the routes that would be taken by packets\nfrom node A to each of the other nodes B to E. [4]\n\nDestination node Route, listing any intermediate nodes Total cost\nB\nC\nD\nE",
+  "img": "images/unit4/2018/q03.webp",
+  "msImg": "images/unit4/2018/ms03.webp",
+  "msText": "3(a) costs of links: 2\nA – C: 10 A – D: 5 B – D: 4\nC – E: 20 D – E: 2\nAward 2 marks for all correct, 1 mark for 3 or more 2 2.1b\ncorrect\n\n3(b) 1 mark for each table row showing a correct cost 4 2.1b 4\nfrom node A:\n\nDestination Route Cost\nB D, B 9\nC C 10\nD D 5\nE D, E 7"
+ },
+ {
+  "id": "2018-Q4",
+  "year": 2018,
+  "q": 4,
+  "marks": 13,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "4. (a) The table below shows a design for storing hotel bookings in a database.\n\nName Address Date Room\nJohn Smith 27 High Street, Bala 16 April 2018 102\nAnita Patel Ty Gwyn, Porthmadog 29 April 2018 216\nJohn Smith 7 Laurel Drive, Bolton 4 May 2018 133, 134\n… … … …\n\n(i) This table is not in normal form. Explain why there may be problems when searching\nor sorting this table. [2]\n\n(ii) Re-design the table so that it is in first normal form. [2]\n\n(b) A local community group organises volunteer drivers to collect elderly residents from their\nhomes and take them on trips. The group has a number of minibuses available which can\nbe allocated for trips on particular dates. Each trip has one driver allocated.\n\n(i) Produce an entity-relationship diagram to show the relational links between drivers,\nresidents, vehicles and trips. [3]\n\n(ii) Assume residents individually book seats on trips. Design a database in third normal\nform for this situation. [6]",
+  "img": "images/unit4/2018/q04.webp",
+  "msImg": "images/unit4/2018/ms04.webp",
+  "msText": "4(a) (i) Up to a maximum of 2 marks 4\n No key field, so confusion between customers\nwith the same name: 1 mark\n Name field is not atomic. Names should be stored\nin separate Surname and Forename fields, to allow\neasy searching/sorting by surname: 1 mark\n Room field can contain multiple data items. In\nfirst normal form, each record should only contain\none room number: 1 mark\n2 2.1b\n\n(ii)\nAward one mark for each of the following up to a\nmaximum of two.\n\n2.1b\n Identify a customer booking with a primary 1\nkey field\n\n1\n Surname and Forename separate fields\n\n Splitting into individual room bookings i.e. 133 1\nand 134 in separate records\n\nAccepted but not expected split the table into\ntwo.\n4(b) (i) Entity-relationship diagram 5\nAccept a table between trip and resident e.g. booking\ni.e. trip- booking 1:M and booking – resident M:1\n\n1 mark for each correct relationship\n\n(ii) Tables should be similar to:\n\nDRIVER (DriverID [P], DriverName…)\n\nVEHICLE (RegNo [P], Number ofSeats …)\n\nRESIDENT (ResidentID [P], ResidentName,\nResident Address… )\n3 2.1b TRIP (TripID [P], DriverID[F], RegNo[F],Date,\nDestination …)\n\nBOOKING (BookingID [P], TripID [F],\nResidentID [F] …)\n1 2.1b 1 mark for five tables, including a table such as\nBOOKING to link TRIP and RESIDENT\n\n1 mark for primary key fields [P] suitably identified. 1 2.1b\nCompound key fields can be allowed.\n\n4 marks, 1 for each foreign key fields [F] suitably 4 2.1b\nidentified.\n\nIgnore additional fields"
+ },
+ {
+  "id": "2018-Q5",
+  "year": 2018,
+  "q": 5,
+  "marks": 7,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "5. Staff working in a factory can report an IT problem to a help desk where details are recorded in\na database. An engineer can then be allocated to resolve the problem.\n\nTwo tables in the database are:\n\nPROBLEM\n\nIncidentID Date Location ProblemDescription EngineerID\n1866 02-May-18 Room A6 printer not working 228\n1867 04-May-18 Workshop 4 hard drive fault 182\n1868 12-May-18 Room B22 keyboard faulty 228\n1869 14-May-18 Warehouse 3 software fault 304\n1870 14-May-18 Office C19 computer overheating 182\n\nENGINEER\n\nEngineerID Surname Initial PhoneExtension\n182 Hughes P 387\n228 Sanderson T 459\n304 Wong K 239\n(a) Write an SQL command to output the IncidentID and ProblemDescription only for all of\nthe problems. [1]\n\n(b) Write an SQL command to output the Location for all problems allocated to the engineer\nwith EngineerID 228. [1]\n\n(c) Write an SQL command to reallocate the problem with IncidentID 1866. This problem has\nnow been assigned to the engineer with EngineerID 304. [1]\n\n(d) Write an SQL command to output the Date and Location for all problems allocated to the\nengineer with Surname Wong and Initial K. [2]\n\n(e) Write an SQL command to create a new table DEVICE to contain the IPAddress and\nDeviceDescription for each electronic device connected to the factory network. [2]",
+  "img": "images/unit4/2018/q05.webp",
+  "msImg": "images/unit4/2018/ms05.webp",
+  "msText": "5(a) 1 mark for: 1\n1 3.1b\nSELECT IncidentID, ProblemDescription FROM\nPROBLEM\n5(b) 1 mark for: 1 3.1b 1\n\nSELECT Location FROM PROBLEM WHERE EngineerID =\n'228'\n\n5(c) 1 mark for: 1 3.1b 1\n\nUPDATE PROBLEM SET EngineerID = '304' WHERE\nIncidentID = '1866'\n5(d) Method 1: 2\n\nSELECT Date, Location FROM PROBLEM WHERE\nEngineerID = (SELECT EngineerID FROM ENGINEER\n(WHERE Surname = 'Wong' AND Initial = 'K'))\n\n1 mark for 1 3.1b\n\nSELECT Date, Location FROM PROBLEM\nWHERE EngineerID =\n\n1 mark for 1 3.1b\n\nSELECT EngineerID FROM ENGINEER WHERE\nSurname = 'Wong' AND Initial = 'K'\n\nMethod 2: (accepted not expected)\n\nSELECT Date, Location FROM (PROBLEM JOIN\nENGINEER ON EngineerID) WHERE Surname = 'Wong'\nAND Initial = 'K'\n\n1 mark for joining the two tables in a query,\n1 3.1b\neven if syntax is not exactly correct.\n\n1 mark for selecting both surname and initial, 1 3.1b\neven if syntax is not exactly correct.\n\n5(e) CREATE TABLE DEVICE ( 2 3.1b 2\nIPAddress Char(15),\nDeviceDescription Char(40)\n)\n\n1 mark for CREATE TABLE DEVICE\n\n1 mark for defining fields (any suitable string, text or\ncharacter data types accepted)"
+ },
+ {
+  "id": "2018-Q6",
+  "year": 2018,
+  "q": 6,
+  "marks": 6,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "6. (a) Explain, giving an example, how an integer can be subtracted from another integer using\ntwo’s complementation. [3]\n\n(b) Identify three types of error that could occur when performing logical left shifts on a\nnumber in two’s complement form. [3]",
+  "img": "images/unit4/2018/q06.webp",
+  "msImg": "images/unit4/2018/ms06.webp",
+  "msText": "6(a) 3\n1 mark for identifying addition 1 1.1b\n\n1 mark for generating correct negative number 1 1.1b\n\n1 mark Correct addition. 1 1.1b\n\n6(b) One mark for each up to a maximum of three 3\n\nOverflow beyond the maximum bit capacity of the\n1 1.1b\nregister.\n\nNegative to positive due to overflow into the sign bit 1 1.1b\n\nPositive to negative due to overflow into the sign bit\n1 1.1b\nUnderflow where all the 1s disappear and you are left\nwith zero 1 1.1b"
+ },
+ {
+  "id": "2018-Q7",
+  "year": 2018,
+  "q": 7,
+  "marks": 5,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "7. In a certain computer system, real numbers are stored in floating point form using two’s\ncomplementation, a 10 bit mantissa and a 6 bit exponent.\n\n(a) Calculate the denary number represented by the floating point number:\n\n[3] 0110 1101 00 0001 11\n\n(b) State the effect on the result in question 7(a) if 1 is subtracted from the value of the\nexponent to give:\n\n0110 1101 00 0001 10\n\nCalculate the denary number represented by the new floating point number. [2]",
+  "img": "images/unit4/2018/q07.webp",
+  "msImg": "images/unit4/2018/ms07.webp",
+  "msText": "7(a) 3\n0110 1101 00 0001 11\n\n1 mark for exponent 7\n\n1 mark for calculation method, showing shift of the\nbinary point by 7 places: 3 2.1a\n0.110 1101 x 27\n= 110 1101.0\n\n1 mark for correct denary answer:\n= 109\n\n7(b) 2 2.1a 2\n0110 1101 00 0001 10\n\n1 mark Reducing the exponent by 1 will halve the\nresult\n1 mark for 54.5"
+ },
+ {
+  "id": "2018-Q8",
+  "year": 2018,
+  "q": 8,
+  "marks": 10,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "8. (a) (i) State a security problem that may arise if a single key (symmetric) encryption\nmethod is used. [1]\n\n(ii) An asymmetric encryption method makes use of a private and public key pair.\nExplain how these could be used in the safe transfer of data over the internet. [3]\n\n(b) A method of encrypting text is the Caesar cypher. Each letter is moved forward in the\nalphabet by a fixed number of places using modulo 26 arithmetic. For example, using a\nshift of 5 places, W becomes B.\n\nState why messages using the Caesar cypher can be decrypted easily by an unauthorised\nperson. [1]\n\n(c) Two members of staff in a law firm decide to exchange a confidential message over the\nInternet using a stream cypher method:\n\n• Letters in the original message are shifted forward by a specified number of positions\nin the alphabet using modulo 26 arithmetic, but each character in the message is\nmoved forward by a different number of letters.\n\n• The shifts for the first two letters in the message have been agreed:\nshift[1] = 4\nshift[2] = 3\n\n• The letter shifts for each following letter in the message are calculated with the\nformula:\nshift[N+2] = shift[N] + 2 times shift[N+1]\nwhere N = (position of the letter in the message) –2\nIn this way, for the third letter,\nshift[3] = shift[1] + 2 x shift[2] = 4 + (2 x 3) = 10\n\n• Modulo 26 arithmetic is again used. For example, a shift calculated as 30 places\nwould become a shift of (30-26) = 4 places.\n\n(i) Calculate the letter shifts for the characters in the fourth and fifth positions. [2]\n\n(ii) Encrypt the word ZEN using this cypher. [3]",
+  "img": "images/unit4/2018/q08.webp",
+  "msImg": "images/unit4/2018/ms08.webp",
+  "msText": "8(a) 4\n(i) 1 mark for the concept:\nThe key could be intercepted and misused. 1 1.1b\n\n(ii)\n A message encrypted by the public key can only be 3 1.1b\ndecrypted by the private key. 1 mark\n\n The public key is transmitted to the sender's\ncomputer, and used to encrypt the message.\n1 mark\n The encrypted message is transmitted to the\nreceiver, then decrypted using the private key.\n1 mark\n8(b) 1\n1 mark for the concept:\nSome letters (e.g. A, H, E) occur more frequently\nthan other letters in ordinary language.\nThe cypher can be broken by finding the offset\nfrom the letter characters which occur most\nfrequently in the code. 1 2.1a\nFrequency Analysis.\n8(c) 2 2.1b 5\n(i) Shift 4 = 3 + (2*10) = 23 1 mark\n\nShift 5 = 10 + (2*23) = 56\n56 MOD 26 = 4 1 mark\n\n3 2.1b\n\n(ii)\nZ E N\nletter positions 25 4 13\nletter shifts 4 3 10 1 mark\nshifts added 29 7 23\nshift MOD 26 3 7 23 1 mark\nencryption D H X 1 mark"
+ },
+ {
+  "id": "2018-Q9",
+  "year": 2018,
+  "q": 9,
+  "marks": 8,
+  "topics": [
+   "1. Hardware and communication",
+   "5. Databases and distributed systems"
+  ],
+  "text": "9. A large and complex computing task needs to be carried out. Programmers consider two\npossible solutions:\n\n• using parallel processing on a large computer\n• using distributed processing on smaller computers.\n\n(a) Explain what is meant by parallel processing and distributed processing. [4]\n\n(b) Discuss the factors that the programmers might consider when making a choice between\nparallel processing and distributed processing. [4]",
+  "img": "images/unit4/2018/q09.webp",
+  "msImg": "images/unit4/2018/ms09.webp",
+  "msText": "yp\n9(a) 8\nParallel processing involves:\n splitting a task into processes that can be run\nsimultaneously on multiple processors\n1 mark\n identifying processes which must be run\nsequentially, and scheduling the parallel and\nsequential tasks to run in the correct\nsequence. 1 mark 2 1.1b\n\nDistributed processing involves:\n loading programs and any necessary data onto\na number of machines so that they can be run\nindependently. 1 mark\n gathering together the output from the\ndifferent machines to produce the overall 2 1.1b\nresult. 1 mark\n9(b) Indicative content 4 1.1b\nFactors which might be considered:\n Availability of computer equipment. An\norganisation may already have a large\nmainframe computer suitable for parallel\nprocessing. An organisation may have many\ndesktop computers that could be used for\ndistributed processing at quiet times, such as\nduring the night or at weekends.\n Suitability of the programming task for\nseparation into modules which can be run in\nparallel.\n Amount of work required for IT staff to load\nprograms and data onto multiple computers\nfor distributed processing.\n Availability of local area or wide area network\nto facilitate transfer of input and output data\nin distributed processing.\n Effects on other work of the organisation, e.g.\nif a large program takes up mainframe\nprocessing time and delays other important\ntasks.\n Security / resilience considerations\n\nUp to 4 marks. (1 mark for each of 4 valid points)"
+ },
+ {
+  "id": "2018-Q10",
+  "year": 2018,
+  "q": 10,
+  "marks": 12,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "10. (a) Explain what is meant by the term biometric data. [2]\n\n(b) Describe two examples of biometric data. [2]\n\n(c) Explain using an example how biometric data can permit access to a secure area or\nsystem. [4]\n\n(d) Explain why there may be objections to the use of biometric data. [4]",
+  "img": "images/unit4/2018/q10.webp",
+  "msImg": "images/unit4/2018/ms10.webp",
+  "msText": "10(a) Biometric data refers to measurement and recording 2 1.1b 2\nof some physical characteristic of a person, (1 mark)\n\nwhich can be used to uniquely identify that person.\n(1 mark)\n10(b) (b) 2 marks for two suitable methods. 2 1.1b 2\n(1 mark for each example and corresponding\ndescription.)\n\nRelevant biometric data might include:\n Facial recognition data. Measurements of the\ndistances between key points on the face, e.g.\neyes, nose, ears.\n Fingerprint data. Patterns of whirls and loops in\nthe fingerprint pattern.\n Iris scan data. Colour pattern of the iris at the\nfront of the eye.\n Hand Geometry – identifies users by the shape of\ntheir hand.\n Palm vein – patterns of the blood vessels in their\npalms.\n Signature recognition – characteristic writing\nstyle.\n Voice pattern recognition – characteristic\nfrequencies of spoken sounds.\n Human Gait – so you can tell by the way they\nwalk.\n Ear canal.\n Body Odour identification.\n\nLess suitable, but technically possible:\n DNA data. Patterns of base sequences in the\nDNA of the inidividual, obtained from a sample\nof hair, cells from the mouth, etc.\n\n10(c) Award one mark for each of the following 1.1b 4\n Data capture (e.g. by photography or 1\nscanning)\n The data would be digitised and stored on a 1\ndatabase.\n During access, data would again be captured 1\nand compared to the reference record stored\nin the database.\n A decision made, based upon the comparison. 1\n10(d) 4 marks for two examples of objections to the the 4 1.1b 4\nuse of biometric systems.\nFor each example:\n1 mark for naming the objection.\n1 mark for justifying the objection by describing the\nproblem which this might cause for an individual.\n\nIndicative content\nPossible objections to might include:\n Inconvenience and intrusion of privacy in having to\nbe photographed/ fingerprinted.\n Cost of the system, e.g. in increasing the fee that\nhas to be paid by individuals for a biometric\npassport.\n People objecting to having to carry biometric\nidentity and having to show this to officials on\ndemand. There might be a worry that the police\nwould use this as an excuse to stop members of\nparticular groups (e.g. teenagers, ethnic\nminorities).\n The facial recognition database could allow\nofficials to carry out unauthorised surveillance by\nmonitoring CCTV pictures.\n Possible errors in the system, (e.g. through\nmisidentifying persons in poorly lit street following\na crime)"
+ },
+ {
+  "id": "2018-Q11",
+  "year": 2018,
+  "q": 11,
+  "marks": 10,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "11. Large organisations use database management systems.\n\nExplain what is meant by a database management system and discuss the tasks carried out by\nthe Information Technology staff who operate the database management system. [10]",
+  "img": "images/unit4/2018/q11.webp",
+  "msImg": "images/unit4/2018/ms11.webp",
+  "msText": "11 Indicative content 10 1.1b 10\nRelevant points which may be awarded marks include:\n A database management system stores data\naccessed by multiple types of user.\n Different users may have different levels of\naccess to different data sets.\n Different users may have different access\nrights (e.g. read only, read/write).\n Access is password protected\n Different classes of password give different\namounts of access.\nTasks carried out by IT staff may include:\n Setting up the database tables, queries and\nreports for different classes of user.\n Database maintenance and performance\nmanagement.\n Allocating user names and managing\npasswords.\n Making regular backups of the data, and\nrestoring data in the event of loss.\n Monitoring use of the network through access\nlogs, and identifying unacceptable or\nunauthorised use.\n Maintaining security through installing virus\nchecking and firewall.\n Providing encryption of confidential data.\n Updating hardware and software as necessary\nto maintain the system.\n Providing help desk facilities\n Providing training facilities for users.\nMax 10 Marks\n\n8-10 Marks\nThe candidate has:\n written an extended response that has a sustained line of reasoning which is coherent,\nrelevant, and logically structured.\n shown clear understanding of the requirements of the question and a clear knowledge of\nthe topics as specified in the indicative content. Clear knowledge is defined as a\nresponse that makes eight to ten points in the area signalled in the indicative content.\n addressed the question appropriately with minimal repetition and no irrelevant material.\n has presented a balanced argument and justified their arguments.\n used appropriate technical terminology referring to the indicative content confidently and\naccurately.\n\n4-7 Marks\nThe candidate has:\n written a response that has an adequate line of reasoning with elements of coherence,\nrelevance, and logical structure.\n shown adequate understanding of the requirements of the question and a\nsatisfactory knowledge of the topics as specified in the indicative content.\n Satisfactory knowledge is defined as a response that makes four to seven points in the\narea signalled in the indicative content.\n presented an argument with limited justification.\n used appropriate technical terminology referring to the indicative content.\n\n1-3 Marks\nThe candidate has:\n written a response that that lacks sufficient reasoning and structure\n produced a discussion which is not well developed, and the justification is weak\n attempted to address the question but has demonstrated superficial knowledge of the\ntopic specified in the indicative content. Superficial knowledge is defined as a response\nthat makes one to three points in the indicative content.\n used limited technical terminology referring to the indicative content.\n\n0 Marks\nResponse not credit worthy or not attempted.\n\n1500U40-1 WJEC A LEVEL (NEW) COMUTER SCIENCE - UNIT 4\nSUMMER 2018"
+ },
+ {
+  "id": "2019-Q1",
+  "year": 2019,
+  "q": 1,
+  "marks": 12,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "1. (a) (i) Define the term buffering in a computer system. [2]\n\n(ii) Explain why buffering may be required. [2]\n\n(iii) Discuss the benefits of double buffering over single buffering. [2]\n\n(b) (i) Explain what is meant by the term interrupt in a computer system. [2]\n\n(ii) Describe two instances where an interrupt would be generated, and the resulting\naction which would be taken by the computer. [4]",
+  "img": "images/unit4/2019/q01.webp",
+  "msImg": "images/unit4/2019/ms01.webp",
+  "msText": "1 (a) (i) Buffering is the temporary storage of data (1) 2 1.1b 12\nduring input, output or internal transfer of data in a\ncomputer system.(1)\n\n(ii) 1 mark for the definition plus one for a valid 2 1.1b\nexample up to a maximum of 2 marks.\n• Buffering is required because components of\na computer system operate at different\nspeeds.\n• Fast components (such as the CPU) can carry\nout other tasks whilst waiting for data to be\ntransferred through the buffer to a slow device\n(such as a hard drive).\n\n(iii) 1 mark for each of the following up to a 2 1.1b\nmaximum of 2 marks.\n• A double buffer is more efficient than a single\nbuffer.\n• One buffer can be filling whilst the other is\nemptying.\n\n(b) (i) 1 mark for each of the following up to a 2 1.1b\nmaximum of 2 marks:\n• An interrupt is a signal to the CPU that\nattention is required.\n• Interrupts may be generated by hardware\ndevices or by software processes.\n(ii) 1 mark for each example of an interrupt plus 4 1.1b\none mark for the action of to a maximum of 4\nmarks. To gain both marks, both the source of the\ninterrupt and its effect should be stated.\n\nIndicative content\nMany possibilities, including:\n• keyboard key press, causing the CPU to\naccept characters which may be\ntransferred to a word processing\ndocument, spreadsheet…\n• mouse click, causing the program to\nactivate a menu choice…\n• printer completed processing data,\ncausing the CPU to transfer the next block\nof data to the printer.\n• disk drive completed transferring data,\ncausing the CPU to initiate transfer the\nnext block of data.\n• a running process has completed, so the\nCPU can reallocate resources\n• a process has timed-out, so can be\nterminated by the CPU.\n• a program has requested data, so the\nCPU initiates a data input from a disk file.\n• a file error has occurred, so the CPU\nsuspends the data transfer and displays a\nwarning message on screen.\n• the user has requested a process to close,\nso the CPU updates the screen display\nand reallocates resources."
+ },
+ {
+  "id": "2019-Q2",
+  "year": 2019,
+  "q": 2,
+  "marks": 9,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "2. A plumber when undertaking a job will record the job number and description. She also records\nthe items used for the job. Each item used can be found in a stock list (that includes stock\ncodes and unit prices). A job may take more than one day, and the date and number of hours\nworked on each of the days are recorded in a work session table.\n\n(a) Produce an entity-relationship diagram for the record system described above. [3]\n\n(b) Design a database in third normal form to store the information required for the record\nsystem. [6]",
+  "img": "images/unit4/2019/q02.webp",
+  "msImg": "images/unit4/2019/ms02.webp",
+  "msText": "2 (a) Entity-relationship diagram 9\n\n1 mark for each correct 1:n relationship up to 3 2.1b\na maximum of 3 marks\n\n(b) Indicative content\n\nJOB (JobNumber [P], Description)\n\nWORK SESSION (WorkSessionID (P),\nJobNumber [F], Date, HoursWorked)\n\nSTOCK LIST (StockCode [P], Description,\nUnitPrice)\nITEM USED (ItemUsedID (P), JobNumber [F],\nStockCode [F], Quantity)\n\n1 mark for four tables, including a table ITEM 1 2.1b\nUSED linking JOB and STOCK LIST\n2 marks, 1 for each primary key field [P] suitably 2 2.1b\nidentified in JOB and STOCK LIST tables.\n3 marks, 1 for each foreign key field [F] suitably 3 2.1b\nidentified in WORK SESSION and ITEM USED\ntables.\n\nIgnore additional fields"
+ },
+ {
+  "id": "2019-Q3",
+  "year": 2019,
+  "q": 3,
+  "marks": 7,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "3. A university runs a variety of degree courses. Each course consists of a number of modules,\nwith each module studied for one year of the course. Students study several modules at the\nsame time.\n\nTwo tables in the database, with example records, are shown below:\n\nCOURSE\n\nCourseID CourseTitle Degree YearsDuration\n\n386 Environmental Science BSc 3\n427 Mechanical Engineering MSc 4\n781 Modern Languages BA 3\n925 Modern Languages MA 1\n\nMODULE\n\nModuleID CourseID ModuleTitle YearStudied StudentsEnrolled\n\n1022 386 Freshwater Biology 2 42\n2782 781 Russian, level 1 1 19\n2988 781 Portuguese, level 2 2 27\n3519 427 Hydraulic Systems 3 38\n(a) Write an SQL command to output the CourseTitle and Degree only, for all of the\ncourses. [1]\n\n(b) Write an SQL command to output the ModuleTitle for all modules available on the degree\ncourse with CourseID 427. [1]\n\n(c) Write an SQL command to change the year in which the module Freshwater Biology is\nstudied. This module is now to be studied in year 3. [1]\n\n(d) Write an SQL command to output the ModuleTitle and YearStudied for all modules\navailable on the Modern Languages course for the BA Degree. [2]\n\n(e) Write an SQL command to list the ModuleTitle and StudentsEnrolled for all modules which\nhave less than 20 students or more than 40 students enrolled. [2]",
+  "img": "images/unit4/2019/q03.webp",
+  "msImg": "images/unit4/2019/ms03.webp",
+  "msText": "3 (a) 1 mark for: 1 3.1b 1\nSELECT CourseTitle, Degree FROM COURSE\n\n(b) 1 mark for: 1 3.1b 1\nSELECT ModuleTitle FROM MODULE WHERE\nCourseID = '427'\n\n(c) 1 mark for: 1 3.1b 1\nUPDATE MODULE SET YearStudied = '3'\nWHERE ModuleTitle = 'Freshwater Biology'\n\nAccept:\nUPDATE MODULE SET YearStudied = '3'\nWHERE ModuleID = '1022'\n\n(d) Method 1: 2\nSELECT ModuleTitle, YearStudied FROM\nMODULE WHERE CourseID = (SELECT\nCourseID FROM COURSE WHERE CourseTitle\n= 'Modern Languages' AND Degree = 'BA')\n1 mark for 1 3.1b\nSELECT ModuleTitle, YearStudied FROM\nMODULE WHERE CourseID =(…)\n1 mark for 1 3.1b\nSELECT CourseID FROM COURSE WHERE\nCourseTitle = 'Modern Languages' AND Degree =\n'BA'\n\nMethod 2: (accepted not expected)\nSELECT ModuleTitle, YearStudied FROM\n(COURSE JOIN MODULE ON ModuleID)\nWHERE CourseTitle = 'Modern Languages' AND\nDegree = 'BA'\n1 mark for joining the two tables in a query. 1 3.1b\n1 mark for selecting both course title and 1 3.1b\ndegree.\n\n(e) 2 marks for: 2 3.1b 2\nSELECT ModuleTitle, StudentsEnrolled FROM\nMODULE WHERE (StudentsEnrolled < 20) OR\n(StudentsEnrolled > 40)\n\n1 mark for specifying less than 20 and more than\n40 students enrolled.\n\n1 mark for correct OR operation and output of\nModuleTitle and StudentsEnrolled fields."
+ },
+ {
+  "id": "2019-Q4",
+  "year": 2019,
+  "q": 4,
+  "marks": 11,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "4. In a certain computer real numbers are stored in floating point form using 16 bits as shown:\n\nMantissa Exponent\n(10 bits in two’s complement form. The (6 bits in two’s complement form)\nbinary point in the mantissa is immediately\nafter the most significant bit)\n\n(a) Convert the number 5.7510 into this floating point form. Your final answer should be\nnormalised. [3]\n\n(b) Two different numbers 5.7510 and 25.510 are to be multiplied. Three different methods are\nconsidered.\n\nMethod 1: Round both numbers to integers, then multiply.\nMethod 2: Multiply the decimal numbers, then round the final result to an integer.\nMethod 3: Multiply the decimal numbers, then truncate the final result to an integer.\n\n(i) Calculate the absolute errors which would occur with each of these methods in\ncomparison to the full accuracy of the decimal calculation. [3]\n\n(ii) Discuss the relative accuracies of each of the three methods above. [3]\n\n(c) Integers are stored in a different computer system in 16 bits using two’s complementation.\nDemonstrate, showing your working, how the computer would store the value –15210.\n[2]",
+  "img": "images/unit4/2019/q04.webp",
+  "msImg": "images/unit4/2019/ms04.webp",
+  "msText": "4 (a) 3\n0101 1100 00 0000 11\n5.75 =\n\n1 mark for method of obtaining the binary fraction 1 2.1a\n5.75 = 101.11\n1 mark for Mantissa = 0101 1100 00 1 2.1a\n1 mark for exponent = 0000 11 1 2.1a\n\n(b) (i) Accurate answer: 6\n25.5 x 5.75 = 146.625\n1 mark for: 2.1a\nMethod 1: Round then multiply:\n26 x 6 = 156\nabsolute error = 9.375 1\n1 mark for: 2.1a\nMethod 2: Multiply then round:\n147\nabsolute error = 0.375 1\n1 mark for: 2.1a\nMethod 3: Multiply then truncate:\n146\nabsolute error = 0.625 1\n\n(ii) One mark for each of the following up to a 3 2.1b\nmaximum of three.\n\n1 mark for Method 2 is most accurate.\n\n1 mark for Method 1 is least accurate.\n\n1 mark for Method 3 is neither most nor least.\n\n1 mark for rounding is always as good as\ntruncating, and will often be better.\n\n1 mark for concept that greatest overall accuracy\nis achieved by completing all stages of a\ncalculation to maximum available decimal places,\nwith rounding or truncation only carried out after\nobtaining the final result.\n(c) 1 mark for: 1 2.1a 2\nUsing 16 bits:\n+152 = 0000 0000 1001 1000\n\n1 mark for: 1 2.1a\nObtaining the two's complement:\n-152 = 1111 1111 0110 1000"
+ },
+ {
+  "id": "2019-Q5",
+  "year": 2019,
+  "q": 5,
+  "marks": 6,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "5. In a certain computer the following assembly language commands are available, where R, S, T\nand U are the processor registers.\n\nAssembly Language Description\nCommand\nLOD R, X Load register R with the numerical value X\nAdd the contents of register R to register S, leaving the ADD R, S result in register R\nINC R Add 1 to the contents of register R\n\nDEC R Subtract 1 from the contents of register R\n\nJMP LABEL Jump unconditionally to LABEL\nJump to LABEL if the contents of register R are less than JNG R, LABEL zero\nIN R Input a numerical value and store in register R\n\nOUT R Output the contents of register R\n\nWrite a program to input a number of daily rainfall readings (in mm) for a weather station, ending\nwith a rogue value of –1. The program should then output the total rainfall and the number of\nreadings. [6]\n\nExample: input values 0 16 8 0 2 –1\n\noutput 26\n5",
+  "img": "images/unit4/2019/q05.webp",
+  "msImg": "images/unit4/2019/ms05.webp",
+  "msText": "5 Indicative Content 6\n\nLOD R, 0 {initialise count of\nreadings}\nLOD S, 0 {initialise total of\nreadings}\nLOOP: IN T {input data value}\nJNG T, FINISH {end if negative rogue\nvalue}\nINC R {increase reading count\nby 1}\nADD S, T {add reading to total}\nJMP LOOP {return to start of the\nloop}\nFINISH: OUT S {output total}\nOUT R {output count}\n\n1 mark for initialising total and count to zero 1 3.1b\n2 marks for correct operation of the loop: 2 3.1b\nAward 1 mark for jump which ends the loop when\nrogue value entered.\nAward 1 mark for jump which continues the loop.\n1 mark for correct calculation of total, including 1 3.1b\nignoring rogue value in total\n1 mark for correct calculation of count, including 1 3.1b\nignoring rogue value in count\n1 mark for input of readings, and output of total 1 3.1b\nand count"
+ },
+ {
+  "id": "2019-Q6",
+  "year": 2019,
+  "q": 6,
+  "marks": 8,
+  "topics": [
+   "4. Organisation and structure of data"
+  ],
+  "text": "6. A three-level indexed sequential file system stores customer records which have key field values\nin the range 0000 to 9999. Only a few of the possible key field values have currently been\nallocated to customers.\n\nTo save memory space, index blocks are only created when required. At present, only the three\nindex blocks shown in the diagram have been created.\n\nCustomer records are stored on disk in data blocks. Each data block may contain up to 10\ncustomer records. Records within any one data block have key field values which differ only in\nthe last digit, e.g. 5470 to 5479, and are sorted sequentially.\n\nKey field Pointer Key field Pointer Key field Pointer\n9000 5900 5490\n8000 5800 5480\n7000 5700 5470\n6000 5600 5460\n5000 5500 5450\n4000 5400 5440 5470 - 5479\n3000 5300 5430\n2000 5200 5420\n1000 5100 5410\n0000 5000 5400\n\nFirst Level Second Level Third Level\n\n(a) Explain how new customer records 3892 and 3893 are to be added to the system,\nmentioning the creation and linking of any necessary index or data blocks. [5]\n\n(b) Explain how the computer would access record 3893 at a later date. [3]",
+  "img": "images/unit4/2019/q06.webp",
+  "msImg": "images/unit4/2019/ms06.webp",
+  "msText": "6 (a) 1 mark for each of 5 actions: 5 2.1b 5\n• Create a second level index block with entries\nfrom 3000 to 3900. Link to pointer from 3000 in\nthe first level index to the start of this block.\n• Create a third level index block with entries\nfrom 3800 to 3890. Link to pointer from 3800 in\nthe second level index to the start of this block.\n• Create a data block, for records 3890 to 3899\n• Store the two records 3892 and 3893 in\nsequential order in that data block.\n• Link the pointer from 3890 in the third level\nindex to the start of the new data block on disk.\n\n(b) 1 mark for: 3 2.1b 3\n• Begin at the first level index, then follow the\npointer from '3000' to the second level index\nblock.\n\n1 mark for:\n• Follow the pointer from '3800' to the third level\nindex block.\n\n1 mark for:\nFollow the pointer from '3890' to the data block\non disk, then load the data block into the RAM\nmemory. Extract the required record 3893 from\nthe data block in RAM. Accept: Follow the\npointer from '3890' to the data block on disk.\nLocate and load the required record 3893."
+ },
+ {
+  "id": "2019-Q7",
+  "year": 2019,
+  "q": 7,
+  "marks": 4,
+  "topics": [
+   "4. Organisation and structure of data"
+  ],
+  "text": "7. A sequential list of English language words can be stored either in fixed length or variable length\nrecords. Six thousand (6000) words are to be stored. The maximum length of any word is 22\nletters, with an average word length of 7 letters.\n\nVariable length records have a format where each word is terminated with an @ character\n(which requires one byte of storage):\n\nEstimate the sizes of the files required to store the words in:\n\n(a) fixed length format\n\n(b) variable length format.\n\nGive your answers in kilobytes, correct to one decimal place. [4]",
+  "img": "images/unit4/2019/q07.webp",
+  "msImg": "images/unit4/2019/ms07.webp",
+  "msText": "7 (a) One mark for each up to a maximum of two 2 2.1b 4\n\nFixed length records:\n\n1 mark for: each record will require 22 bytes.\n\nfile size = 6 000 x 22 = 132 000 bytes\n\n1 mark for: file size = 132 000 / 1024 = 128.9 kb\nAccept 132 000 / 1000 = 132kb\n(b) One mark for each up to a maximum of two 2 2.1b\n\nVariable length records:\n\n1 mark for:\nrecords will have an average size of\n(7 characters + end marker) = 8 bytes.\n\nfile size = 6 000 x 8 = 48 000 bytes\n\n1 mark for: file size = 48 000 / 1024 = 46.9 kb\nAccept 48 000 / 1000 = 48 kb"
+ },
+ {
+  "id": "2019-Q8",
+  "year": 2019,
+  "q": 8,
+  "marks": 8,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "8. Define the term data mining and describe how three different organisations might use data\nmining. [8]",
+  "img": "images/unit4/2019/q08.webp",
+  "msImg": "images/unit4/2019/ms08.webp",
+  "msText": "8 1 mark for each of the following points up to a 2 1.1a 8\nmaximum of 2:\n• Data mining is the automated analysis of large\namounts of data to identify patterns.\n• The objective is to turn raw data into\ninformation which can be used for decision\nmaking.\n• Data mining may involve the use of statistical /\npredictive analysis or artificial intelligence.\n2 marks for each of 3 examples. 6 1.1b\nIn each case:\n1 mark for identifying an organisation and their\ndata source,\n1 mark for describing the objective of the data\nmining.\n\nIndicative Content\n• Insurance Company: Analysing car\ninsurance claims, to predict different risks of\naccidents depending on age, sex, type of\ncar, business occupation….\n• Shop: Analysing the buying habits of\ncustomers, so that advertising can be\nfocussed more effectively\n• Police: Analysing incidents of crime in a\nparticular location\n• Health Authority: Analysing data on the\noutcomes for patients, to identify the most\neffective medical treatments or determine\nwhether screening of the population for\nparticular diseases will be effective."
+ },
+ {
+  "id": "2019-Q9",
+  "year": 2019,
+  "q": 9,
+  "marks": 4,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "9. Describe four data validation techniques. [4]",
+  "img": "images/unit4/2019/q09.webp",
+  "msImg": "images/unit4/2019/ms09.webp",
+  "msText": "9 1 mark for each of the following up to a 4 1.1a 4\nmaximum of 4 marks for examples of data\nvalidation\n\nExamples must be identified as validation, and a\ndescription given.\n\n• Presence check, e.g. to ensure input has not\nbeen left blank.\n• Type check, e.g. to ensure data is of a set\ntype.\n• Format check, e.g. to ensure the data contains\na valid pattern of letters and digits.\n• Range check, e.g. to data is within allowed\nbounds.\n• Lookup check, e.g. to ensure that a data item\nis a valid category.\n• Length check, e.g. to ensure that a field\nconforms to a specific field length"
+ },
+ {
+  "id": "2019-Q10",
+  "year": 2019,
+  "q": 10,
+  "marks": 10,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "10. (a) Describe the types of malicious software which might be transferred to computers and\nthe delivery mechanisms, and the steps that can be taken to protect against these. [6]\n\n(b) Computer data may be at its highest security risk during transfer from one location to\nanother. Outline the risks that exist at this time, and how they can be minimised. [4]",
+  "img": "images/unit4/2019/q10.webp",
+  "msImg": "images/unit4/2019/ms10.webp",
+  "msText": "10 (a) 1 mark for each of the following up to a maximum 6 1.1b 10\nof 3 marks for descriptions of malicious software:\n\nIndicative content\n\n• Viruses. Viruses are programs that can replicate\nthemselves and be spread from one system to\nanother by attaching themselves to host files.\nThey are used to modify or corrupt information on\na targeted computer system.\n• Worms. Worms are self-replicating programs that\nidentify vulnerabilities in operating systems and\nenable remote control of the infected computer.\n• Spyware. Installed by opening attachments or\ndownloading infected software. Spyware can be\nused to collect stored data without the user’s\nknowledge.\n• Trojans. A Trojan is a program that appears to\nperform a useful function, but also provides a\n‘backdoor’ that enables data to be stolen.\n\n1 mark for each of the following up to a maximum\nof 3 marks for identifying actions to protect against\nmalicious software:\n• Virus and spyware checking software should be\ninstalled and kept up to date.\n• A firewall can protect against unauthorised access\nto the computer system.\n• E-mail attachments should not be opened unless\nfrom a trusted source.\n• Users should be cautious of fraudulent e-mails\nasking for passwords, or fraudulent telephone\ncallers asking for particular web pages to be\nloaded.\n• Password hierarchy\n• Access levels\n• User policies\n\n(b) 1 mark for each risk and one mark for the 4 1.1b\nminimisation of the following up to a maximum of 4\nmarks\n\nIndicative content\n• Data sent over the internet may be intercepted.\n(1)\nSensitive data should be encrypted. (1)\n• Data is particularly at risk if sent or received at\npublic Wi-Fi locations. (1) Password protection\nshould be used. (1)\n• Data sent by post (e.g. on a DVD or on a USB\nmemory stick) may be intercepted. (1) The\nstorage medium should be password protected.\nSensitive data should be encrypted. (1)"
+ },
+ {
+  "id": "2019-Q11",
+  "year": 2019,
+  "q": 11,
+  "marks": 8,
+  "topics": [
+   "7. The need for different types of software systems and their attributes"
+  ],
+  "text": "11. A city is developing a new light railway system to connect the city centre to the surrounding\nsuburbs. The system will use driverless trains, and several computer centres will control different\nareas of the network.\n\n(a) Give examples of input and output which might be required by control systems on board\nthe trains. [3]\n\n(b) The system will be safety critical. Explain what is meant by a safety critical system,\ndescribing measures that are involved in ensuring safety. [5]",
+  "img": "images/unit4/2019/q11.webp",
+  "msImg": "images/unit4/2019/ms11.webp",
+  "msText": "11 (a) 1 mark for each of the following up to a 3 2.1b 6\nmaximum of 3 marks for example of input/output\nin the context of an automated train system.\n\nIndicative Content\n• Monitoring speed, then applying power or\nbraking as necessary.\n• Monitoring geographical location, and\napplying brakes on entering a station.\n• Monitoring the track ahead, and applying\nbrakes if an obstruction is detected.\n• Monitoring the state of the carriage doors,\nand not moving from the platform if doors are\nopen.\n• Monitoring fire warning systems and taking\nemergency action if a fire is detected.\n\n(b) 1 mark for the concept: 1 1.1a\nA safety critical system is one in which a\nmalfunction or failure of computer hardware or\nsoftware could potentially put persons at risk of\ninjury.\n1 mark for each of the following up to a 4 1.1b\nmaximum of 4 marks for example of steps to\nmanage and minimise risk:\n• Exhaustive testing of systems must be\ncarried out before they are brought into\nservice.\n• Systems should have redundancy where\npossible (e.g. a backup computer can be\nbrought into use immediately if the main\ncomputer fails).\n• Systems should be designed to be fail-safe\n(e.g. a train will safely come to a halt if a\nmalfunction is detected).\n• Regular maintenance and testing should be\ncarried out (e.g. of outdoor cabling which\nmight be affected by rainwater, or control\nequipment on a train which might be affected\nby vibration)\n• High levels of security must be maintained, to\nguard against malicious attacks."
+ },
+ {
+  "id": "2019-Q12",
+  "year": 2019,
+  "q": 12,
+  "marks": 7,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "12. Describe the operation of a mainframe computer using a multi-programming, multi-user\noperating system. [7]",
+  "img": "images/unit4/2019/q12.webp",
+  "msImg": "images/unit4/2019/ms12.webp",
+  "msText": "12 1 mark for the definition of a multi-programming, 1 1.1b 7\nmulti-user operating system:\na single computer has a number of separate\nusers, running separate processes from different\nterminals.\n1 mark for the concept of time-slicing with each 1 1.1b\nprocess receiving small amounts of processor\ntime, repeated as necessary.\n1 mark for the concept that active processes may 1 1.1b\nbe running (currently receiving processor time),\nrunnable (able to run when the processor is\navailable) or suspended.\n1 mark for an example of a suspended process: 1 1.1b\ne.g. awaiting completion of data input/output,\nawaiting linking of a DLL code module…\n1 mark for each of the following up to a 3 1.1b\nmaximum of 3 marks for other valid points\ndescribing the architecture or operation of a\nmainframe computer:\n\n• Description of two different designs of\nscheduler:\nsingle queue with equal job priority,\nmultiple job queues, e.g. with small fast jobs\ngiven priority over large slow jobs.\n• Use of polling, to check when suspended\njobs are ready to re-join the job queue.\n• Storage protection ensures that programs in\nRAM do not interfere with each other.\n• Backing store disks provide virtual memory to\nextend the job queue.\n• A separate spooling system handles\ninput/output operations, with connections to\nindividual terminals.\n• A large mainframe computer will have\nmultiple processors, and may run a number\nof process threads simultaneously."
+ },
+ {
+  "id": "2019-Q13",
+  "year": 2019,
+  "q": 13,
+  "marks": 6,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "13. Explain what is meant by distributed processing, and describe how this will operate using an\nexample that you have studied. [6]",
+  "img": "images/unit4/2019/q13.webp",
+  "msImg": "images/unit4/2019/ms13.webp",
+  "msText": "13 1 mark for the concept: 1 1.1a 6\nDistributed processing is the technique of carrying\nout a large computing task by sharing the\nprocessing between computers in different\nlocations.\n1 mark for the concept: 1 1.1b\nEach computer will run its own programs and\nhave its own store of data, but will share data with\nother computers in the distributed processing\nnetwork as necessary.\n1 mark for each valid point, up to a maximum of 4 1.1b\n4 marks, describing distributed processing in the\ncontext of a chosen application.\n\nIndicative Content:\nA patient record system for a health authority.\n\nPoints worth 1 mark each:\n• Computers will be located in health centres\nand hospitals. These will be linked in a wide\narea network.\n• Each computer will have the software\nnecessary to carry out database operations on\npatient records, and to display any included\nimages (e.g. ultrasound scans, graphs of heart\nfunction…).\n• Patient records will generally be held locally at\nthe GP surgery, but additional records may\nalso be held in a hospital when treatment is\nprovided.\n• Doctors and other medical staff may access\nand update information about a patient at any\nof the locations by means of the network.\n• The overall system may provide summary\ndata for the health authority (e.g. the number\nof patients receiving treatment for particular\nillnesses, or the waiting times for treatments).\n• The system will be able to inform GP's of the\noutcomes of hospital treatments carried out on\ntheir patients, and any follow-up actions\nneeded.\n\n1500U40-1 WJEC GCE A Level Computer Science - Unit 4 MS S19/DM"
+ },
+ {
+  "id": "2022-Q1",
+  "year": 2022,
+  "q": 1,
+  "marks": 6,
+  "topics": [
+   "4. Organisation and structure of data"
+  ],
+  "text": "1. A file manager program provides an interface to a computer’s file system.\n\n(a) Describe how files may be organised and managed using a file manager program. [3]\n\n(b) Files may be organised using a hashing algorithm. Explain the purpose of a hashing\nalgorithm. [3]",
+  "img": "images/unit4/2022/q01.webp",
+  "msImg": "images/unit4/2022/ms01.webp",
+  "msText": "1. (a) 1 mark for folders or grouping, 1 mark for 6\nexample of common operations, 1 mark for\nother use\n• A computer program that helps the user to 1 1b\ngroup related files into folders.\n• Common operations / uses include 1 1b\ncreating, opening, deleting, renaming,\nmoving, copying, sorting and searching for\nfiles\n• Other uses include modifying file attributes / 1 1b\nfile properties / file permissions.\n\n(b) 1 mark for valid purpose up to a maximum of\n3 marks.\n• A hashing algorithm is a calculation for 1 1b\ntransforming a string of characters into a\nusually shorter fixed-length value or key.\n• Hashing is used to index and retrieve items 1 1b\nin a data structure / database.\n• It saves time as it is faster to find an item 1 1b\nusing the shorter hashed key than to find it\nusing the original value.\n• It is also used in many encryption 1 1b\nalgorithms to provide data security.\n• It can deal with collisions should they arise 1 1b\ne.g. overflow area"
+ },
+ {
+  "id": "2022-Q2",
+  "year": 2022,
+  "q": 2,
+  "marks": 4,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "2. Interrupts are often generated in a computer system.\n\n(a) Identify a situation in which a high-priority interrupt may be generated. [1]\n\n(b) Describe the procedure for dealing with an interrupt with a higher priority than the\ninterrupt that is currently being processed. [3]",
+  "img": "images/unit4/2022/q02.webp",
+  "msImg": "images/unit4/2022/ms02.webp",
+  "msText": "2. (a) 1 mark for any one of the following 4\n\nDescription of high priority interrupt involving 1 1b\nany of:\n• Impending data loss\n• Impending hardware / software failure\n• Detection of imminent power failure\n\nAllow run time error\n\n(b) 1 mark for each stage of the process to a\nmaximum of 3 marks\n\n• The O/S suspends current interrupt routine 1 1b\n• The O/S stores the address of the current\ninterrupt 1 1b\n• It runs the new higher priority interrupt\nroutine 1 1b\n• The O/S returns to original interrupt routine\nand continues 1 1b"
+ },
+ {
+  "id": "2022-Q3",
+  "year": 2022,
+  "q": 3,
+  "marks": 6,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "3. An assembly language program is required to check a four digit numeric code against a code\nstored in location Y.\n\nIf the code is entered correctly then the program should output 1. If the code entered is\nincorrect the program should output 2 and should allow the user to re-enter a code.\n\nThe assembly language used by the processor has an instruction set which includes the\nfollowing commands:\n\nAssembly Language Command Description\n\nINP Input numeric value to the accumulator\n\nOUT X Output a numeric value X\n\nCopy contents of accumulator to memory STA X location X\nLoad accumulator with contents of memory LDA X location X\n\nHLT End\n\nSubtract the numeric value in location Y from the SUB Y accumulator, leaving the result in the accumulator\nJump to LABEL if the contents of the JZE LABEL accumulator are equal to zero\n\nJMP LABEL Jump unconditionally to LABEL\n\nUsing the instruction set, write a program to check the code entered. [6]",
+  "img": "images/unit4/2022/q03.webp",
+  "msImg": "images/unit4/2022/ms03.webp",
+  "msText": "3. 1 mark for each correct instruction, as outlined 6\n\n1 mark for input of number\n1 mark for: loop and JMP command creating a 1 3b\nloop 1 3b\n1 mark for: subtracting code value (Y) from\ninput (X) 1 3b\n1 mark for JZE command jump to correct\n1 mark for outputting 2 if incorrect 1 3b\n1 mark for outputting 1 if correct 1 3b\n1 3b\nIndicative content\n\nLoop INP {input 4 digit number}\nSTA X {store 4 digit number}\nLDA X {load 4 digit number}\nSUB Y {subtract stored code}\nJZE correct Jump to correct if\nresult is zero}\nOUT 2 {output 2}\nJMP loop {loop}\nCorrect OUT 1 {output 1}\nHLT {stop}"
+ },
+ {
+  "id": "2022-Q4",
+  "year": 2022,
+  "q": 4,
+  "marks": 8,
+  "topics": [
+   "7. The need for different types of software systems and their attributes"
+  ],
+  "text": "4. The Internet enables the use of many communication applications. Describe the distinguishing\ncharacteristics of these communication applications:\n• Podcast\n• Blog\n• Instant messaging\n• Webcast [8]",
+  "img": "images/unit4/2022/q04.webp",
+  "msImg": "images/unit4/2022/ms04.webp",
+  "msText": "4. 1 mark for each correct point to a maximum of 8\n2 marks per application to a maximum of\n8 marks.\n\nPodcast\n• A series of digital media files (either audio 1 1b\nor video) that are released episodically and\noften downloaded through web syndication.\n• The mode of delivery differentiates 1 1b\npodcasting from other means of accessing\nmedia files over the Internet, such as direct\ndownload, or streamed webcasting.\n• A list of all content is maintained on the 1 1b\ndistributor's server as a web feed. The user\nemploys special client application software\nknown as a podcatcher that can access this\nweb feed, check it for updates, and\ndownload any new files in the series.\n• This process can be automated so that new 1 1b\nfiles are downloaded automatically. Files\nare stored locally on the user's computer or\nother device ready for offline use at a later\ndate, giving simple and convenient access\nto episodic content.\n\nBlog\n• A type of web site usually maintained by an 1 1b\nindividual with regular entries of\ncommentary, descriptions of events, or\nother material such as graphics or video.\n• Entries are commonly displayed in reverse- 1 1b\nchronological order.\n• Most blogs reflect the thoughts, opinions, 1 1b\nand biases of the individual or corporation\nthat runs the blog.\n• Most are also interactive, allowing visitors 1 1b\nto leave comments and even message\neach other via widgets on the blogs. This\ninteractivity distinguishes them from other\nstatic web sites.\nInstant messaging\n• A form of real-time direct text-based 1 1b\ncommunication between two or more\npeople.\n• Messages are usually encrypted to 1 1b\nmaintain privacy\n• More advanced instant messaging software 1 1b\nclients also allow enhanced modes of\ncommunication, such as live voice or video\ncalling.\n• IM falls is a form of online chat, but is 1 1b\ndistinct in that it is based on clients that\nfacilitate connections between specified\nknown users whereas online 'chat' also\nallow communication between anonymous\nusers in a multi-user environment.\n• Differs from e-mail due to the perceived 1 1b\nsynchronicity of the communications\n\nWebcast\n• Broadcasting over the Internet. 1 1b\n• A webcast is a media file distributed over 1 1b\nthe Internet using streaming media\ntechnology.\n• Distribution of a single content source to 1 1b\nmany simultaneous listeners/viewers.\n• May either be distributed live or on 1 1b\ndemand."
+ },
+ {
+  "id": "2022-Q5",
+  "year": 2022,
+  "q": 5,
+  "marks": 12,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "5. A certain computer uses this 16 bit floating point representation:\n\nMantissa Exponent\n\n8 bits in two’s complement form. The binary 8 bits in two’s complement form.\npoint in the mantissa is immediately after the\nleftmost bit.\n\n(a) Convert the number 7.187510 into this floating point representation. [3]\n\n(b) Determine the most accurate representation possible for 19.310 using this floating point\nrepresentation. [2]\n\n(c) Calculate the absolute and relative errors in denary for this floating point representation\nof 19.310. [4]\n\n(d) Describe the relationship between the size of the mantissa and exponent in the\nrepresentation of a floating point number. [3]",
+  "img": "images/unit4/2022/q05.webp",
+  "msImg": "images/unit4/2022/ms05.webp",
+  "msText": "5. (a) 1 mark for each correct stage 12\n\n7.1875 = 111.0011 1 2b\nMantissa 01110011 1 2b\nExponent 00000011 1 2b\n\n(b) 1 mark for each correct part.\n\nThe closest representation of 19.310 possible\nusing the specified format is:\nMantissa 01001101 1 2b\nExponent 00000101 1 2b\n\n(c) 1 mark for each correct stage.\n\n01001101 00000101 has a value of 19.2510 1 2b\nAbsolute error= original value – rounded value\n= 19.3 – 19.25 = 0.05. 1 2b\nRelative error = absolute error / original value\n= 0.05 / 19.3 1 2b\n= 0.0026 1 2b\n\nAccept percentage values\n\n(d) 1 mark for each correct point.\n• set number of bits for mantissa and 1 1b\nexponent / trade-off between accuracy v\nrange.\n• for larger mantissa leading to greater 1 1b\naccuracy\n• larger exponent leading to greater range of 1 1b\nnumbers being represented.\n\nIndicative content\n\nThere will always be a trade-off between\naccuracy and range when using floating point\nnotation, as there will always be a set number\nof bits allocated to storing real numbers:\n• increasing the number of bits for the\nmantissa will improve the accuracy of a\nfloating point number\n• increasing the number of bits for the\nexponent will increase the range of\nnumbers that can be held"
+ },
+ {
+  "id": "2022-Q6",
+  "year": 2022,
+  "q": 6,
+  "marks": 6,
+  "topics": [
+   "2. Data transmission"
+  ],
+  "text": "6. In a certain computer network the protocol used to determine lowest cost routes is based on\ntransfer rates and delays. Transfer rates are based on bandwidth of network links. Delays\nrepresent the overhead arising from the time taken for a router to process, queue and transmit\na data packet.\n\nThe total route cost is calculated as the cost of each link multiplied by the total of the delay\nfactors of each intermediate router visited.\n\nThis is a diagram of the network. The delay at each intermediate router = 1.2.\n\nA E\n\n2 2\n\n10 5 C D 5\n\n2 2\n\nB F\n\n(a) Calculate the lowest cost route from router A to router F. [2]\n\n(b) (i) A new link of bandwidth cost = 14 is to be added from B to F. Re-calculate the\nlowest cost route from router A to router F. [2]\n\n(ii) The link from router C to router D is then upgraded to a network cost of 5.\nDescribe the effect the upgrade will have on overall network costs. [2]",
+  "img": "images/unit4/2022/q06.webp",
+  "msImg": "images/unit4/2022/ms06.webp",
+  "msText": "6. (a) 1 mark for correct path cost and 1 mark for 6\ncorrect cost to a maximum of 2 marks.\n\n2 + 10 + 2 = 14 1 2b\n14 x (1.2 + 1.2) = 33.6 1 2b\n\n(b) (i) 1 mark for correct path cost and 1 mark for\ncorrect delay factor to a maximum of 2 marks.\n\nA – B – F (5 + 14)\nx 1.2 = 22.8 1 2b\n1 2b\n\n(ii) 1 mark for each correct point to a maximum of\n2 marks\n• The upgrade will supersede the link from 1 2b\nnode B to node F.\n• The lowest cost route from A to F will 1 2b\nbecome 21.6.\n• Link C to D is central to the network and 1 2b\ntherefore most costs will be reduced."
+ },
+ {
+  "id": "2022-Q7",
+  "year": 2022,
+  "q": 7,
+  "marks": 6,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "7. Phishing is the most common cyber-attack vector.\n\n(a) Explain what is meant by the term ‘cyber-attack vector’. [2]\n\n(b) Describe two other cyber-attack vectors. [4]",
+  "img": "images/unit4/2022/q07.webp",
+  "msImg": "images/unit4/2022/ms07.webp",
+  "msText": "7. (a) 1 mark for each correct point to a maximum of 6\n2 marks\n• A path or means by which a hacker can 1 1b\ngain access to a computer or network\nserver\n• in order to deliver malware or effect a 1 1b\nmalicious outcome, such as obtaining\npersonal information.\n\n(b) 1 mark for correct vector, 1 mark for\nassociated description to a maximum of\n4 marks\n• Drive-by-download (Accept Watering hole) 1 1b\nMalware being inadvertently downloaded 1 1b\nfrom a legitimate, but compromised website\nwithout any further action from the user.\n• Domain shadowing 1 1b\nDiverting requests to legitimate websites to 1 1b\nbogus copies of the website that will offer\nwhat appear to be genuine links, but to\nmalware downloads.\n• Malvertising 1 1b\nMalware downloads from infected adverts 1 1b\nplaced on popular websites.\n• Accept Distributed Denial-of-Service 1 1b\nFlooding the targeted system with bogus 1 1b\nrequests to overload the system making it\nunavailable for its intended use.\n• SQL injection. 1 1b\nUsed to attack data driven applications\nwhere a malicious SQL statement is\ninserted into an entry field which, when\nexecuted, will transfer the data content to\nthe attacker"
+ },
+ {
+  "id": "2022-Q8",
+  "year": 2022,
+  "q": 8,
+  "marks": 7,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "8. Penetration testing is an important aspect of computer security.\n\n(a) State what is meant by the term penetration testing. [1]\n\n(b) Describe three penetration testing strategies. [6]",
+  "img": "images/unit4/2022/q08.webp",
+  "msImg": "images/unit4/2022/ms08.webp",
+  "msText": "8. (a) 1 mark for correct statement to a maximum of 7\n1 mark.\n\nPenetration testing / ethical hacking is the\nprocess of testing a computer system, or\nnetwork, to\n• find vulnerabilities an attacker could exploit 1 1b\n• test the effectiveness of an organisations\nsecurity policies. 1 1b\n\n(b) 1 mark for strategy, and 1 mark for suitable\ndescription to a maximum of 6 marks.\n\nIndicative content\n\nTargeted Testing 1 1b\n• The internal IT team working with external 1 1b\nprofessionals to determine the vulnerability of\nthe company’s systems and find solutions to\nstrengthening the systems to prevent\npotential attacks.\n\nInternal Testing 1 1b\n• Testing systems to establish the extent to 1 1b\nwhich a dissatisfied employee may go to in\naccessing unauthorised information.\n\nExternal Penetration Testing 1 1b\n• Testing to establish the vulnerability to 1 1b\nexternal attackers of an organisations\nexternal devices and servers such as\nfirewalls, email-servers and web servers.\n\nBlind Pen (penetration) Testing 1 1b\n• An authorised imitation of a real cyber-attack 1 1b\nwhere an ethical hacker is tasked with\ngaining access to an organisation’s systems.\n\nDouble Blind Penetration Testing 1 1b\n• Similar to blind testing, but to determine how 1 1b\nfast and effective the security team is on\nidentifying and responding to real attacks.\n\nAccept alternative categorisations of tests such\nas;\n• Network service tests. Testing security of\ninternal and external access points.\n• Web application tests. Targeted testing of\nareas such as web applications, browsers,\nplug-ins.\n• Client side tests. Testing applications being\nused.\n• Wireless network tests. Testing of devices,\nprotocols and access points.\n• Social engineering tests. Such as testing\nemployees’ reactions to phishing emails."
+ },
+ {
+  "id": "2022-Q9",
+  "year": 2022,
+  "q": 9,
+  "marks": 7,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "9. A community craft group that sells jewellery to the general public is creating a database to\nmanage its sales.\n\nThis is a design for a database table it intends to use:\n\nCustomer (customerID, surname, orderDate, itemNo, orderQuantity)\n\n(a) Write an SQL command that will create this table using appropriate data types and sizes.\n[4]\nThe Customer table is then populated with the following data:\n\ncustomerID surname orderDate itemNo orderQuantity\nC00001 Heald 01/06/2021 CT00016 3\nC00002 Munden 03/06/2021 CT00017 6\nC00001 Heald 08/06/2021 CT00014 4\n\nAn Item table has already been created in the database and contains this data:\n\nitemNo stockLevel itemName price\nCT00011 7 Bracelet 101\nCT00014 11 Necklace 123\nCT00016 4 Ring 81\nCT00017 12 Necklace 80\n\n(b) Write an SQL command to add this record to the Item table. [2]\n\nCT00111 13 Earrings 97\n\n(c) Write an SQL command to change the price of itemNo CT00016 to 93. [1]",
+  "img": "images/unit4/2022/q09.webp",
+  "msImg": "images/unit4/2022/ms09.webp",
+  "msText": "9. (a) 1 mark for each of the following, to a maximum 7\nof 4 marks.\n• Correct construct (CREATE TABLE with 1 3b\nbrackets in correct places)\n• Identifying PRIMARY KEY 1 3b\n• NOT NULL on key field 1 3b\n• Correct data types and sizes for itemNo 1 3b\nand customerID\n\nIndicative content\n\nCREATE TABLE Customer\n(\ncustomerID char(6) NOT NULL,\nsurname char(20) NOT NULL,\norderDate datetime,\nitemNo char(7),\norderQuantity int,\nPRIMARY KEY (customerID)\n);\n\nor\n\nCREATE TABLE Customer\n(\ncustomerID char(6) NOT NULL PRIMARY\nKEY,\nsurname char(20) NOT NULL,\norderDate datetime,\nitemNo char(7),\norderQuantity int\n);\n\n(b) 1 mark for INSERT and VALUE and 1 mark for 2 3b\nall fields in correct order.\n\nIndicative content\n\nINSERT INTO Item\nVALUES (“CT00111”, 13,\n“Earrings”,97);\n\nDo not penalise inclusion of field names\n\n(c) 1 mark for correct update 1 3b\n\nIndicative content\n\nUPDATE Item\nSET price = 93\nWHERE itemNO = “CT00016”"
+ },
+ {
+  "id": "2022-Q10",
+  "year": 2022,
+  "q": 10,
+  "marks": 12,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "10. (a) Describe what is meant by the term relational database. [2]\n\n(b) Describe the advantages of database normalisation. [4]\n\nA health care company is creating a relational database to manage its dental surgeries located\nin different towns across Wales.\n\nEach dental surgery employs dentists who will only work in that surgery. Patients will be\nregistered with one of the dentists and will only be treated by that dentist. Patients will book\nappointments to see their dentist.\n\n(c) Produce an entity relationship diagram for the system described. [3]\n\n(d) Design a database structure in third normal form for the system. [3]",
+  "img": "images/unit4/2022/q10.webp",
+  "msImg": "images/unit4/2022/ms10.webp",
+  "msText": "10. (a) 1 mark for description and 1 mark for 12\nexpansion to a maximum of 2 marks.\n\nIndicative content\n1 1b\n• A set of formally described tables - from\nwhich data can be accessed or 1 1b\nreassembled in many different ways without\nhaving to reorganise the database tables.\n• A complex data structure to hold variety of 1 1b\ndifferent data. Where data items are related\nto each other they are linked together by 1 1b\npointers (relations).\n• Powerful method of storing data in tables\nthat makes no assumptions about how 1 1b\napplication programs will access the data.\nTherefore, does not restrict the queries to 1 1b\naccess data from more than one table.\n\n(b) 1 mark for advantage and 1 mark for\nexpansion to a maximum of 4 marks;\n\n• Advantage - Reduced data redundancy: 1 1b\n• In each level of normalisation data\nredundancy / duplication is reduced 1 1b\nremoved decreasing the size (volume) of\nstored data,\n• Advantage - Increased data integrity: 1 1b\n• Once the redundancy is removed, it is easy\nto change / limits errors as the data is 1 1b\npresent in only one place.\n• Normalisation splits a entity into a smaller\n1 1b number of entities, so you will have more\nsmaller tables, so it is easier for sorting,\nindexing and searching.\n\n(c) 1 mark per correct one-to-many relationship 3 2b\n\nSurgery Dentist\n\nAppointment Patient\n\nAccept Dentist 1:M Appointment\n(d) 1 mark for each foreign key field identified in 3 2b\nDentist, Patient and Appointment tables\n\nIndicative content:\n\n• Surgery (SurgeryID[P], HouseNo,\nPostcode, TelephoneNo)\n• Dentist (DentistID [P], SurgeryID[F], Name,\nQualificatons)\n• Patient (PatientID [P], DentistID[F], Name,\nAddress)\n• Appointment (AppointmentID [P], PatientID\n[F] Date, Time)\n\nIgnore additional fields"
+ },
+ {
+  "id": "2022-Q11",
+  "year": 2022,
+  "q": 11,
+  "marks": 7,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "11. The increase in speed due to parallel processing can be calculated as:\n\n1\nP\nSs + N\n\nwhere P = parallel fraction, N = number of processors and S = serial fraction. (S = 1 – P)\n\n(a) Calculate the increase in speed due to parallel processing using 10 processors and the\nincrease in speed of doing the same task using 1000 processors, where the parallel\nfraction P is equal to:\n• 0.5 for 10 and 1000 processors\n• 0.9 for 10 and 1000 processors [4]\n\n(b) Discuss the effect that increasing the parallel fraction of the task will have on the speed\ndue to parallel processing. [3]",
+  "img": "images/unit4/2022/q11.webp",
+  "msImg": "images/unit4/2022/ms11.webp",
+  "msText": "11. (a) 1 mark for each correct calculation for P = 0.5 7\nand P = 0.9 to a maximum of 4 marks.\n\n• Calculation of increase in speed for P = 0.5\n10 processors, increase = 1.82 1 2b\n1000 processors, increase = 1.99 1 2b\n• Calculation of increase in speed for P = 0.9\n10 processors, increase = 5.26 1 2b\n1000 processors, increase = 9.91 1 2b\n\n(b) 1 mark for each correct point to a maximum of\n3 marks.\n\nIndicative content\n\nAt 50% the significant increase in the number 1 2b\nof processors produces a relatively small\nincrease in speed.\n\nAt 90% the same increase in number of 1 2b\nprocessors provides a much greater relative\nincrease in speed.\n\nAt a low % of parallel processing there is 1 2b\nlimited benefit in increasing the number of\nprocessors as the 50 % serial fraction is\nsignificant and limits the potential of 1 2b\nparallelisation.\n\nAt higher % of parallel processing the benefits 1 2b\nare much greater, but there are practical\nlimitations that will marginalise benefits arising\nfrom using very large numbers of processors 1 2b\n\nThe level of parallelisation achieved in the 1 2b\nsoftware is generally more significant than the\nnumber of processors used. The significance\nincreases as the level of parallelisation 1 2b\nachieved in the software increases."
+ },
+ {
+  "id": "2022-Q12",
+  "year": 2022,
+  "q": 12,
+  "marks": 4,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "12. Describe the advantages of using a distributed database. [4]",
+  "img": "images/unit4/2022/q12.webp",
+  "msImg": "images/unit4/2022/ms12.webp",
+  "msText": "12. 1 mark for each advantage and 1 mark for an 4\nassociated description to a maximum of\n4 marks\n\nModular Development 1 1b\n• If the system needs to be expanded, the 1 1b\nwork simply requires adding new\ncomputers and local data for the new site\nand then connecting them to the distributed\nsystem, with no interruption in current\nfunctions.\n\nMore Reliable 1 1b\n• In case of database failures, the total 1 1b\nsystem of centralised databases comes to\na halt. However, in distributed systems,\nwhen a component fails, the functioning of\nthe system continues.\n• As data may be replicated so that it exists 1 1b\nat more than one site, the failure of a node\nor a communication link does not\nnecessarily make the data inaccessible.\n\nBetter Response 1 1b\n• If data is distributed in an efficient manner, 1 1b\nthen user requests can be met from local\ndata itself, thus providing faster response.\n\nLower Communication Cost 1 1b\n• In distributed database systems, if data is 1 1b\nlocated locally where it is mostly used, then\nthe communication costs for data\nmanipulation can be minimised.\n\nLocal autonomy 1 1b\n• Users have local control of the data, and 1 1b\nthey can establish and enforce local\npolicies regarding the use of this data."
+ },
+ {
+  "id": "2022-Q13",
+  "year": 2022,
+  "q": 13,
+  "marks": 6,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "13. Cryptography may be based on symmetric or asymmetric algorithms. Describe the advantages\nof using asymmetric encryption. [6]",
+  "img": "images/unit4/2022/q13.webp",
+  "msImg": "images/unit4/2022/ms13.webp",
+  "msText": "13. 1 mark for an advantage and 1 mark for 6\nsuitable expansion to a maximum of 6 marks.\n• Asymmetric algorithms have two keys - a 1 1b\npublic key (sender) and a private key\n(receiver) 1 1b\n• Asymmetric algorithms do not require a 1 1b\nshared key to be exchanged - over an\ninsecure medium such as the Internet as it 1 1b\ndoes in symmetric encryption\n• Asymmetric encryption can be used to 1 1b\nencrypt the key for a symmetric encryption\n- to increase security 1 1b\n• Asymmetric encryption is best used for 1 1b\nsensitive data - such as keys, digital\nsignatures, bank details 1 1b\n• In many cases, the public and private key 1 1b\npairs in an asymmetric system can remain\nintact for many years - without 1 1b\ncompromising the security of the system."
+ },
+ {
+  "id": "2022-Q14",
+  "year": 2022,
+  "q": 14,
+  "marks": 9,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "14. A local hospital needs to ensure that access to its medical laboratories is restricted to\nauthorised personnel. It is considering using biometric technologies to identify and restrict\naccess to authorised personnel only.\n\nDescribe the biometric options available to the hospital and explain the main benefits and\ndrawbacks of biometric security technologies. [9]",
+  "img": "images/unit4/2022/q14.webp",
+  "msImg": "images/unit4/2022/ms14.webp",
+  "msText": "14. 1 mark up to a total of 9 marks awarded by 9 2b 9\napplication of mark bands\n\nIndicative content:\n\nBackground.\n• Context. For medical laboratories, privacy\nis a paramount concern. Medical\nlaboratories have a legal and ethical\nobligation to protect patients’ confidentiality.\nThe information present in these\nlaboratories is sensitive, and the\nrepercussions of stolen information can be\nfar-reaching.\n• Two biometric properties are used for\nauthentication. Physical biometrics include\nDNA, fingerprints, facial recognition, and\neye scans (iris, retina). Behavioural\nbiometrics include voice recognition and\nhandwritten signatures.\n• A biometric device is a security\nidentification and authentication device.\nSuch devices use automated methods of\nverifying or recognising the identity of a\nliving person-based characteristics, such as\nfingerprints, facial images, iris and voice\nrecognition.\n\nStages\n• Measurement, signal processing, pattern\nmatching, and decision making.\n• Measurement involves sensing biometric\ncharacteristics and is necessary both for\nthe creation of the reference model and for\neach authentication trial.\n• Example, voice verification involves\nrecording one’s voice through a\nmicrophone. Then the digital data are\nmathematically modelled. When the user\nwants to be authenticated, the device\ncompares the received data to the user\nmodel and makes a decision.\n\nAccuracy\nNot 100% accurate. There are two types of\nerrors in a typical biometric system.\n• A false reject (FR) error is the rejection of\nan authorised person.\n• A false accept (FA) error is the acceptance\nof a person who is not in fact who they\nclaim to be.\n• Advantages include Improved security,\nbetter user experience, passwords cannot\nbe forgotten, or access cards lost.\n• Disadvantages include that the\nenvironment and usage can affect\nmeasurement, that systems are not 100%\naccurate and require integration and/or\nadditional hardware\n\nTypes\nFingerprint recognition.\n• Good at identifying a unique individual\nbecause a fingerprint is unique to each\nperson.\n• False negative readings may arise from:\nage, dirt, and cosmetics, such as band-\naids.\n• Modern systems which have sensors\ncapable of detecting blood flow in a finger,\nthus making fake (non-fingers) and severed\nfingers fail to be read.\n• In general, the rate of errors while using a\nfingerprint scanner is low compared to\nother biometric devices.\nFacial recognition\n• The use of a camera, or sensor to uniquely\nidentify ones face by matching a face to a\nstored image in a database\nIris scanners\n• Authenticate a user by reading the surface\nof the iris - nearly as unique as fingerprints.\n• Have a high acceptance rate compared to\nother biometric devices.\nRetinal scanners\n• Similar to iris scanners but read the layer of\nthe blood vessels behind the eye. They are\nconsidered to be highly effective.\n• Improvement over iris scanners is that\nretinal scanners are capable of\nauthenticating those who are blind, or those\nwho have lack of pigment in the iris.\n• Invasive in nature as they require the\nperson who is being authenticated to be\nvery close to the device itself,\nVoice print recognition.\n• Considered a behavioural based biometric\ndevice because typically the focus of voice\nrecognition is on how a person speaks, and\nnot what they say.\n• These devices often measure pauses,\naccents, as well as what the person says.\n• Typically used in situations which only have\na few authenticated users.\n• Subject to errors arising from several\nfactors, including background noise.\nBand Q15 Max 9 marks\n\n7–9 marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which is\ncoherent, relevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear\nknowledge of the topics as specified in the indicative content.\n3 • addressed the question appropriately with minimal repetition and no irrelevant\nmaterial\n• has presented a balanced response and justified their answer with examples\n• effectively drawn together different areas of knowledge, skills and understanding\nfrom all relevant areas across the course of study\n• used appropriate technical terminology confidently and accurately.\n\n4–6 marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements of\ncoherence, relevance, and logical structure\n• shown adequate understanding of the requirements of the question and a\n2 satisfactory knowledge of the topics as specified in the indicative content.\n• presented a response with limited examples\n• drawn together different areas of knowledge, skills and understanding from a\nnumber of areas across the course of study\n• used appropriate technical terminology.\n\n1–3 marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n1 • produced a response which is not well developed\n• attempted to address the question but has demonstrated superficial knowledge of\nthe topics specified in the indicative content\n• used limited technical terminology.\n\n0 Response is not credit worthy or not attempted.\n\n1500U40-1 WJEC GCE A Level Computer Science – Unit 4 MS S22/CB"
+ },
+ {
+  "id": "2023-Q1",
+  "year": 2023,
+  "q": 1,
+  "marks": 6,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "1. Giving an example for each, describe why the following applications might be preferred over\nkeyboard entry:\n\n(a) creating a text document by voice recognition. [2]\n\n(b) controlling an electronic device by voice input. [2]\n\n(c) managing a security system by voice print recognition. [2]",
+  "img": "images/unit4/2023/q01.webp",
+  "msImg": "images/unit4/2023/ms01.webp",
+  "msText": "1. 6\n(a) 1 mark for example and 1 mark for 2 1b\ndescription.\n\nIndicative content\n\nExamples\n• dictating a letter, essay, coursework\n(any suitable document) (1)\n• recording findings / events whilst\ncarrying out manual process /\nprocedure (1)\n\nDescription\n• because of poor typing skills / lack of\nspeed (1)\n• as required due to injury/impairment or\ndisability (1)\n• to avoid repetitive strain injury (1)\n• dictate notes whilst working on other\ntasks by hand, such as during surgery,\nan autopsy or whilst carrying out an\nexperiment. (1)\n\n(b) 1 mark for example and 1 mark for 2 1b\ndescription.\n\nIndicative content:\n\nExamples\n• Giving commands to car entertainment /\nnavigation system.\n• Giving commands to home heating and\nlighting control system / home digital\nassistant\n\nDescription\n• Can reset radio channels whilst driving\nwithout need to look away / take hands\noff the controls (1)\n• Convenience / Can operate home\ncontrol system from a remote location\n/change TV station without moving.\n(c) 1 mark for example and 1 mark for 2 1b\ndescription.\n\nIndicative content:\n\nExamples\n• voice operated door entry system\n• voice authentication for on-line banking\n\nDescription\n• No need to remember password or\nentry code\n• Improved security provided by unique\nvoice print"
+ },
+ {
+  "id": "2023-Q2",
+  "year": 2023,
+  "q": 2,
+  "marks": 4,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "2. (a) A series of calculations must be carried out to complete a process:\n\nTask 1: a = bx + cy\nTask 2: d = ex + f2\n\nTask 3: g = hy – d\n\nExplain why these tasks are not suitable for parallel processing. [2]\n\n(b) A computer model is to be used to predict economic forecasts for an industrialised\ncountry. The model involves many complex calculations. It is estimated that it will take\n16 hours to run on a single processor computer.\n\n80% of the algorithm can be carried out in parallel. The remaining parts of the algorithm\nmust be carried out serially.\n\nDetermine the time taken to run the parallel processing elements of the economic\nforecast model on a parallel processing system using 8 processors. [2]",
+  "img": "images/unit4/2023/q02.webp",
+  "msImg": "images/unit4/2023/ms02.webp",
+  "msText": "2. 4\n(a) 1 mark for identifying task and 1 mark 2 2b\nfor correct reason\n\nTask 3 cannot be carried out in parallel with\nTask 2 (1) because it requires the result\nfrom Task 2 (1).\n\n(b) 80% of 16 hours = 12 hours 48 minutes (1) 2 2b\nThis time is shared between 8 processors\nParallel running time = 1 hour 36 minutes\n(1)\n\nAccept Alternative solution using\nAmdahl's Law:\nTp = Ts (L + P/N)\nwhere Tp is parallel processing time, Ts is\ntime using a single processor system, L is\nfraction of the processing which must be\nlinear, P is fraction which can be run in\nparallel, and N is the number of processors."
+ },
+ {
+  "id": "2023-Q3",
+  "year": 2023,
+  "q": 3,
+  "marks": 6,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "3. In a food factory, packages are filled as they travel along a conveyor belt. The packages are\nweighed and any underweight packages are rejected.\n\nA control program for the weighing system is to be written in assembly language. The\nminimum acceptable weight is stored in memory location R. The required algorithm is:\n\nLOOP continuously\ninput package weight\nsubtract the value stored in location R from the input weight\nIF the remainder is zero or greater THEN\noutput value 1\nELSE\noutput value 2\nENDIF\nEND LOOP\nThe assembly language used by the microprocessor has an instruction set, which includes the\nfollowing commands:\n\nAssembly Language Command Description\nIN Input a weight to the accumulator\nOUT X Output a numeric value X\nAdd the numeric value in location Y to the ADD Y accumulator, leaving the result in the accumulator\nSubtract the numeric value in location Y from the SUB Y accumulator, leaving the result in the accumulator\nJump to LABEL if the contents of the JNG LABEL accumulator are less than zero\nJMP LABEL Jump unconditionally to LABEL\n\nUsing the algorithm and instruction set, write a program in assembly language to control the\nweighing system. [6]",
+  "img": "images/unit4/2023/q03.webp",
+  "msImg": "images/unit4/2023/ms03.webp",
+  "msText": "3. Indicative content 6 3b 6\n\n(annotation not required)\n\nloop IN {input weight}\nSUB R {subtract required\nminimum weight}\nJNG reject {if result is\nnegative, package\nis underweight}\nOUT 1 {output code to\nallow package to\npass}\nJMP loop {return to start of\nloop}\nreject OUT 2 {output code to\ndeflect package\ninto reject bin}\nJMP loop {return to start of\nloop}\n\n1 mark for input of package weight\n1 mark for label and JMP command\ncreating a loop\n1 mark for subtracting required weight from\ninput\n1 mark for output value 1 if weight\nacceptable\n1 mark for output value 2 if package\nunderweight\n1 mark for correct repetition of loop in all\ncases"
+ },
+ {
+  "id": "2023-Q4",
+  "year": 2023,
+  "q": 4,
+  "marks": 8,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "4. Giving an example for each, explain what is meant by batch processing and real time\ntransaction processing. [8]",
+  "img": "images/unit4/2023/q04.webp",
+  "msImg": "images/unit4/2023/ms04.webp",
+  "msText": "4. 3 marks for explanation and 1 mark for 4 1b 8\nexample\n\nExplanation\n• Batch processing is a system in which a\nseries of repetitive processing\noperations are carried out together.\n• Processing is carried out without user\nintervention\n• may be carried out at times when a\ncomputer system is otherwise not in\nuse, such as at weekends or during the\nnight.\n\nExample\n• A valid example of batch processing,\nsuch as payroll or billing system.\n\n3 marks for explanation and 1 mark for 4 1b\nexample.\n\nExplanation\n• Real time transaction processing is a\nsystem in which transactions are\nprocessed immediately they occur.\n• Real time transaction processing can\navoid multiple bookings\n• Real time transactions may be made\nsimultaneously from different computer\nterminals (e.g. over the internet)\n• The file should be locked during update,\nto prevent corruption of a record by\nsimultaneous changes by more than\none user.\n\nExample\n• A valid real time transaction processing\napplication e.g. booking an hotel room /\nairline seat.\n\nAccept any other correct response."
+ },
+ {
+  "id": "2023-Q5",
+  "year": 2023,
+  "q": 5,
+  "marks": 6,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "5. (a) Giving an example for each, describe the format of sign and magnitude and two’s\ncomplement when representing negative binary integers. [4]\n\n(b) A certain computer uses this floating point representation:\n\nMantissa Exponent\n10 bits in two’s complement form. The binary 6 bits in two’s complement form.\npoint in the mantissa is immediately after the\nleftmost bit.\n\nFind the base-10 (denary) number represented by the floating point value:\n\n                                0110010101    000110                                [2]",
+  "img": "images/unit4/2023/q05.webp",
+  "msImg": "images/unit4/2023/ms05.webp",
+  "msText": "5. 6\n(a) 1 mark for description, 1 mark for 4 1b\nexample\n\nDescription\nsign and magnitude, has a sign bit (e.g. 0\npositive, 1 negative) followed by the\nunsigned number value.\nExample\ne.g. 1000 0011 = -3\n\n1 mark for description, 1 mark for\nexample\n\nDescription\ntwo's complement format for a negative\nnumber comprises the negative value of\nthe most significant bit followed by the\npositive value of all other bits as necessary\nto achieve the required negative number\n\nExample:\ne.g.1111 1101 = -3\n\n(b) 1 mark for fixed point value, 1 mark for 2 2b\nconversion\n\nmantissa 0.1 1001 0101 exponent 26\ngiving fixed point value 0110010.101\nbase-10 value =50.625"
+ },
+ {
+  "id": "2023-Q6",
+  "year": 2023,
+  "q": 6,
+  "marks": 4,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "6. Describe the process and effects of carrying out arithmetic shifts on a two’s complement\nnegative binary number. [4]",
+  "img": "images/unit4/2023/q06.webp",
+  "msImg": "images/unit4/2023/ms06.webp",
+  "msText": "6. 3 marks for description, 1 mark for 3 1b 4\neffects\n\nDescription\n• In an arithmetic shift, the sign bit of a\ntwo's complement number must remain\nthe same.\n• For a right arithmetic shift, a binary 1 is\ninserted in the empty (second most\nsignificant bit) position for a negative\nnumber i.e. the empty position in the\nmost significant bit is filled with a copy\nof the original MSB\n• For a left arithmetic shift the bit pattern\nmoves one space to the left and a\nbinary 0 is added in the position of the\nleast significant bit.\n\nEffects 1 1b\n• The effect of the right shift is to halve\nthe negative value, the left shift doubles\nthe negative value"
+ },
+ {
+  "id": "2023-Q7",
+  "year": 2023,
+  "q": 7,
+  "marks": 6,
+  "topics": [
+   "4. Organisation and structure of data"
+  ],
+  "text": "7. The owner of a shop requires a program to store stock records. Each stock item has a\nthree-digit identification code in the range 000 to 999. The number of different stock items\nheld by the shop is currently 95.\n\nA programmer considers two different methods of storing the stock records:\n\n• A direct access file with 100 storage locations. The location for each item is calculated\nusing the hash function: identificationCode MOD 100.\n\n• A sequential access file with 1000 storage locations. The stock record is stored at the\nlocation corresponding to its identification code, so product 715 will be stored at\nlocation 715.\n\nExplain the advantages and disadvantages of these two methods. [6]",
+  "img": "images/unit4/2023/q07.webp",
+  "msImg": "images/unit4/2023/ms07.webp",
+  "msText": "7. Award 1 mark for each point and 1 mark 6 2b 6\nper expansion, up to a maximum of\n6 marks:\n\n• Many storage locations in the\nsequential access file will be left empty,\n(1) The direct access file takes up only\none tenth / much less of the storage\nspace (1)\n• Accessing a record in the direct access\nfile will usually be quicker (1) as it will\nnot be necessary to search from the\nstart of the file (1)\n• In the sequential access file collisions\ncannot occur / Every record has its own\nunique storage location. (1) Collisions\ncan occur in the direct access file if\nidentification codes generate the same\nhash values. (1)\n• Collisions will have to be handled by\nseparate overflow area (or progressive\noverflow). (1) This will reduce the speed\nadvantage of using direct access (1)\n• If the number of products is increased,\nthe direct access file may need to be\nreorganised with more memory\nlocations and a new hash function. (1).\nThe sequential access file allows for an\nincrease in the number of products\nwithout reorganisation. (1)"
+ },
+ {
+  "id": "2023-Q8",
+  "year": 2023,
+  "q": 8,
+  "marks": 6,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "8. Describe the three basic states of a process in a multi-tasking computer. [6]",
+  "img": "images/unit4/2023/q08.webp",
+  "msImg": "images/unit4/2023/ms08.webp",
+  "msText": "8. 1 mark for the name of each state and 6 1b 6\n1 mark for each description;\n\n• Ready – The process is loaded into the\nmain memory and waits to be allocated\nCPU time for its execution. Processes\nthat are ready for execution by the CPU\nare maintained in a queue for ready\nprocesses.\n• Run – The process is chosen by CPU\nfor execution and the instructions within\nthe process are executed by any one of\nthe available CPU cores.\n• Blocked or waiting – Whenever the\nprocess requests access to I/O it enters\nthe blocked or wait state. The process\ncontinues to wait in the main memory.\nOnce the I/O operation is completed the\nprocess goes to the ready state."
+ },
+ {
+  "id": "2023-Q9",
+  "year": 2023,
+  "q": 9,
+  "marks": 8,
+  "topics": [
+   "7. The need for different types of software systems and their attributes"
+  ],
+  "text": "9. Improved worker safety is a benefit of automation.\n\n(a) Describe two other benefits and two drawbacks of automating a manufacturing\nprocess. [4]\n\n(b) Explain, giving an example of each type of system, the main purpose of:\n\n• a safety related control system\n\n• a safety critical control system.\n[4]",
+  "img": "images/unit4/2023/q09.webp",
+  "msImg": "images/unit4/2023/ms09.webp",
+  "msText": "9. (a) 1 mark per benefit to a maximum of 8\n2 and 1 mark per drawback to a\nmaximum of 2.\n\nBenefits 2 1b\n• High production rates / increased\nproductivity\n• High levels of control / increased\nconsistency / quality\nEfficient use of materials / less waste.\n\nDrawbacks 2 1b\n• Worker displacement / redundancy\n• Capital cost\n• Lack of flexibility\n\n(b) 1 mark per description to a maximum of\n2 and 1 mark per example to a maximum\nof 2.\n\nDescription 1 1b\n• A safety related control system is a\nsystem where the main purpose is not\nto ensure safety, but where failure can\nbe hazardous\nor\n• safety related systems do not have full\nresponsibility for controlling hazards but\nwould only be hazardous in conjunction\nwith failure of other systems or human\nerror.\n\nExamples 1 1b\n• A suitable example of a safety related\ncontrol system, e.g. timer on microwave\noven, cruise control, traffic lights\n\nDescription 1 1b\n• A safety critical system is a control\nsystem where the main purpose is to\nensure safety and where failure is likely\nto cause injury to persons or damage to\nproperty.\n\nExample 1 1b\n• A suitable example of a safety critical\ncontrol system, e.g. railway signalling,\nnuclear reactor controls, auto pilot,\naircraft avionics."
+ },
+ {
+  "id": "2023-Q10",
+  "year": 2023,
+  "q": 10,
+  "marks": 7,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "10. A kitchen equipment shop uses a database to record information about products and orders.\nTwo tables with example records are shown:\n\nProduct\n\nProductID Description Model Price\n108 Cooker Ultrachef 342.80\n112 Dishwasher Speedclean 291.50\n134 Freezer IceKing 188.80\n196 Cooker MasterKitchen 405.60\n\nOrder\n\nOrderID Customer ProductID OrderDate Delivered\n6291 R. Kelling 108 23 Mar 2020 True\n7821 G. Hambleton 112 07 Apr 2020 False\n9215 P. Yang 108 19 May 2020 False\n9851 S. West 196 22 May 2020 True\n\n(a) Write an SQL command to list only the description and price for each Product record\nwhere the price is less than 300. [2]\n\n(b) Write an SQL command to list the customer and order date for all orders with a product\ndescription ‘Cooker’. [3]\n\n(c) Write an SQL command to add the following record to the Product table:\n\nA refrigerator with the model name ‘Coolstore 2000’. This has been allocated Product ID\n288 and has a price of 150.60. [2]",
+  "img": "images/unit4/2023/q10.webp",
+  "msImg": "images/unit4/2023/ms10.webp",
+  "msText": "10. 7\n(a) SELECT Description, Price FROM Product 2 3b\n1 mark\nWHERE Price <300.00; 1 mark\n\n(b) SELECT Customer, OrderDate 3 3b\nFROM Order WHERE ProductID=\n\n(SELECT ProductID FROM Product\nWHERE Description=’Cooker’) ;\n\n1 mark for SELECT … FROM Order\n1 mark for (SELECT … FROM Product\n1 mark for WHERE Description = ‘Cooker’)\n\nAccept but not expect solution using JOIN\nSELECT Customer, OrderDate FROM\n1 mark\n(ORDER JOIN Product ON ProductID)\n1 mark\nWHERE Description=’Cooker’ ; 1 mark\n\n(c) INSERT INTO Product VALUES 1 mark 2 3b\n(288,‘Refrigerator’,’Coolstore\n2000’,150.60); 1 mark\n\nAccept inclusion of field names\n\nNote: SQL requires single quotes around\ntext fields. Numeric fields should not be\nenclosed in quotes."
+ },
+ {
+  "id": "2023-Q11",
+  "year": 2023,
+  "q": 11,
+  "marks": 9,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "11. A large company has many departments, each of which has different responsibilities. When a\nmajor project is carried out, employees from the departments need to work together.\n\n(a) The company currently uses a single flat file to store all details of the projects. They\nhave discovered that the data structure has several shortcomings.\nDescribe two disadvantages for the company of using a flat file to store its data. [4]\n\n(b) The company has decided to develop a relational database to store details of the\nprojects. Each project will have a title and a project budget. Project teams will be made\nup of employees from various departments. Each time an employee joins the company\nthey will be allocated to the department that matches their skills. An employee may be a\nmember of more than one project team.\n\nDesign a database system in third normal form for this situation. [5]",
+  "img": "images/unit4/2023/q11.webp",
+  "msImg": "images/unit4/2023/ms11.webp",
+  "msText": "11. (a) 1 mark for each disadvantage and 9\n1 mark for associated description to a\nmaximum of 4 marks\n• Data redundancy. The company will 2 2b\nneed to repeat employee data for each\nproject the employee is involved with.\nThis will result in larger than necessary\nfile size and slow down access.\n• Data consistency – duplication of data 2 2b\nand repeated input likely to give rise to\nerrors in content, effecting the integrity\nof the Company’s data.\n\n(b) Indicative content:\n\nProject (ProjectCode [P], Title, Budget)\nProjectTeam (ProjectTeamCode [P],\nProjectCode [F], EmployeeNumber [F],\nHourlyRate)\nEmployee [EmployeeNumber [P],\nForename, Surname, DepartmentCode [F]]\nDepartment [DepartmentCode [P],\nDepartmentName, Head of Department]\n\n1 mark for four tables, including 1 2b\nProjectTeam linking Project and employee\n\n1 mark for Primary key in each table 1 2b\n\n3 marks, 1 for each foreign key field, 3 2b\nappropriately identified in ProjectTeam and\nEmployee\n\nIgnore additional fields"
+ },
+ {
+  "id": "2023-Q12",
+  "year": 2023,
+  "q": 12,
+  "marks": 6,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "12. (a) Explain what is meant by a distributed system and describe what will be distributed in\nthe system. [2]\n\n(b) A car manufacturer has a number of dealerships across the UK. Car owners take their\ncars for servicing each year to a convenient dealership. Records are kept of servicing,\nany faults found, and replacement parts fitted.\n\nExplain the advantages to the company of implementing a distributed database system\nacross its dealerships compared with using a single centralised database. [4]",
+  "img": "images/unit4/2023/q12.webp",
+  "msImg": "images/unit4/2023/ms12.webp",
+  "msText": "12. (a) 1 mark for explanation 1 mark for 6\ndistribution:\n\nExplanation 1 1b\n• A database split into a number of parts.\nEach part of the database is stored in a\ndifferent location / on a different\ncomputer.\n• The computers are linked in a wide\narea network, so data can be accessed\n/ shared from any of the locations.\n\nDistribution 1 1b\n• Data and processing are distributed\nbetween the computers.\n\n(b) 1 mark for each advantage, up to a 4 2a\nmaximum of 4 marks:\n\n• Service records for a customer can be\nkept on a computer at their local\ndealership, so access could be faster.\n• Less of a requirement to transfer data\nover the internet, so data transfer is\nmore secure.\n• System allows a customer’s records to\nbe transferred to another dealership,\n• The central office can obtain data from\nall of the dealerships, e.g. to identify\ncommon faults which are occurring with\nvehicles.\n• If a failure occurs with a computer, only\none workstation will be affected.\n• A large database can be shared out\nbetween a number of small low-cost\ncomputers, so hardware may be\ncheaper.\n• Improved performance as a single\ncomputer is not overloaded with\nprocessing requirements.\n\nAccept any suitable correct response"
+ },
+ {
+  "id": "2023-Q13",
+  "year": 2023,
+  "q": 13,
+  "marks": 9,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "13. (a) Explain the advantages and disadvantages of single key (symmetric) encryption\ncompared with double key (asymmetric) encryption, giving an example, for each\nmethod, of a situation where that method would be the most suitable. [6]\n\n(b) Text is stored in 8-bit binary ASCII format, with numeric codes representing each\ncharacter:\n\nA = 6510 0100 00012\nB = 6610 0100 00102\nC = 6710 0100 00112\n\nThe text is encrypted using a sequential XOR method:\n\n• The first character is encrypted by XOR with the key value 0110 10102\n• The second character is encrypted by XOR with the encrypted value of the first\ncharacter\n• The third character is encrypted by XOR with the encrypted value of the second\ncharacter\n\nUsing this algorithm, encrypt the word CAB. [3]",
+  "img": "images/unit4/2023/q13.webp",
+  "msImg": "images/unit4/2023/ms13.webp",
+  "msText": "13. (a) Up to 4 marks for advantages of single 4 1b 9\nand double key encryption. 1 mark for\neach point.\n\nIndicative content:\n\n• Single key encryption - simpler and\nfaster to encrypt and decrypt\nmessages.\n• Double key – not necessary to send the\nkey to the person encrypting the\nmessage, so security risk reduced.\n• Double key – the public key can remain\nin use for an extended period. Single\nkey may need to be changed regularly\nfor security.\n• Simpler to write the program for a single\nkey system.\n• Double key encryption provides a\nmeans of independently verifying a\ndigital signature.\n\n2 marks for example uses. 2 1b\n\nIndicative content:\n\n• Double key – secure file transfer\n• Single key – encrypting personal files\non a single computer.\n\n(b) 1 mark for each encrypted binary value, 3 2b\nup to a maximum of 3 marks:\n\n• 0010 1001 encrypted ‘C’\n• 0110 1000 encrypted ‘A’\n• 0010 1010 encrypted ‘B’"
+ },
+ {
+  "id": "2023-Q14",
+  "year": 2023,
+  "q": 14,
+  "marks": 6,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "14. (a) Identify two hardware devices required to make a wireless connection to a network. [2]\n\n(b) State two protocols used for wireless digital communication. [2]\n\n(c) Describe one disadvantage of using a public wireless network. [2]",
+  "img": "images/unit4/2023/q14.webp",
+  "msImg": "images/unit4/2023/ms14.webp",
+  "msText": "14. 6\n(a) 2 marks for hardware required, e.g. 2 1b\n\n• wireless network card,\n• wireless access point / wireless router.\n\n(b) Up to 2 marks for stating suitable 2 1b\nwireless communication protocols: e.g.\n\n• Bluetooth\n• WiFi\n• WAP\n• WPA\n• WEP\n• 802.11\n\n(c) 1 mark for explanation and 1 mark for 2 1b\nexpansion\n\nLack of security\narising from ease of interception of\ntransmitted data."
+ },
+ {
+  "id": "2023-Q15",
+  "year": 2023,
+  "q": 15,
+  "marks": 9,
+  "topics": [
+   "7. The need for different types of software systems and their attributes"
+  ],
+  "text": "15. Information and advice on medical and health issues are readily available to the public through\nthe internet, including online expert systems. Discuss the possible effects of using the internet\nfor this purpose on health professionals and the wider community. [9]",
+  "img": "images/unit4/2023/q15.webp",
+  "msImg": "images/unit4/2023/ms15.webp",
+  "msText": "15. Points which may be given credit include: 9 2b 9\n• Opportunity for health professionals to\nprovide information to the general\npublic, e.g. website recommending\nhealthy eating / warn of dangers, e.g.\ndrug misuse, alcohol misuse.\n• Opportunities for specialist charities to\nsupport particular patient groups, e.g.\ndiabetes or cancer patients.\n• Opportunity for members of the public\nto obtain medical information based on\nsymptoms of an illness.\n• Risk of incorrect self-diagnosis and\nunnecessary worry.\n• There may be no quality control on a\nweb site’s content, so incorrect health\nadvice may be offered.\n• Doctors may find that patients have\nchecked on-line and demand the latest /\nmost expensive treatment.\n• Patients may seek ‘second opinions’\nfrom web sites rather than accept the\nopinions of health professionals.\n• Internet searches made for particular\ndiseases can provide information on\ndeveloping epidemics, e.g.\nlocations/numbers of searches for\ninfluenza.\n• Searches made by members of the\npublic for particular health information\nmay lead to a breach of privacy, e.g. a\nsearch engine provider keeping a\nrecord if a person accesses web sites\nabout mental illness.\n\nAspects of an on-line medical or health\nexpert system:\n• Can store more knowledge than one\nperson.\n• Can be kept up to date.\n• Helps to give a more accurate decision.\n• Available 24/7.\n• Lower cost than employing NHS staff,\ne.g. in a call centre.\n• Allows access to an expert where not\navailable locally.\n• A good expert system explains its\ndecision / gives probabilities so that a\nuser can decide whether to accept the\ndecision or not\n• Allows employees to learn from the\nsystem\nBand Q15 Max 9 marks\n\n7-9 marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which is\ncoherent, relevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear\nknowledge of the topics as specified in the indicative content.\n3 • addressed the question appropriately with minimal repetition and no irrelevant\nmaterial\n• has presented a balanced discussion and justified their answer with examples\n• effectively drawn together different areas of knowledge, skills and\nunderstanding from all relevant areas across the course of study\n• used appropriate technical terminology confidently and accurately.\n\n4-6 marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements of\ncoherence, relevance, and logical structure\n• shown adequate understanding of the requirements of the question and a\n2 satisfactory knowledge of the topics as specified in the indicative content.\n• presented a discussion with limited examples\n• drawn together different areas of knowledge, skills and understanding from a\nnumber of areas across the course of study\n• used appropriate technical terminology.\n\n1-3 marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n1 • produced a discussion which is not well developed\n• attempted to address the question but has demonstrated superficial knowledge\nof the topics specified in the indicative content.\n• used limited technical terminology.\n\n0 Response not credit worthy or not attempted.\n\n1500U40-1 WJEC GCE A Level Computer Science – Unit 4 MS S23/DM"
+ },
+ {
+  "id": "2024-Q1",
+  "year": 2024,
+  "q": 1,
+  "marks": 6,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "1. Describe the role of three of the main components of a contemporary Central Processing Unit\n(CPU). [6]",
+  "img": "images/unit4/2024/q01.webp",
+  "msImg": "images/unit4/2024/ms01.webp",
+  "msText": "1 1 mark for a correct component, 1 mark for 6 1b 6\nan associated description, to a maximum of 6\nmarks.\n\nALU. (1) implements all the arithmetic,\nlogical, and shift operations (1) / decisions\nand calculations (1) required by program\ninstructions.\n\nControl Unit. (1) Fetches the instructions\nfrom the main memory, decodes the\ninstructions, and then executes them. (1)\n\nRegister Set (1) includes general-purpose\nregisters that save the temporary information\nneeded by a program and special-purpose\nregisters that execute various functions for\nthe CPU. (1)\n(Accept individual registers Identified, 1 mark\nmax).)\n\nCache (1) a type of Random Access Memory\nwithin the processor which stores small\namounts of frequently used data and\ninstructions temporarily. (1) It reduces the\namount of time needed to fetch the\ninstructions from RAM. (1)\n\nClock. (1) Controls the timing and speed of\nthe functions of different components of the\nCPU. (1) / It sends out electrical signals\nwhich regulate the timing and speed of the\nCPU functions.(1)"
+ },
+ {
+  "id": "2024-Q2",
+  "year": 2024,
+  "q": 2,
+  "marks": 6,
+  "topics": [
+   "4. Organisation and structure of data"
+  ],
+  "text": "2. AJ Jewellers uses a direct access file with a separate overflow area to store stock records.\nEach record has a key field made up from a four-digit code followed by the year number, for\nexample: 137524, 701924.\n\nIt is proposed to use the hashing algorithm: key field MOD 1000\n\n(a) Calculate the location of the stock records for each of the two example key fields. [2]\n\n(b) Explain why this hashing algorithm is unsuitable. [3]\n\n(c) Give an example of a more suitable hashing algorithm for the file. [1]",
+  "img": "images/unit4/2024/q02.webp",
+  "msImg": "images/unit4/2024/ms02.webp",
+  "msText": "2 (a) 1 mark for each correct response 2 2b 6\n\n• 524\n• 924\n\n2 (b) 1 mark for each point up to a maximum of 3 3\nmarks.\n\nProduct codes will hash to a small number\n(10 in a 1000) of memory locations (1) so\nmany collisions will occur (1) resulting in\noverflow which will involve slow serial access\n(1).\n\n2 (c) Maximum 1 mark for describing an improved 1\nhashing algorithm. which would reduce\ncollisions.\n\nExample: Delete the last 2 digits '24' and\ncarry out MOD 1000 on the remaining 4\ndigits."
+ },
+ {
+  "id": "2024-Q3",
+  "year": 2024,
+  "q": 3,
+  "marks": 4,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "3. AJ Jewellers has invested in a 3D printing system to produce objects in precious metals. The\nsystem includes CAD software and a double buffering printer interface.\n\nExplain why the 3D printing system uses double buffering. [4]",
+  "img": "images/unit4/2024/q03.webp",
+  "msImg": "images/unit4/2024/ms03.webp",
+  "msText": "3. 1 mark for each point up to a maximum of 4 4 2b 4\nmarks.\n\nThe CAD software used to design the object\nwill produce large files to provide the printer\nwith the coordinate data needed to produce\nthe 3D objects. (1)\n\nA single memory buffer cannot accept data\ninput and provide data output at the same\ntime and therefore would result in a delay in\nthe flow of data to the printer, (1). Such\ndelays may lead to quality issues, such as\nsurface pitting / imperfections / inaccuracies\nin the final product (1).\n\nDouble buffering should minimise the delay\nbetween input and output operations. (1)\nThe data in one buffer would be sent to the\nprinter controller to enable production to\ncontinue, while the other buffer is being filled\nwith output data from the CAD program. (1)"
+ },
+ {
+  "id": "2024-Q4",
+  "year": 2024,
+  "q": 4,
+  "marks": 10,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "4. (a) The maximum increase in speed due to parallel processing can be calculated as:\n\n1\nP S +\nN\n\nwhere P = parallel fraction, N = number of processors and\nS = serial fraction. (S = 1 – P)\n\n(i) Calculate the maximum increase in speed due to parallel processing using\n2 processors and the increase in speed of doing the same task using 20\nprocessors, where the parallel fraction P is equal to:\n\n• 0.5 for 2 and 20 processors\n• 0.9 for 2 and 20 processors [2]\n\n(ii) Explain the limiting factor of parallel processing indicated by your calculations. [4]\n\n(b) Explain two other limiting factors to parallelisation in parallel processing. [4]",
+  "img": "images/unit4/2024/q04.webp",
+  "msImg": "images/unit4/2024/ms04.webp",
+  "msText": "4 (a) (i) 1 mark for two correct values. 2 marks for all 2 2b 10\nvalues correct\n\nN = 2 N = 20\n\nP = 0.5 1.33 1.90\n\nP = 0.9 1.82 6.90\n\n4 (a) (ii) 1 mark for correct statement, 1 mark for 4 2b\nassociated explanation to a maximum of 4\nmarks.\n\nIndicative content\n\nThe calculations indicate that at 50 % parallel\nprocessing the benefit in increasing the number\nof processors is limited (1). At 90% parallel\nprocessing the relative benefit of increasing the\nnumber of processors is more significant (1).\n\nWhilst the number of processors used effects\nthe performance.(1), but the level of\nparallelisation achieved in the software is the\nmost significant factor (1)\n\n4 (b) 1 mark for each limitation correctly identified 1 4 1b\nmark for associated description to a maximum\nof 4 marks. Limitations include;\n\nConcurrency (1). It must be possible to divide\nan algorithm into groups of operations that can\nexecute concurrently.\nDependencies (1). dependencies between\ntasks intended to be carried out in parallel must\nbe avoided.\n\nData distributions / communication (1). Data\ntransfer speeds relating to inputs/outputs and\nmemory access and locality (where the data is\nstored in relation to the processor that will be\naccessing it).\n\nComputational load (1). The total computation\nand communication time needs to be balanced\nso that the maximum execution time per\nprocessor is minimised\n\nImplementation (1) The coding of the parallel\nalgorithm of a multithreaded process is\ncomplicated, and the program will be difficult to\ntest and de-bug.\n\nAccept any other valid response."
+ },
+ {
+  "id": "2024-Q5",
+  "year": 2024,
+  "q": 5,
+  "marks": 12,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "5. An interrupt is a signal that is sent to the processor to request immediate attention. The\noperating system will have interrupt service routines designed to process each interrupt.\n\n(a) Identify two events which could generate an interrupt. [2]\n\n(b) Priorities are used when more than one device raises an interrupt. Describe how\npriorities are used when handling interrupts. [4]\n\n(c) Describe the process carried out when an interrupt affects the execution of the\nfetch-decode-execute cycle of a running program. [6]",
+  "img": "images/unit4/2024/q05.webp",
+  "msImg": "images/unit4/2024/ms05.webp",
+  "msText": "5 (a) 1 mark for each correct event identified to a 2 1b 12\nmaximum of 2 marks\n• A hardware device has signalled that it has\ndata to process / completed a task. (1)\n• A software process needs a service to be\nprovided / OS function to be performed. (1)\n• An allotted amount of time has expired, and\nan action needs to be performed. (1)\n• A hardware failure has occurred and needs\nto be addressed. (1)\n\n5 (b) 1 mark for each correct statement describing 4 1b\nthe setting / re-setting of processor priority\nlevel to a maximum of 4 marks.\n\nIndicative content\n\nA priority level is assigned to the processor\nand is stored in the processor’s status register.\nWhen the processor starts the execution of a\nprogram its priority level is re-set to be equal to\nthe priority of the program in execution. (1)\nWhen executing the current program, the\nprocessor only accepts interrupts that have a\nhigher priority level. (1)\n\nWhen the processor is executing the resulting\ninterrupt service routine the processor priority\nlevel is again re-set to the priority of the\ninterrupt (1) and the processor will only accept\ninterrupts with higher priority and ignore\ninterrupts with the same or low priority (1).\n5 (c). 1 mark for each correct stage included in the 6 1b\ncorrect order in the description of the process,\nto a maximum of 6 marks.\n\n1. The processor receives the interrupt and\ncompletes the fetch-decode-execute cycle\nof the instruction that it was running when it\nreceived the interrupt (1).\n2. The current contents of the processor\nregisters (including the program counter)\nare saved to memory (1).\n3. The origin of the interrupt is identified so\nthat the appropriate ISR (Interrupt Service\nRoutine) is called (1).\n4. All other lower-priority interrupts are\nsuspended to allow the ISR to finish\nrunning (1).\n5. The program counter is updated with the\naddress of the first instruction of the ISR (1)\n6. The ISR / interrupt completes its execution\n7. The processor registers are reloaded with\nthe values that were saved to memory\n8. The lower-priority interrupts that were\nsuspended are re-established (1).\n9. The program counter is set to point to the\naddress of the next instruction that needs to\nbe executed in the program that the\nprocessor was running when it received the\ninterrupt. (1)."
+ },
+ {
+  "id": "2024-Q6",
+  "year": 2024,
+  "q": 6,
+  "marks": 4,
+  "topics": [
+   "2. Data transmission"
+  ],
+  "text": "6. A series of nodes are connected in a network, as shown:\n\nA D E\n\nC\n\nB F\n\nFor this network a node-to-node transmission speed of 1 Mbps would produce a routing\ncost = 1. The costs for routing data packets between nodes are given in the table.\n\nTransmission speed Network links Routing cost (Kbps)\nA–B 250 4\n\nA–D (i) 20\n\nB–C 100 10\n\nB–F 80 (ii)\n\nC–D 250 4\n\nC–F 500 (iii)\n\nD–E 100 10\n\nE–F 250 4\n\n(a) State the values that should be in cells (i), (ii) and (iii) of the table. [3]\n\n(b) Packets are transmitted using the route that has the lowest total cost. State the route\nthat packets would take from node A to node F. [1]",
+  "img": "images/unit4/2024/q06.webp",
+  "msImg": "images/unit4/2024/ms06.webp",
+  "msText": "6 (a). 1 mark for the correct transmission speed and 1 3 2b 4\nmark for each correct routing cost.\n\nNetwork Transmission Routing\nlinks speed (Kbps) cost\nA - B 250 4\n\nA - D 50 20\n\nB - C 100 10\n\nB - F 80 12.5\n\nC - D 250 4\n\nC - F 500 2\n\nD - E 100 10\n\nE - F 250 4\n\n6 (b). 1 mark for correct route. 1\n\n• AB – BC – CF"
+ },
+ {
+  "id": "2024-Q7",
+  "year": 2024,
+  "q": 7,
+  "marks": 6,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "7. A secure display cabinet in AJ Jewellers’ showroom has an electronic lock which is opened by\nentering a four-digit code number using a keypad.\n\nA copy of the correct code number is stored in a computer at memory location 01A0.\n\nThe cabinet is opened when the computer sends a numeric value of –1 to the electronic lock.\n\nA control program for the lock is to be written in assembly language. The required algorithm is:\n\nRepeat\n\ninput a code number from the keypad\n\nsubtract the value stored in 01A0 from the input\n\nUntil the remainder is zero\n\noutput –1\n\nThe assembly language used by the computer has an instruction set, which includes the\nfollowing commands:\n\nAssembly Language Description Command\n\nIN Input a numeric code from the keypad to the accumulator\n\nOUT R Output a numeric value R to the electronic lock\n\nAdd the numeric value in location N to the accumulator, ADD N leaving the result in the accumulator\nSubtract the numeric value in location N from the SUB N accumulator, leaving the result in the accumulator\n\nJMP LABEL Jump to LABEL\n\nJump to LABEL if the contents of the accumulator are JZE LABEL equal to zero\n\nUsing the given algorithm and instruction set, write a program to control the electronic lock. [6]",
+  "img": "images/unit4/2024/q07.webp",
+  "msImg": "images/unit4/2024/ms07.webp",
+  "msText": "7. 1 mark for input of code from keypad 6 3b 6\n1 mark for subtracting required code from\ninput value\n1 mark for label and jump command for a loop\n1 mark for repeating loop if code input is\nincorrect\n1 mark for ending loop if input code is correct\n1 mark for output value of -1\n\nIndicative Content\n\nloop: IN input code from keypad\nSUB 01A0 subtract required code\nJZE correct jump out of the loop if\ncorrect code entered\nJMP loop repeat loop if code is not\ncorrect\ncorrect: OUT -1 send signal to unlock\ncabinet"
+ },
+ {
+  "id": "2024-Q8",
+  "year": 2024,
+  "q": 8,
+  "marks": 14,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "8. (a) Explain, using a suitable example, the difference between truncating and rounding a\nreal number when stored as an integer in a 4-bit register. [4]\n\n(b) Convert the hexadecimal numbers 1A 16 and –1416 into two 8-bit binary numbers, using\ntwo’s complementation. Using binary addition, calculate the binary number that would\nresult from adding the two numbers. [4]\n\n(c) In a certain computer system, real numbers are stored in floating point form using\n16-bits as shown.\n\nMantissa Exponent\n\n12-bits in two’s complement form.\nThe binary point in the mantissa is 4-bits in two’s complement form\nimmediately after the left bit\n\nClearly showing your working, convert 52.87510 into this format. [3]\n\n(d) In a different computer system, real numbers are stored in floating point form with an\n8-bit signed mantissa and a 4-bit signed exponent.\n\nCalculate the denary value of 00100101 0101. [3]",
+  "img": "images/unit4/2024/q08.webp",
+  "msImg": "images/unit4/2024/ms08.webp",
+  "msText": "8 (a) 1 mark for correct description and 1 mark for 4 1b 14\nrelevant example to a maximum of 4 marks\n\nRounding is a method for expressing values to\nthe closest value (higher or lower) allowed by\nthe representation being used. (1).Rounding is\nmore accurate (1)\n\nExample\n\n4.85 in the register would be rounded to 0101\n(1)\n\nTruncation is a method of approximating\nnumbers by ignoring digits / fractions which\nare outside the representation being used. (1)\n\nExample\n\n4.85 in the same register would be truncated\nto 0100 (1)\n\n8 (b) Award 1 mark for each correct value: 4 2a\n\n• 1A16 = 000110102\n• 1416 = 000101002\n• -1416 = 11101100\n\n000110102\n+ 111011002\n• 000001102\n11110000\n\n8 (c) Award 1 mark for each correct value: 3 2a\n\n52.87510 = 110100.11102\n\n= 0.11010011100 with 01102\n\n8 (d) Award 1 mark for each of the following 3\n\nCalculate exponent: 510\nMove binary point: 001001.01\nDecimal Equivalent 9.25"
+ },
+ {
+  "id": "2024-Q9",
+  "year": 2024,
+  "q": 9,
+  "marks": 8,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "9. A database administrator will refer to data dictionaries and use a Database Management\nSystem (DBMS) in their work.\n\n(a) Describe the contents of a data dictionary. [2]\n\n(b) Explain the purpose of a DBMS. [6]",
+  "img": "images/unit4/2024/q09.webp",
+  "msImg": "images/unit4/2024/ms09.webp",
+  "msText": "9 (a) 1 mark for basic explanation and 1 mark for 2 1b 8\nfurther details as indicated to a maximum of 2\nmarks\n\nA data dictionary provides a record of the\nnames, definitions and attributes of the data\nelements / meta data stored in a database (1)\n\nFurther details may include reference to;\nrelationships between tables and key fields (1)\ndata types, field lengths and any validation\nrules. (1)\n\n9 (b). 1 mark for each correct point to a maximum of 6 1b\n6 marks.\n\nA DBMS enables a database administrator to\n\n• Organise files and control the stored data.\n• Set user permissions to control the\naddition, editing and updating of data.\n• Allow users to manipulate the data / run\nqueries.\n• Control concurrency: concurrent access\n(meaning 'at the same time') to the same\ndatabase by multiple users.\n• Set security rules to prevent unauthorised\naccess to data\n• Utilise processes to back-up the data\nregularly and recover data if a problem\noccurs.\n• Set rules to verify / validate data input\nimprove the integrity of the data.\n• Monitor and optimise database\nperformance / workflow / system\nresources."
+ },
+ {
+  "id": "2024-Q10",
+  "year": 2024,
+  "q": 10,
+  "marks": 10,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "10. AJ Jewellers offers a jewellery valuation service. Clients requiring a valuation submit a\nvaluation request with details of the different items to be valued. Each item is assessed and\ngiven an individual valuation. The same valuer will assess all items requested by the client.\n\nA flat file database is used to organise details of the valuations. The database stores\ninformation about clients, their jewellery, the valuations and the experts used.\n\n(a) Identify two potential problems arising from the use of a flat file. [2]\n\n(b) The database is to be restructured into third normal form, using four tables.\n\n(i) Draw an entity-relationship diagram for the revised database structure. [4]\n\n(ii) Design a database for this situation. [4]",
+  "img": "images/unit4/2024/q10.webp",
+  "msImg": "images/unit4/2024/ms10.webp",
+  "msText": "10 (a) 1 mark for identifying redundancy / 2 1b 10\nassociated problems to a maximum of 2\nmarks.\n\nRepetition of data stored in the database\n(‘data redundancy’) (1) leading to problems\nsuch as;\n\nData inconsistency where the same data\nexists in different formats in different\nlocations. (1)\n\nData corruption arising from writing or\nprocessing errors in repeating fields (1)\n\nIncrease in database size / longer load times.\n(1)\n\n10 (b)(i) 1 mark per correct relationship 4 2b\n1 mark for 4 suitable table names\n\n10 (b)(ii) 1 mark for 2 primary keys identified. 2 marks 4 2b\nfor 4 primary keys identified\n1 mark for each correct foreign key field\nidentified to a maximum of 2 marks.\n\nIndicative content:\n\n• Client (ClientID [P], Name, Address,\nTelephone, Email)\n• Valuation Request (RequestRef [P],\nClientID [F], Items Description)\n• Valuation (ValuationID [P], RequestRef\n[F]. ValuerID [F], Date)\n• ExpertValuer (ValuerID [P],Name, Mobile\n\nIgnore additional fields"
+ },
+ {
+  "id": "2024-Q11",
+  "year": 2024,
+  "q": 11,
+  "marks": 8,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "11. (a) Explain the purpose of query languages, both in general and with specific reference to\nSQL. [2]\n\n(b) A local car club hires vehicles to its members by the hour. The club maintains records of\nits cars, members and monthly car hires in a relational database:\n\nCars\n\nCarID Make Model Type\n\nC10 Ford Focus Electric\n\nC11 Renault Clio Petrol\n\nC15 Toyota Yaris Hybrid\n\nC16 Volkswagen Golf Electric\n\nMembers\n\nMemberID Name Address1 Address2\n\n10 Elliott James 1 High Street Llanperry\n\n20 Ada Patel 2 Long Road Llanperry\n\n25 Rohan Charles 12 Grange Rise Penpark\n\n26 Gracie Smith 21 Castle View Penpark\n\nCarHireMarch\n\nDate Hours CarID MemberID\n\n2 Mar 24 3 C10 10\n\n3 Mar 24 2 C11 20\n\n3 Mar 24 1 C15 10\n\n5 Mar 24 7 C16 25\n(i) Write an SQL command to output the Make and Model only of the electric cars.\n[2]\n\n(ii) Write an SQL command to output the Name of all members who hired a car on\n3 Mar 24. [2]\n\n(iii) Another table is required to record car hire payments. Write an SQL command to\ncreate a new table called HirePayments to contain the following fields: [2]\n\nField name Example data entry\nPaymentID 290\nDate 3 Mar 24\nMemberID 25\nPaymentDue 60.00\nPaid TRUE\n\nYou do not need to add the data into the table.",
+  "img": "images/unit4/2024/q11.webp",
+  "msImg": "images/unit4/2024/ms11.webp",
+  "msText": "11 (a) 1 mark for purpose of a query languages in 2 1b 8\ngeneral and 1 mark for purpose of SQL.\n\nIndicative content\n\nQuery languages are used to create access\nand modify / data in and out from a database\n/ database management system (DBMS). (1)\n\nSQL is a special purpose programming\nlanguage designed for managing data stored\nin a relational DBMS (1)\n\nAllow other responses that refer to\ninterrogation of database data using simple\ncommands.\n\n11 (b) (i) SELECT Make, Model FROM Cars (1) 2 3b\nWHERE Type = ‘Electric’ (1)\n\n11 (b) (ii) 1 mark for: 2 3b\nSELECT Name from Members WHERE\nMemberID =(…)\n\n1 mark for: SELECT MemberID FROM\nCarHireMarch WHERE Date='3 Mar 24’\n\nAccept a solution using JOIN:\n\nSELECT Name FROM (Members JOIN\nCarHireMarch ON MemberID) WHERE\nDate='3 Mar 24’\n\n1 mark for: SELECT Name FROM\n(MEMBER JOIN RESULT.)\n\n1 mark for: WHERE Date='3 Mar 24'\n11 (b) CREATE TABLE HirePayments ( 2 3b\n(iii)\nPaymentID Integer PRIMARY KEY,\nDate String,\nMemberID Integer,\nPaymentDue Double, / other valid\ndecimal\nPaid Boolean );\n\nMaximum of 2 marks can be awarded.\n\n1 mark for: CREATE TABLE HirePayments\n\n1 mark for four suitable field types.\n\n1 mark for setting PaymentID as PRIMARY\nKEY."
+ },
+ {
+  "id": "2024-Q12",
+  "year": 2024,
+  "q": 12,
+  "marks": 12,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "12. Explain the main advantages and the associated security and integrity problems that may\narise when using the cloud for storage, backup and online retrieval of files. [12]",
+  "img": "images/unit4/2024/q12.webp",
+  "msImg": "images/unit4/2024/ms12.webp",
+  "msText": "12 Indicative content 1b 12\n\nAdvantages\n\nCost saving as expenditure on hardware,\nhard disks etc is reduced. Portability is built\ninto the cloud, with all data available via the\nInternet.\n\nRemote updates and synchronisation\nUpdating a cloud file means the file now\nlooks the same to everyone accessing it on\nevery device and use of synchronization\n(sync) apps will update or sync the files\ninstantly across every device, removing any\nneed to manually upload or download the\nupdated file.\n\nFile sharing simply involves selecting a file\nin the cloud folder and selecting “share.” To\nproduce a link that can be sent and the\nrecipient will be able to download or view\nyour file.\n\nRemote working. Cloud technology enables\nremote working as all cloud files are\naccessible from any internet connection.\n\nUnlimited storage capacity. Additional\nstorage can be made available as and when\nneeded.\n\nEncryption. Zero-knowledge encryption, a\ntype of encryption where the encryption key\nis known only to the file owner and the\nencryption takes place before the files are\nsent to the cloud service. This removes\nconcerns that the Cloud provider could\ndecrypt and access private files.\n\nProblems\n\nCompromise of data integrity. This\nproperty refers to data that has not been\nchanged, destroyed, or lost in an\nunauthorised or accidental manner. The\nneed for data integrity is especially evident if\ndata is transmitted across the Internet, where\ndata could be intercepted.\n\nUnauthorised Access. Cloud-based files\nare outside any private network and directly\naccessible from the public Internet. This\nimproves accessibility of, but also makes it\neasier for an attacker to gain unauthorised\naccess\n\nCyberattacks. Cloud-based resources\ncontain a great deal of sensitive and valuable\ndata resulting in them being a common\ntarget of cyberattacks.\n\nDenial of Service Attacks.\nA successful DoS attacks where the attacker\ndemands a ransom to stop the attack pose a\nsignificant threat to cloud-based resources.\n\nData Loss/Leakage. The ability to share\ndata easily with other parties via direct email\ninvitations or by sharing a public link to the\ndata is a major asset and key to collaborative\nworking but it does create concerns\nregarding data loss or leakage.\n\nData Privacy/Confidentiality. Data\nprotection regulations like the General Data\nProtection Regulation (GDPR) require the\nprotection of data and impose strict penalties\nfor security failures. Placing data on the\ncloud has security implications.\n\nLegal and Regulatory Compliance.\nData protection regulations require that\naccess to protected information is controlled,\nachieving and demonstrating regulatory\ncompliance in respect of cloud data can be\nmore difficult.\n\nOther points may include;\n\n• Misconfiguration arising from\nrequirements to be user friendly and\nsupport file sharing.\n\n• Insecure Interfaces/APIs (Application\nProgramming Interfaces).\n\n• Hijacking of Accounts due to weak\npassword security.\n• Lack of Visibility / Ownership. Limiting the\nability to monitor cloud-based resources\nand protect them against attack.\nQ12Band\nMax 12 marks\n\n9 – 12 marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which is\ncoherent, relevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear\nknowledge of the topics as specified in the indicative content.\n3 • addressed the question appropriately with minimal repetition and no irrelevant\nmaterial\n• has presented a balanced response and justified their answer with examples\n• effectively drawn together different areas of knowledge, skills and\nunderstanding from all relevant areas across the course of study\n• used appropriate technical terminology confidently and accurately.\n\n5 - 8 marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements of\ncoherence, relevance, and logical structure\n• shown adequate understanding of the requirements of the question and a\n2 satisfactory knowledge of the topics as specified in the indicative content.\n• presented a response with limited examples\n• drawn together different areas of knowledge, skills and understanding from a\nnumber of areas across the course of study\n• used appropriate technical terminology.\n\n1- 4 marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n• produced a response which is not well developed 1\n• attempted to address the question but has demonstrated superficial\nknowledge of the topics specified in the indicative content.\n• used limited technical terminology.\n\nResponse is not credit worthy or not attempted. 0\n\n1500U40-1 WJEC GCE A Level Computer Science – Unit 4 MS S24/MLS"
+ },
+ {
+  "id": "2025-Q1",
+  "year": 2025,
+  "q": 1,
+  "marks": 6,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "1. Describe three limiting factors to parallelisation in parallel processing. [6]",
+  "img": "images/unit4/2025/q01.webp",
+  "msImg": "images/unit4/2025/ms01.webp",
+  "msText": "1 1 mark for limitation and 1 mark for associated 6 6 6\ndescription to a maximum of 6 marks\n\nIndicative content\n\nSerial section of an operation or program\n(1). Data that relies on the result of a previous\noperation cannot be made parallel (1).\n\nParallel computing architectures and multi-\nthreaded applications can be complex and\ndifficult to program (1) and may require\nspecialised skills and knowledge (1).\n\nCommunication between processors or cores\ncan be slow (1). This may limit the\nperformance gains of parallel computing (1).\n\nWhen multiple processors or cores work\ntogether, synchronisation issues may arise (1)\nwhich can lead to errors or reduced\nperformance (1).\n\nNumber of cores. More cores allow a CPU to\nhandle multiple tasks simultaneously (1),\nleading to an increase in overall performance\n(1)."
+ },
+ {
+  "id": "2025-Q2",
+  "year": 2025,
+  "q": 2,
+  "marks": 10,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "2. (a) Convert the numbers 6310 and 3010 into 8-bit binary numbers.\nCalculate the total that would result from adding the two binary numbers. Show your\nworkings. [4]\n\n(b) Copy this table into your answer booklet. Complete the table to demonstrate the\neffect of carrying out two arithmetic shifts left on the two’s complement, 8-bit binary\nrepresentation of – 5810. [3]\n\n-5810\n\nShift 1\n\nShift 2\n\n(c) Explain why two’s complement is used in preference to sign and magnitude to represent\nnegative values. Use 4-bit binary numbers as examples to illustrate your explanation. [3]",
+  "img": "images/unit4/2025/q02.webp",
+  "msImg": "images/unit4/2025/ms02.webp",
+  "msText": "2 (a) 2 marks for correct conversions, 1 mark for 4 4 10\ncorrect total and 1 mark for carry bits to a\nmaximum of 4 marks\n\n63 0 0 1 1 1 1 1 1\n+30 0 0 0 1 1 1 1 0\n0 1 0 1 1 1 0 1\n1 1 1 1 1\n\n(b) 1 mark for correct negative number, 1 mark for 3 7\ncorrect shift 1, and 1 mark for correct shift 2,\nor identification of overflow to a maximum of 3\nmarks\n\n1 1 0 0 0 1 1 0 -5810\n\n1 0 0 0 1 1 0 0 Shift 1\n\n0 0 0 1 1 0 0 0 Shift 2\n\n1 Overflow occurs Shift 2\n\n(c) 1 mark for explanation, 2 marks for suitable 4 3 10\nbit examples to a maximum of 3 marks.\n\nIndicative content\n\nIn two’s complement, for negative numbers,\nthe MSB retains its value. In sign and\nmagnitude, the MSB becomes the sign bit (0 is\npositive) but has no value. This causes errors\nwhen carrying out arithmetic operations (1)\n\nExamples\n\n2C -6 + 1 1 0 1 0 + 0 0 0 1 = 1 0 1 1 = -5 (1)\nSM -6 + 1 1 1 1 0 + 0 0 0 1 = 1 1 1 1 = -7 (1)\n\nAccept any suitable examples.\n\nDo not accept representation of 0 in Sign and\nMagnitude as a valid response to the question."
+ },
+ {
+  "id": "2025-Q3",
+  "year": 2025,
+  "q": 3,
+  "marks": 9,
+  "topics": [
+   "3. Data representation and data types"
+  ],
+  "text": "3. In a certain computer system, real numbers are stored in floating point form, using 16 bits as\nshown.\n\nMantissa Exponent\n\n12 bits in two’s complement form.\nThe binary point in the mantissa is 4 bits in two’s complement form.\nimmediately after the left bit.\n(a) Clearly showing your working, convert 75.7510 into this format. [3]\n\n(b) The value of 000001011010 0111 stored in this floating point form is to be saved as an\ninteger in an 8-bit register. Compare the effects of rounding or truncating the stored\nvalue to suit the register. [3]\n\n(c) In a different computer system, real numbers are stored in floating point form, with an\n8-bit signed mantissa and a 4-bit signed exponent.\n\nCalculate the decimal value of 0.1101001 01002. Clearly show your workings. [3]",
+  "img": "images/unit4/2025/q03.webp",
+  "msImg": "images/unit4/2025/ms03.webp",
+  "msText": "3 (a) 1 mark for each correct stage in the 3 13 9\nconversion.\n\n75.7510 1001011.1100\n\n0.10010111100 with 0111\n\n0100101111000111\n\nDo not penalise correctly placed decimal point\nin final floating point number?\n\n(b) 1 mark for each correct point to a maximum of 3 16\n3 marks\n\nThe exponent will produce a decimal part =\n0.62510. (1).\n\nTruncation will produce an error of 0.62510 (1)\nwhereas rounding will produce an error of\n0.37510 (1).\n\nRounding will produce a more accurate integer\n(1).\n\nAccept errors expressed as binary fractions (1),\nif followed by a correct statement on accuracy.\n\n(c) 1 mark for each correct stage in the conversion 3 19\n\nCalculate exponent: 410\n\nMove binary point: 01101.001\n\nConvert to Decimal: 13.12510"
+ },
+ {
+  "id": "2025-Q4",
+  "year": 2025,
+  "q": 4,
+  "marks": 10,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "4. (a) Multi-access and multi-tasking are two types of operating system.\n\nExplain the terms multi-access and multi-tasking. [4]\n\n(b) Partitioning of main memory is a responsibility of the operating system’s memory\nmanagement function.\n\nDescribe the different methods that can be used for partitioning main memory. [6]",
+  "img": "images/unit4/2025/q04.webp",
+  "msImg": "images/unit4/2025/ms04.webp",
+  "msText": "4 (a) 1 mark for basic explanation, 1 mark for 4 10 10\nassociated expansion to a maximum of 4\nmarks.\n\nIndicative content\n\nMulti-access OS - allows multiple users to\naccess underlying hardware resources\nsimultaneously. (1)\n\nUsers have a local view of the system /\nworking model and can create, update, and\ndelete files in their local area. (1)\n\nChanges remain hidden from other users until\nsaved from their working model to the master\nsystem. (1)\n\nMulti-tasking OS - enables simultaneous\nexecution of multiple tasks, such as\nprocesses, programs, etc. (1).\n\nMultiple tasks or processes share the CPU\nusing scheduling and interrupts (1) to\ndetermine which task should be running and\nwhen a waiting task should be processed. (1)\n\nMultitasking creates the appearance of many\nthreads of execution running concurrently (1),\nExecution is carried out as a series of time\nslices controlled by a scheduling algorithm (1).\n\n(b) 1 mark for identifying a method, 1 mark for 6 16\nassociated expansion to a maximum of 6\nmarks.\n\nFixed partitioning (1) The simplest method\nwhere. the partitions are made before\nexecution or during system configuration (1).\n\nVariable partitioning (1) The number of\npartitions is fixed but the sizes vary to\naccommodate different processes. (1).\n\nDynamic Partitioning (1) Partitions are made\nduring run-time according to processes’ needs\n/ size (1).\n\nAccept description of contiguous and non-\ncontiguous / paging and segmentation to a\nmaximum of 2 marks."
+ },
+ {
+  "id": "2025-Q5",
+  "year": 2025,
+  "q": 5,
+  "marks": 4,
+  "topics": [
+   "1. Hardware and communication"
+  ],
+  "text": "5. An assembly language program processes a set of theory test marks. A mark is compared\nwith a pre-set pass mark and a ‘1’ is output if a learner has passed the test and a ‘0’ is output\nif the learner has not passed.\n\nThese commands are available in the assembly language instruction set:\n\nCommand Description\n\nINP Inputs a numeric value to the accumulator\n\nOUT X Outputs a numeric value X\n\nSTA X Copies the contents of the accumulator to memory location X\n\nLDA Y Loads the numeric value in location Y to the accumulator\n\nSubtracts the numeric value in location Y from the accumulator, SUB Y leaving the result in the accumulator\n\nBRP Branches if positive or zero to given label\n\nBRA Unconditional branch to given label\n\nDAT Indicates the location of stored data\n\nHLT Stop\n\nUsing the instruction set, write a program to compare the test mark entered with the pass mark\nthat is also entered. The program should produce the required output. [4]",
+  "img": "images/unit4/2025/q05.webp",
+  "msImg": "images/unit4/2025/ms05.webp",
+  "msText": "5 Award marks for content of program code to a 4 4 4\nmaximum of 4 marks.\n\n1 mark for input of mark and pass mark\n1 mark for subtracting pass mark from mark\n1 mark for BRP and label1\n1 mark for both outputs 1 pass 0 not passed, if\nproduced by the program\n1 mark for correct DAT statement(s)\n\nIndicative content\n\nINP\nSTA mark\nINP\nSTA passmark\nLDA mark\nSUB passmark\nSTA result\nBRP label1\nBRA label2\nlabel1 OUT 1\nHLT\nlabel2 OUT 0\nHLT\n\nmark DAT\npassmark DAT\nresult DAT"
+ },
+ {
+  "id": "2025-Q6",
+  "year": 2025,
+  "q": 6,
+  "marks": 6,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "6. Data mining and predictive analytics are techniques used in business management.\nExplain what is meant by the terms data mining and predictive analytics, giving an example of\neach technique. [6]",
+  "img": "images/unit4/2025/q06.webp",
+  "msImg": "images/unit4/2025/ms06.webp",
+  "msText": "6 1 mark for basic explanation of each topic, 1 6 22 6\nmark for associated expansion and 1 mark for\nsuitable example to a maximum of 6 marks.\n\nIndicative content\n\nThe discovery phase - Data mining refers to\nthe activity of cleaning and investigating big\ndata sets to look for relevant information /\npatterns / relationships (1) using sophisticated\nsearch operations that return targeted and\nspecific results (1).\n\nExamples (1) include\n\nService providers collate data to produce\nprobability scores that indicate the likelihood of\ncustomers switching and then to offer them\nincentives / discounts to stay.\n\nSupermarket offers via loyalty card programs.\n\nCrime prevention data to indicate where and\nwhen crimes are most likely\n\nRetailers targeting marketing at identified\ncustomer preferences\n\nPredictive analytics. The interpretation and\napplication phase. Use of mathematical /\ncomputational models / algorithms to predict\nfuture trends / events (1) and support decision\nmaking based on relevant historic data. (1).\n\nExamples (1) include\n\nMore personalised and targeted marketing\nbased on previous purchases / interests\nshown.\n\nOperational planning by checking if current\nresources are adequate to meet future\ndemand.\n\nReview of cost-effectiveness to establish which\nmarketing channels generate the better\nincome."
+ },
+ {
+  "id": "2025-Q7",
+  "year": 2025,
+  "q": 7,
+  "marks": 8,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "7. Picsinc Ltd provide professional photography services. Its photographers can be booked to\nattend and photograph specific events. Picsinc use a database to record and organise the\nevent bookings. These are examples from two tables in its database:\n\nEVENT\n\nEventID Type Day Month Location CustomerNo\n\n062406 Wedding 19 June Swindon 240\n\n062411 Awards ceremony 25 June Bristol 332\n\n072405 Wedding 4 July Newbury 310\n\n072414 Football match 11 July Bristol 275\n\n072418 Tennis club finals 14 July Bath 240\n\nCUSTOMER\n\nCustomerNo Title Initial Surname ContactTel\n\n240 Mr B Smidman 0776662214\n\n275 Mr D Emery 0768863498\n\n310 Ms B Patel 0977022667\n\n332 Mrs M Smith 0268876645\n\n175 Mr G Davies 0987556431\n\n(a) Write an SQL command to list the customer’s Surname and ContactTel only for all\nevents taking place in Bristol. [3]\n(b) An additional table is required to record photographers’ details. The required fields, with\nexamples of records, are shown:\n\nPHOTOGRAPHER\n\nPhotographerID Initial Surname Specialism Degree Contact\n\n09 P Wang General True wang22@gmail.com\n\n10 P Silver Portrait False silverpaul.1960@yahoo.co.uk\n\n11 A Jones General True camera.jones10@gmail.com\n\n12 W Ahmed Sport True w.ahmed33@outlook.com\n\n(i) Write an SQL command to create this table using suitable data types. [3]\n\n(ii) An extra record, ID 15, is to be entered into the Photographer table for Michelle\nSmith. Michelle has a BA(Hons) degree, is a sports photography specialist and\nuses Smith33mm@iCloud.com for work emails.\n\nWrite an SQL command to add Michelle’s details to the table. [2]",
+  "img": "images/unit4/2025/q07.webp",
+  "msImg": "images/unit4/2025/ms07.webp",
+  "msText": "7 (a) 1 mark for each of the following; 3 7 8\n\nSELECT correct fields FROM Customer (1)\nSELECT CustomerNo FROM Event (1)\nWHERE correct criteria (1)\n\nIndicative content\n\nSELECT Surname, ContactTel FROM\nCUSTOMER WHERE CustomerNo = (SELECT\nCustomerNo FROM EVENT WHERE\nLocation = Bristol);\n\nAccept Join SELECT Surname, ContactTel\nFROM CUSTOMER (JOIN EVENT on\nCustomerNo, WHERE Location = Bristol);\n\nSELECT Surname, ContactTel FROM\nCUSTOMER (ORDER JOIN EVENT on\nCustomerNo),WHERE Location= Bristol;\n\n(b) (i) 1 mark for each of the following, to a maximum 3 10\nof 3 marks.\n\nCorrect construct (CREATE TABLE with\nbrackets in correct places) (1)\nIdentifying PRIMARY KEY (1)\nNOT NULL key field (1) (should be present\neverywhere)\nNumeric (2) for ID (1) / accept Int\n\nIndicative content\n\nCREATE TABLE Photographer\n(\nID numeric (2) NOT NULL,\nInitial char NOT NULL,\nSurname Char NOT NULL,\nSpecialism Char NOT NULL,\nDegree Boolean / Char NOT NULL,\nContact Char NOT NULL,\nPRIMARY KEY (ID)\n);\n\n(b) (ii) 1 mark for INSERT INTO, 2 12\n1 mark for correct fields in correct order\n\nIndicative content\n\nINSERT INTO Photographer\nVALUES (15, M, Smith, Sports, TRUE,\nSmith33mm@iCloud.com)\n\nIgnore field names"
+ },
+ {
+  "id": "2025-Q8",
+  "year": 2025,
+  "q": 8,
+  "marks": 11,
+  "topics": [
+   "5. Databases and distributed systems"
+  ],
+  "text": "8. Picsinc Ltd also operate picsinc.com, a website that sells high-resolution images to its\nregistered customers. Its photographers specialise in landscape, seascape or wildlife\nphotography and use a database to help organise the image library. Example records from this\ndatabase are shown in the table:\n\nDownload Download Image ID Photographer ID Category Subject Year Cost Count\n108 019 Landscape Rain forest 50.00 234 2015\nCrashing 112 012 Seascape 150.00 1753 2018 waves\n134 019 Landscape Rolling hills 290.00 838 2022\nLioness with 196 023 Wildlife 275.00 138 2024 cubs\n\nA photographer may produce many images and images may be downloaded many times by\ncustomers.\n\n(a) Produce an entity relationship diagram for the image database in third normal form. [4]\n\n(b) Design a structure for the image database clearly identifying all primary and foreign key\nfields required. [4]\n\n(c) The database is to be designed to use restricted choice fields where possible.\nDescribe, with reference to a field in the example records, the advantages of this form of\nvalidation. [3]",
+  "img": "images/unit4/2025/q08.webp",
+  "msImg": "images/unit4/2025/ms08.webp",
+  "msText": "8 (a) 1 mark for four tables, as indicated. 4 23 11\n\n1 mark per correct one-to-many relationship\n\nIndicative content\n\n(b) 1 mark for Primary key in each table, 4 27\n(three tables minimum) and 1 mark for each\nforeign key field, appropriately identified, to a\nmaximum of 4 marks.\n\nIgnore additional fields\n\nIndicative content:\n\nPhotographer [PhotographerID [P], Name]\nImage [ImageID [P],PhotographerID [F], Cost.]\nDownload [DownloadNumber [P], ImageID [F],\nCustomerID [F]]\nCustomer [CustomerID [P], Surname, Initial]\n\n(c) 1 mark for each correct advantage and 1 mark 3 30\nfor identifying a suitable field, to a maximum of\n3 marks.\n\nIndicative content:\n\nAdvantages\n\nFaster data entry/ quicker to select from a list\nthan to type each individual entry. (1)\nEnhanced accuracy / lessens the risk of typing\nerrors / spelling mistakes. (1)\nLimits / controls input options (1)\n\nField\n\n‘Category’ (1), accept ‘Year’"
+ },
+ {
+  "id": "2025-Q9",
+  "year": 2025,
+  "q": 9,
+  "marks": 8,
+  "topics": [
+   "2. Data transmission"
+  ],
+  "text": "9. Picsinc are a company based in Wales. Picsinc’s image library contains approximately\n600 000 images, with a typical storage requirement of 4 MB per image.\n\nPicsinc are considering using an American based cloud backup provider but are concerned\nabout the disruption that uploading the image library will cause. The cloud provider’s maximum\nupload speed = 500 Mbps.\n\n(a) Calculate, to the nearest hour, the time required to upload the image library to the cloud\nprovider’s servers. Use the binary system where 1 KB = 1024 bytes. [4]\n\n(b) In practice the image library upload took longer than the calculations suggested.\nDescribe two areas that Picsinc could consider to reduce the image library upload\ntransfer time. [4]",
+  "img": "images/unit4/2025/q09.webp",
+  "msImg": "images/unit4/2025/ms09.webp",
+  "msText": "9 (a) 1 mark for correct library, 4 34 8\n1 mark for correct library units,\n1 mark upload speed\n1 mark for time,\n1 mark for rounding hours,\nto a maximum of 4 marks.\n\nLibrary: 600 000 x 4 MB\n= 2400 000 MB x 1024\n= 2458 x 106 KB x 1024\n= 2516582 x 106 B x 8\n=20132659 x 106 b\n\n(Allow calculation based on converting 1 X\n4MB image to Mbits x 600 000.)\n\nUpload speed: 500 Mbps x 1024\n= 512000 Kbps\n= 524 x 106 bps\n\nTime 20132659 x 106 b / 524 x 106bps\n38421 s / 60\n= 640 m / 60 = 10.67\n= 11 hours\n\nAllow calculation based on decimal upload\nspeed, with time calculation includes;\n= 671 m / 60 = 11.18\n= 11 hours\n\n(b) 1 mark for basic description, 1 mark for 4 38\nassociated expansion to a maximum of 4\nmarks.\n\nIndicative content\n\nImage size.\nThe images could be compressed (1) using a\nlossless method to retain quality (1).\n\nDistance.\nA more local cloud provider could be used to\nreduce time lag due to distance (1) and to\nreduce latency caused by multiple intermediate\nrouters / devices (1)\n\nUpload speed.\nA provider offering greater upload speeds (1)\n\nUpload time of day.\nConsideration of the number of users sharing\nbandwidth at various times of the day. (1)"
+ },
+ {
+  "id": "2025-Q10",
+  "year": 2025,
+  "q": 10,
+  "marks": 12,
+  "topics": [
+   "4. Organisation and structure of data",
+   "5. Databases and distributed systems"
+  ],
+  "text": "10. A Database Management System (DBMS) provides tools for the administration of relational\ndatabases.\n\n(a) Describe three administrative tasks that are carried out using a DBMS. [6]\n\n(b) A contemporary relational database will utilise multi-level indexes to improve data\nretrieval times. Explain, using a diagram, the operation and benefits of a multi-level\nindex. [6]",
+  "img": "images/unit4/2025/q10.webp",
+  "msImg": "images/unit4/2025/ms10.webp",
+  "msText": "10 (a) 1 mark for a correct task and 1 mark for an 6 28 12\nassociated description to a maximum of 6\nmarks.\n\nIndicative content.\n\nManage user accounts / access (1). configure\nuser accounts / define access policies / modify\nrestrictions and access scopes / multiple user\naccess:(1)\n\nMaking data backups (1). manage backups /\nmove backups to third-party locations such as\ncloud storage for safekeeping (1).\n\nCreating /maintaining the database. (1)\nDefinition, creation and linking of tables / forms\nbuild queries and reports (1)\n\nData integrity control. (1) maintaining and\nassuring the accuracy, validity, and\nconsistency of data (1).\n\nPerformance optimisation (1). Creating\noptimised indexes and SQL queries to achieve\nthe best performance from the database (1).\n\nData recovery (1). DBMS provides the\nnecessary tools to restore databases to their\nprevious state (1)\n\nDBMS can be used to support effective user\ncollaboration (1) by enabling simultaneous\naccess to a shared data source. (1)\n10 (b) 1 mark for a basic explanation and up to 2 6 34 6\nmarks for an associated expansion, 1 mark for\nsuitable diagram, 2 marks for description of\ndiagram, to a maximum of 6 marks.\n\nIndicative content.\n\nMultilevel indexes refer to a hierarchical\nstructure of indexes (1) where each level of the\nindex provides a more detailed reference to the\ndata. (1). The indexes allow faster data\nretrieval by reducing disk access and improving\nquery performance.(1)\n\n(1)\n\nThe diagram indicates a two level index for a\nfile containing up to 600,000 images. (1) Image\n253545 is required. The image will be found in\nan average of 300 comparisons as opposed to\nan average of 300,000 without indexing. (1)"
+ },
+ {
+  "id": "2025-Q11",
+  "year": 2025,
+  "q": 11,
+  "marks": 4,
+  "topics": [
+   "6. The operating system"
+  ],
+  "text": "11. Explain the role of time-slicing and polling in CPU scheduling. [4]",
+  "img": "images/unit4/2025/q11.webp",
+  "msImg": "images/unit4/2025/ms11.webp",
+  "msText": "11 1 mark for basic explanation, and 1 mark for 4 38 4\nassociated expansion to a maximum of 4\nmarks.\n\nIndicative content.\n\nTime-slicing is the process of allocating\npredetermined maximum times (1) for the\nbursts during which each program is allowed\nto run in a multiprogramming system. (1)\n\nPolling. The sequential checking of\ncomponents / routines (1) to determine which\ncomponent / routine is waiting for processing\n(1)."
+ },
+ {
+  "id": "2025-Q12",
+  "year": 2025,
+  "q": 12,
+  "marks": 12,
+  "topics": [
+   "8. Data security and integrity processes"
+  ],
+  "text": "12. The use of biometric technologies, such as facial recognition systems, is commonplace in\nmany areas of society.\n\n(a) Describe the stages and complexities of using biometric systems to validate a person’s\nidentity. [4]\n\n(b) Discuss the benefits and concerns arising from the mass collection, storage and use of\nbiometric data. [8]",
+  "img": "images/unit4/2025/q12.webp",
+  "msImg": "images/unit4/2025/ms12.webp",
+  "msText": "12 (a) 1 mark for identification of measurement, 1 4 42 12\nmark for description.\n1 mark for identification of processing, 1 mark\nfor description,\n1 mark for identification of decision making to a\nmaximum of 4 marks.\n\nIndicative content.\n\nA biometric device is a security identification\nand authentication device that uses automated\nmethods of validating a person’s identity.\n\nThe process involves 3 stages. measurement,\nprocessing / pattern matching, and decision\nmaking.\n\n1. Measurement – the sensing of biometric\ncharacteristics, using devices such as a\nmicrophone or camera and is essential\nboth for the creation of the reference model\nand for each authentication trial.\n\nComplexities / difficulties include\nconsistency of environmental factors and\nbiological changes such as injuries / aging\netc.\n\n2. Processing / pattern matching. Comparing\nthe current data with stored reference\nmodels involving complex mathematical\nalgorithms to assess the probability of a\nmatch close enough to indicate that a\nperson is the same person from whom the\nstored reference was obtained.\n\n3. Decision making. A less complex stage to\ndecide whether to authorise / unlock etc or\nnot, depending on the output from stage 2.\n\n12 (b) 1 mark up to a total of 8 marks awarded by 8 50\napplication of mark bands\n\nIndicative content\n\nBenefits\n\nUnlike even the strongest passwords\nbiometrics are hard to fake or steal.\n\nEasy to use, offer convenience and cannot be\nforgotten.\n\nLittle change of some biometrics, such as\nfingerprints over a person’s life.\n12\nAre non-transferable and cannot be lost or\nstolen\n\nElements are universal, be found on all\nindividuals and can be measured and allow for\ncomparisons in the future\n\nConcerns\n\nA biometric system does not necessarily\nidentify an individual. It measures similarity, not\nidentity.\n\nNot 100% accurate. There are two types of\nerror a false reject (FR) of an authorised\nperson and false accept (FA) acceptance of a\nperson who is not authorised. This is a problem\nin any context where privacy and physical\nsecurity are essential.\n\nInconvenience and intrusion of privacy in\nhaving to be photographed / fingerprinted.\n\nCost of the system, e.g. in increasing the fee\nthat has to be paid by individuals for a\nbiometric passport.\n\nThe facial recognition database enable officials\nto carry out unauthorised surveillance by\nmonitoring CCTV pictures.\n\nPossible errors in the system, (e.g. through\nmisidentifying people in poorly lit streets\nfollowing a crime, leading to potentially unjust\nconsequences such as incarceration.\n\nPossible bias against specific groups, such as\npeople of different races.\n\nMass surveillance and how businesses and\nother non-governmental organisations use this\ntechnology including implications arising from\ndata security and integrity.\n\nTotals 50 38 12 100\nMark Bands\n\nBand AO1 Max 8 Marks\n7-8 Marks\nThe candidate has:\n• written an extended response that has a sustained line of reasoning which is coherent,\nrelevant, and logically structured\n• shown clear understanding of the requirements of the question and a clear knowledge of\nthe topics as specified in the indicative content.\n3\n• clearly addressed the question appropriately with minimal repetition and no irrelevant\nmaterial\n• effectively drawn together different areas of knowledge, skills and understanding from all\nrelevant areas across the course of study\n• used appropriate technical terminology referring to the indicative content confidently and\naccurately.\n4-6 Marks\nThe candidate has:\n• written a response that has an adequate line of reasoning with elements of coherence,\nrelevance, and logical structure\n• shown adequate understanding of the requirements of the question and a satisfactory\n2 knowledge of the topics as specified in the indicative content.\n• satisfactory knowledge is defined as a response that makes four to six points in areas\nsignalled in the indicative content.\n• drawn together different areas of knowledge, skills and understanding from at least two\nareas across the course of study used appropriate technical terminology referring to the\nindicative content.\n1-3 Marks\nThe candidate has:\n• written a response that that lacks sufficient reasoning and structure\n1 • attempted to address the question but has demonstrated superficial knowledge of the\ntopics specified in the indicative content. Superficial knowledge is defined as a response\nthat makes up to three points in all areas signalled in the indicative content.\n• used limited technical terminology referring to the indicative content.\n0 Marks\n0\nResponse not credit worthy or not attempted.\n\n1500U40-1 WJEC GCE A Level Computer Science – Unit 4 MS S25/MLS"
+ }
+]
