@@ -267,7 +267,9 @@ def main():
     qp = fitz.open(QP_PDF); ms = fitz.open(MS_PDF)
     qp_r = ranges(year_starts(qp, r"(?:JUNE|June|MAY|May) (20\d\d)"), len(qp))
     ms_r = ranges([(y, i) for y, i in year_starts(ms, r"MARKING SCHEME\s*\n\s*SUMMER (20\d\d)")], len(ms))
-    topics = json.loads(TOPICS.read_text()) if TOPICS.exists() else {}
+    tj = json.loads(TOPICS.read_text()) if TOPICS.exists() else {"spec": {}, "questions": {}}
+    topics = {qid: [f"{n}. {tj['spec'][str(n)]}" for n in sorted(nums)]
+              for qid, nums in tj["questions"].items()}
     data, report = [], []
     for year, (s, e) in sorted(qp_r.items()):
         qs, cover = parse_qp(qp, year, s, e)

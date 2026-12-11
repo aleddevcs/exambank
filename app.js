@@ -17,7 +17,8 @@
     years[q.year] = true;
     q.topics.forEach(function (t) { topics[t] = (topics[t] || 0) + 1; });
   });
-  Object.keys(topics).sort().forEach(function (t) {
+  var num = function (t) { return parseInt(t, 10) || 0; };   // topics are "N. Name" from the spec
+  Object.keys(topics).sort(function (a, b) { return num(a) - num(b); }).forEach(function (t) {
     fTopic.add(new Option(t + " (" + topics[t] + ")", t));
   });
   Object.keys(years).sort().forEach(function (y) { fYear.add(new Option(y, y)); });

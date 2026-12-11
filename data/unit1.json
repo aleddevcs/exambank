@@ -5,7 +5,7 @@
   "q": 1,
   "marks": 7,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "1. The following algorithm checks if the numbers entered are even or odd numbers.\n\n1 Start Procedure EvenOdd\n2 numberstocheck is integer\n3 num is integer\n4\n5 input numberstocheck\n6\n7 for i = 1 To numberstocheck\n8 input num\n9\n10 if num MOD 2 = 0 Then\n11 output num & \" is an even number\"\n12 else\n13 output num & \" is an odd number\"\n14 end if\n15 next i\n16\n17 End Procedure\n(a) Explain the role of MOD in the algorithm above. [3]\n(b) Using an example from the algorithm, describe the purpose of selection. [2]\n(c) Using an example from the algorithm, describe the purpose of repetition. [2]",
   "img": "images/unit1/2016/q01.webp",
@@ -18,7 +18,7 @@
   "q": 2,
   "marks": 4,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "2. Complete the following truth table: [4]\n\nA B C A B.C A + B.C A.(A + B.C)\n\n1 1 1\n\n1 0 1\n\n0 1 1\n\n0 0 1",
   "img": "images/unit1/2016/q02.webp",
@@ -31,7 +31,7 @@
   "q": 3,
   "marks": 8,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "3. Describe the function of the main components of the Von Neumann CPU architecture. [8]",
   "img": "images/unit1/2016/q03.webp",
@@ -44,7 +44,7 @@
   "q": 4,
   "marks": 6,
   "topics": [
-   "Software Engineering (IDE)"
+   "12. Software engineering"
   ],
   "text": "4. Describe six Integrated Development Environment (IDE) tools used in the development and\ndebugging of programs. [6]",
   "img": "images/unit1/2016/q04.webp",
@@ -57,7 +57,7 @@
   "q": 5,
   "marks": 5,
   "topics": [
-   "Data Transmission"
+   "3. Data transmission"
   ],
   "text": "5. (a) Data can be transmitted using different methods. Describe simplex, half-duplex and full\nduplex transmission methods. [3]\n(b) Describe what is meant by a data collision on a bus network and how such collisions\nshould be dealt with. [2]",
   "img": "images/unit1/2016/q05.webp",
@@ -70,7 +70,7 @@
   "q": 6,
   "marks": 17,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "6. (a) State the meaning of the following terms:\n\n(i) Byte. [1]\n(ii) Word. [1]\n(b) Convert the hexadecimal numbers 2A16 and BB16 into two binary numbers and, using\nbinary addition, calculate the binary number that would result from adding them.\n\nYou must show all of your working. [4]\n(c) Using an example, describe two’s complementation in an 8 bit register. [2]\n(d) In a certain computer system, real numbers are stored in floating point form using two’s\ncomplementation, an 8 bit mantissa and a 4 bit exponent.\n\nThe following is a floating point representation of a real number:\n\nMantissa Exponent\n\n0 1 1 0 1 0 0 0 0 0 1 1\n\nCalculate the denary value of the mantissa and exponent, and convert this floating point\nnumber into a denary number. [3]\n(e) Using the number 26.810 as an example, describe truncation and rounding, and their\neffect upon accuracy. [6]",
   "img": "images/unit1/2016/q06.webp",
@@ -83,7 +83,7 @@
   "q": 7,
   "marks": 6,
   "topics": [
-   "Organisation of Data"
+   "6. Organisation of data"
   ],
   "text": "7. Describe direct (random) access files in terms of hashing algorithms, overflow areas and the\nneed for files to be re-organised on occasions. [6]",
   "img": "images/unit1/2016/q07.webp",
@@ -96,7 +96,7 @@
   "q": 8,
   "marks": 8,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "8. Write a binary search algorithm, using pseudo-code, for the following array.\n\nmyArray\n\n23 34 39 42 47 56 61\n\n(0) (1) (2) (3) (4) (5) (6)\n\nYour algorithm should output the position of the SearchValue if it is found or a suitable message\nif the SearchValue is not present in the array.\n\nYour algorithm should be written using self-documenting identifiers. [8]",
   "img": "images/unit1/2016/q08.webp",
@@ -109,7 +109,7 @@
   "q": 9,
   "marks": 4,
   "topics": [
-   "Principles of Programming"
+   "9. Algorithms and programs"
   ],
   "text": "9. Giving an example, describe standard modules and their benefits. [4]",
   "img": "images/unit1/2016/q09.webp",
@@ -122,7 +122,7 @@
   "q": 10,
   "marks": 5,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "10. Clearly showing each step, simplify the following Boolean expression: [5]\n\nA.(A + C) + C.(A + B)",
   "img": "images/unit1/2016/q10.webp",
@@ -135,7 +135,7 @@
   "q": 11,
   "marks": 4,
   "topics": [
-   "Database Systems"
+   "7. Database systems"
   ],
   "text": "11. A university consists of a number of departments. Each department offers several courses.\nA number of modules make up each course. Students enrol on a particular course and take\nmodules for that course.\n\nDraw an entity relationship diagram to represent this situation. [4]",
   "img": "images/unit1/2016/q11.webp",
@@ -148,7 +148,7 @@
   "q": 12,
   "marks": 16,
   "topics": [
-   "Systems Analysis"
+   "11. Systems analysis"
   ],
   "text": "12. (a) Compare two methods of changeover that a systems analyst may suggest to an\norganisation. [10]\n(b) A systems analyst produces maintenance documentation.\nDescribe the typical contents of this documentation. [6]",
   "img": "images/unit1/2016/q12.webp",
@@ -161,8 +161,8 @@
   "q": 13,
   "marks": 10,
   "topics": [
-   "Data Security & Integrity",
-   "Hardware & Communication"
+   "1. Hardware and communication",
+   "11. Systems analysis"
   ],
   "text": "13. A large organisation wishes to back up the data stored on its network on a daily basis.\n\nExplain a suitable back up procedure that the organisation could use and compare three\ndifferent types of secondary storage devices on which the data can be stored.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across\nyour Computer Science course when answering this question. [10]",
   "img": "images/unit1/2016/q13.webp",
@@ -175,7 +175,7 @@
   "q": 1,
   "marks": 2,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "1. Complete the following truth table. [2]\n\nA B A AND B B XOR (A AND B)\n\n0 0\n\n0 1\n\n1 0\n\n1 1",
   "img": "images/unit1/2017/q01.webp",
@@ -188,7 +188,7 @@
   "q": 2,
   "marks": 10,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "2. Compare the functional characteristics of Hard Disc Drives (HDD) and Optical Drives and give\na typical use and storage capacity for each. [10]",
   "img": "images/unit1/2017/q02.webp",
@@ -201,7 +201,8 @@
   "q": 3,
   "marks": 10,
   "topics": [
-   "Data Transmission"
+   "1. Hardware and communication",
+   "3. Data transmission"
   ],
   "text": "3. (a) State what is meant by a protocol. [1]\n(b) Name the most appropriate protocols for each of the following:\n\n(i) Obtaining an IP address from a server. [1]\n(ii) Sending an email from one server to another. [1]\n(iii) The basic communication protocol used on the Internet. [1]\n(c) State the role of handshaking. [1]\n(d) Data is sometimes detected simultaneously on a bus network. State the name given to\nthis problem and describe how the network deals with it. [2]\n(e) Describe how traffic is routed on a packet switched network. [3]",
   "img": "images/unit1/2017/q03.webp",
@@ -214,7 +215,7 @@
   "q": 4,
   "marks": 8,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "4. Different primitive data types are used in computer systems.\n\n(a) (i) Using the denary example 10810, calculate the minimum storage requirements for\nan integer data type within a range of 010 to 12710. [2]\n(ii) In a certain computer system, numbers are represented using sign and magnitude.\n\nGive the range for a signed integer data type with the same storage requirements\nas question 4(a)(i). [1]\n(b) Describe the use and advantages of the Unicode standardised character set. [3]\n(c) Giving suitable examples compare the storage requirements for a character and a string\ndata type. [2]",
   "img": "images/unit1/2017/q04.webp",
@@ -227,7 +228,7 @@
   "q": 5,
   "marks": 6,
   "topics": [
-   "Data Security & Integrity"
+   "16. Data security and integrity processes"
   ],
   "text": "5. Describe potential threats to computer systems and how contingency planning can help recover\nfrom disasters. [6]",
   "img": "images/unit1/2017/q05.webp",
@@ -240,7 +241,7 @@
   "q": 6,
   "marks": 6,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "6. Clearly showing each step, simplify the following Boolean expression:\n\nA.(A + B) + C.(A + B) + A.(B + C)\n[6]",
   "img": "images/unit1/2017/q06.webp",
@@ -253,7 +254,7 @@
   "q": 7,
   "marks": 11,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "7. (a) Convert the denary numbers 8710 and 11310 into their equivalent unsigned 8 bit binary\nnumbers.\n\nCarry out the binary addition of the two resulting 8 bit binary numbers. Convert your\nbinary answer into a hexadecimal number.\n\nShow all of your workings. [5]\n(b) (i) In a certain computer system, real numbers are stored in floating-point form using\ntwo’s complementation, an 8 bit mantissa and a 4 bit exponent.\n\nMantissa Exponent\n\nConvert the number 4.12510 into this floating-point form. [3]\n(ii) In the same computer system, the following is a floating-point representation of a\nreal number:\n\nMantissa Exponent\n\n0 1 1 1 1 0 0 0 0 1 1 1\nCalculate the denary value of the mantissa and exponent, and convert this\nfloating-point number into a denary number. [3]",
   "img": "images/unit1/2017/q07.webp",
@@ -266,7 +267,7 @@
   "q": 8,
   "marks": 6,
   "topics": [
-   "Database Systems"
+   "7. Database systems"
   ],
   "text": "8. At Myles-Hill College, students are able to study courses that are taught by teachers. A student\ncan study any number of courses, and each course is taught by a single teacher, although a\nteacher may teach more than one course.\n\n(a) Using an example from this scenario, explain what is meant by a foreign key in a\ndatabase. [2]\n(b) Describe the difference between flat file and relational database systems. [1]\n(c) Construct an entity relationship diagram to illustrate the scenario described at\nMyles-Hill College. [3]",
   "img": "images/unit1/2017/q08.webp",
@@ -279,7 +280,7 @@
   "q": 9,
   "marks": 4,
   "topics": [
-   "Principles of Programming"
+   "10. Principles of programming"
   ],
   "text": "9. Describe the object-oriented approach to programming and the relationship between an object,\nclass and method. [4]",
   "img": "images/unit1/2017/q09.webp",
@@ -292,7 +293,7 @@
   "q": 10,
   "marks": 8,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "10. Write an algorithm using pseudo-code that determines if a number entered (between 3 and 256\ninclusive) is a prime number.\n\nA prime number is a positive number that is divisible only by itself and 1.\n\nYour algorithm should be written using self-documenting identifiers and include suitable inputs\nand outputs. [8]",
   "img": "images/unit1/2017/q10.webp",
@@ -305,7 +306,7 @@
   "q": 11,
   "marks": 8,
   "topics": [
-   "The Operating System"
+   "8. The operating system"
   ],
   "text": "11. (a) The operating system enables the user to set up a hierarchical storage structure.\n\n(i) Draw a clearly labelled diagram to illustrate a hierarchical structure. [1]\n(ii) Give one advantage of using this structure. [1]\n(b) Attributes can be assigned to files by the operating system. For example a read only file\ncannot be altered.\n\nName and describe three other file attributes. [6]",
   "img": "images/unit1/2017/q11.webp",
@@ -318,7 +319,7 @@
   "q": 12,
   "marks": 4,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "12. Describe how bubble sort and insertion sort algorithms operate. [4]",
   "img": "images/unit1/2017/q12.webp",
@@ -331,7 +332,7 @@
   "q": 13,
   "marks": 5,
   "topics": [
-   "Economic, Moral & Legal"
+   "17. Economic, moral, legal, ethical and cultural issues relating to computer science"
   ],
   "text": "13. Explain how the Data Protection Act impacts on an organisation that stores data on a computer\nsystem. [5]",
   "img": "images/unit1/2017/q13.webp",
@@ -344,8 +345,8 @@
   "q": 14,
   "marks": 12,
   "topics": [
-   "Program Construction",
-   "Software Engineering (IDE)"
+   "10. Principles of programming",
+   "12. Software engineering"
   ],
   "text": "14. Describe the difference between high and low level languages.\n\nExplain the role of the Integrated Development Environment (IDE) in developing high and low\nlevel language programs. [12]",
   "img": "images/unit1/2017/q14.webp",
@@ -358,7 +359,7 @@
   "q": 1,
   "marks": 4,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "1. Complete the following truth table. [4]\n\nA B C A OR C B AND C (A OR C) XOR (B AND C) NOT ((A OR C) XOR (B AND C))\n\n0 0 0\n\n0 1 0\n\n1 0 0\n\n1 1 0\n\n0 0 1\n\n0 1 1\n\n1 0 1\n\n1 1 1",
   "img": "images/unit1/2018/q01.webp",
@@ -371,7 +372,7 @@
   "q": 2,
   "marks": 3,
   "topics": [
-   "Data Transmission"
+   "1. Hardware and communication"
   ],
   "text": "2. State the use of the following network protocols:\n\n(a) DHCP [1]\n(b) SMTP [1]\n(c) HTTP [1]",
   "img": "images/unit1/2018/q02.webp",
@@ -384,8 +385,7 @@
   "q": 3,
   "marks": 8,
   "topics": [
-   "Data Security & Integrity",
-   "Economic, Moral & Legal"
+   "16. Data security and integrity processes"
   ],
   "text": "3. (a) Describe the dangers that can arise from the use of computers to store personal data.\n[4]\n(b) Describe processes that protect the security and integrity of data. [4]",
   "img": "images/unit1/2018/q03.webp",
@@ -398,7 +398,7 @@
   "q": 4,
   "marks": 8,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "4. Clearly showing each step, simplify the following expression using Boolean identities and rules:\n\nA.( ¯A + B) +  ¯C.(A + B) + A.(¯B + C) +  ¯B.B\n[8]",
   "img": "images/unit1/2018/q04.webp",
@@ -411,7 +411,7 @@
   "q": 5,
   "marks": 9,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "5. (a) Convert 3116 and 6D16 into binary numbers and add them together using binary addition.\n[3]\n(b) (i) In a certain computer system, real numbers are stored in floating point form using\ntwo’s complementation, a 12 bit mantissa and a 4 bit exponent.\n\nConvert the number 16.12510 into this floating point form. [3]\n(ii) In a different computer system, real numbers are stored in floating point form using\ntwo’s complementation, a 5 bit mantissa and a 3 bit exponent.\n\nShowing your workings, calculate the largest positive denary number that this\ncomputer system can store. [3]",
   "img": "images/unit1/2018/q05.webp",
@@ -424,7 +424,7 @@
   "q": 6,
   "marks": 5,
   "topics": [
-   "Data Structures"
+   "5. Data structures"
   ],
   "text": "6. PhoneRecycle allows customers to trade in their handsets in return for vouchers that can be\nspent in other retail stores.\n\nThe total number of handsets traded-in with each member of staff is recorded each month as\nshown in the grid below:\n\nTotal number of handsets recycled each month Staff\nCode Jan Feb Mar Apr May …\n001 34 43 23 51 … …\n002 26 47 54 14 … …\n003 … … … … … …\n… … … … … … …\n\n(a) State the full name of this type of data structure and state why this structure is the most\nappropriate for PhoneRecycle. [2]\n(b) State the most suitable data type for this structure. [1]\n(c) PhoneRecycle also stores customer details. State the most suitable data structure to\nstore this information and justify your choice. [2]",
   "img": "images/unit1/2018/q06.webp",
@@ -437,7 +437,7 @@
   "q": 7,
   "marks": 5,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "7. Certain central processing units (CPUs) use parallel processing and caching to improve\nperformance.\n\nExplain parallel processing and caching in a CPU. [5]",
   "img": "images/unit1/2018/q07.webp",
@@ -450,7 +450,7 @@
   "q": 8,
   "marks": 8,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "8. EuroTravel is a travel agency that offers its customers the option of purchasing foreign currency.\n\nAssume the conversion from pounds (£) into euros (€) is:\n\n£1.00 = € 1.14\n\nEuroTravel wants to be able to enter a value in pounds and provide its customers with a\nconversion into euros for each value £5 below and £5 above the initial value input.\n\nFor example, if the user inputs £500.00, the algorithm will output:\n\n£495.00 = € 564.30\n£496.00 = € 565.44\n£497.00 = € 566.58\n£498.00 = € 567.72\n£499.00 = € 568.86\n£500.00 = € 570.00\n£501.00 = € 571.14\n£502.00 = € 572.28\n£503.00 = € 573.42\n£504.00 = € 574.56\n£505.00 = € 575.70\n\nWrite an algorithm for EuroTravel to meet these requirements, using pseudo-code.\n\nYour algorithm should output a suitable error message for any data entered that is not a number.\n\nYour algorithm should be written using self-documenting identifiers. [8]",
   "img": "images/unit1/2018/q08.webp",
@@ -463,7 +463,7 @@
   "q": 9,
   "marks": 9,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "9. Two different types of search algorithm are linear search and binary search.\n\n(a) Explain how these search algorithms operate. [6]\n(b) Describe appropriate circumstances for the use of each search algorithm. [3]",
   "img": "images/unit1/2018/q09.webp",
@@ -476,7 +476,7 @@
   "q": 10,
   "marks": 11,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "10. The following bubble sort algorithm attempts to sort integers stored in myArray, but contains an\nerror.\n\n1 Start Procedure SortMyArray\n2 n is integer\n3 temp is integer\n4 swapped is boolean\n5\n6 set n = length(myArray) {returns the length of myArray}\n7 repeat\n8 set swapped = FALSE\n9 for i = 0 to (n – 1)\n10 if myArray[i] < myArray[i + 1] then\n11 temp = myArray[i + 1]\n12 myArray[i + 1] = myArray[i]\n13 myArray[i] = temp\n14 swapped = TRUE\n15 end if\n16 end for\n17 until (swapped = TRUE)\n18\n19 End Procedure\n\n(a) Suggest appropriate test data to dry-run this type of algorithm in order to identify possible\nerrors. [3]\n\nTest Data Set 1\n\nTest Data Set 2\n\nTest Data Set 3\n\n(b) Describe how a bubble sort algorithm should operate. [2]\n(c) Explain why the bubble sort algorithm in this question will fail. [2]\n(d) Suggest a suitable change that could be made to the algorithm to overcome this problem.\n[1]\n(e) Name and describe a different sort algorithm. [3]",
   "img": "images/unit1/2018/q10.webp",
@@ -489,8 +489,7 @@
   "q": 11,
   "marks": 11,
   "topics": [
-   "The Operating System",
-   "Types of Software"
+   "8. The operating system"
   ],
   "text": "11. Operating systems manage computer resources and provide users with a range of utility\nsoftware.\n\n(a) Explain the use of a range of utility software in computer systems. [5]\n(b) Explain how an operating system manages computer resources. [6]",
   "img": "images/unit1/2018/q11.webp",
@@ -503,7 +502,7 @@
   "q": 12,
   "marks": 8,
   "topics": [
-   "Types of Software"
+   "14. The need for different types of software systems and their attributes"
   ],
   "text": "12. Compare bespoke and off-the-shelf software. [8]",
   "img": "images/unit1/2018/q12.webp",
@@ -516,7 +515,8 @@
   "q": 13,
   "marks": 11,
   "topics": [
-   "Systems Analysis"
+   "11. Systems analysis",
+   "14. The need for different types of software systems and their attributes"
   ],
   "text": "13. An analyst has been commissioned to produce a new computer based system for weather\nforecasting.\nDiscuss the purpose of a feasibility study and describe the processes that an analyst would\ncarry out during a feasibility study.\nDescribe the role of the computer in weather forecasting. [11]",
   "img": "images/unit1/2018/q13.webp",
@@ -529,7 +529,7 @@
   "q": 1,
   "marks": 4,
   "topics": [
-   "Data Transmission"
+   "1. Hardware and communication"
   ],
   "text": "1. (a) Define the term Internet. [1]\n(b) Describe the use of the following networking protocols:\n\n(i) Universal Datagram Protocol (UDP). [1]\n(ii) Dynamic Host Configuration Protocol (DHCP). [1]\n(iii) Simple Mail Transfer Protocol (SMTP). [1]",
   "img": "images/unit1/2019/q01.webp",
@@ -542,7 +542,7 @@
   "q": 2,
   "marks": 6,
   "topics": [
-   "Principles of Programming"
+   "9. Algorithms and programs"
   ],
   "text": "2. This is an algorithm which should have four outputs, a, b, c and d. The algorithm does not work\nas intended.\n\n1 define myFunction\n2 declare c as integer\n3 declare d as integer\n4 set c = 3\n5 set d = 4\n6 end myFunction\n7\n8 Start MainProg\n9 declare a as integer\n10 declare b as integer\n11\n12 set a = 0\n13\n14 if a = 0 then\n15 set b = 1\n16 end if\n17\n18 call myFunction\n19\n20 output a\n21 output b\n22 output c\n23 output d\n24\n25 End MainProg\n\n(a) State the outputs that this algorithm will give. [2]\n(b) Explain why this algorithm does not work as intended. [4]",
   "img": "images/unit1/2019/q02.webp",
@@ -555,7 +555,7 @@
   "q": 3,
   "marks": 6,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "3. Apart from buses, describe the function of three main components in a contemporary\nVon Neumann type CPU architecture. [6]",
   "img": "images/unit1/2019/q03.webp",
@@ -568,7 +568,7 @@
   "q": 4,
   "marks": 10,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "4. Files A and B are stored on an external hard disk drive (HDD).\n\nFile A File B\n\n(a) Describe the functional characteristics of a HDD. [5]\n(b) (i) Explain why there would be a difference in disk access speeds when loading\nFile A and File B into main memory. [3]\n(ii) An alternative secondary storage medium which does not have the same issue as\nquestion (b)(i) is a Solid State Drive (SSD). Explain why this is the case. [2]",
   "img": "images/unit1/2019/q04.webp",
@@ -581,7 +581,7 @@
   "q": 5,
   "marks": 3,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "5. Give the simplest Boolean expression for each truth table.\n\n(a) [1] Input Output\nA B C\n0 0 0\n1 0 1\n0 1 0\n1 1 0\n(b) [1] Input Output\nP Q R\n0 0 1\n1 0 0\n0 1 0\n1 1 0\n(c) [1] Input Output\nX Y Z\n0 0 1\n1 0 0\n0 1 0\n1 1 1",
   "img": "images/unit1/2019/q05.webp",
@@ -594,7 +594,7 @@
   "q": 6,
   "marks": 5,
   "topics": [
-   "Principles of Programming"
+   "9. Algorithms and programs"
   ],
   "text": "6. Parameters can be passed to procedures by reference.\n\n(a) Explain what is meant by the term parameter and how passing parameters by reference\nworks. [2]\n(b) Describe another method for passing parameters to a procedure. [2]\n(c) Give one disadvantage of passing parameters by reference. [1]",
   "img": "images/unit1/2019/q06.webp",
@@ -607,8 +607,8 @@
   "q": 7,
   "marks": 11,
   "topics": [
-   "Organisation of Data",
-   "The Operating System"
+   "6. Organisation of data",
+   "8. The operating system"
   ],
   "text": "7. (a) Draw a clearly labelled diagram that shows how a transaction file and master file are used\nduring an update. [4]\n(b) Describe the data used and the organisation of transaction files and a master file for an\napplication of your choice. [4]\n(c) Describe the most suitable mode of operation for your chosen application. [3]",
   "img": "images/unit1/2019/q07.webp",
@@ -621,7 +621,7 @@
   "q": 8,
   "marks": 6,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "8. Clearly showing each step, simplify the following Boolean expression using Boolean algebra\nand identities: [6]\n\nA.(B + C) + A.(0 + Ā) + B.(1 + C)",
   "img": "images/unit1/2019/q08.webp",
@@ -634,7 +634,8 @@
   "q": 9,
   "marks": 6,
   "topics": [
-   "Data Security & Integrity"
+   "6. Organisation of data",
+   "16. Data security and integrity processes"
   ],
   "text": "9. Describe methods used in file security to prevent accidental data loss from computer systems.\n[6]",
   "img": "images/unit1/2019/q09.webp",
@@ -647,7 +648,7 @@
   "q": 10,
   "marks": 13,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "10. Two different types of search algorithm are binary search and linear search.\n\n(a) The following is a binary search algorithm.\n\n1 declare myArray[0 to 10]\n2 declare start is integer\n3 declare end is integer\n4 declare found is Boolean\n5 declare mid is integer\n6\n7 set start = 0\n8 set end = 10\n9 set found = FALSE\n10\n11 input searchValue\n12\n13 repeat\n14 set mid = (start + end) DIV 2\n15 if searchValue = myArray[mid] then\n16 set found = TRUE\n17 Output \"searchValue found at position\", mid\n18 end if\n19\n20 if searchValue > myArray[mid] then\n21 set start = mid + 1\n22 end if\n23\n24 if searchValue < myArray[mid] then\n25 set end = mid – 1\n26 end if\n27\n28 until (found = TRUE) OR (end < start)\n\nBy crossing out or shading the discarded elements in the diagram below, show how the algorithm\nwill reduce the part of the array being searched at each repetition.\n\nsearchValue = 22 [3]\n\n(0) (1) (2) (3) (4) (5) (6) (7) (8) (9) (10)\n\nOriginal Data 12 22 27 31 38 54 63 71 73 87 92\n\nRepetition 1 12 22 27 31 38 54 63 71 73 87 92\n\nRepetition 2 12 22 27 31 38 54 63 71 73 87 92\n\nRepetition 3 12 22 27 31 38 54 63 71 73 87 92\n\nmyArray\n(b) Write a linear search algorithm, using pseudo-code, for the following array.\n\n(1) (2) (3) (4) (5)\n\n45 12 98 54 56\n\nmyArray\n\nYour algorithm should output the position of the searchValue if it is found or a suitable message\nif the searchValue is not found.\n\nYour algorithm should be written using self-documenting identifiers. [8]\n(c) Describe an appropriate circumstance for the use of each search type. [2]",
   "img": "images/unit1/2019/q10.webp",
@@ -660,7 +661,7 @@
   "q": 11,
   "marks": 13,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "11. (a) Convert 6C16 and AF16 into binary and add them together using binary addition. [3]\n(b) In a certain computer system, real numbers are stored in normalised floating-point form\nusing a positive 4 bit mantissa and a positive 4 bit exponent.\n\nMantissa Exponent\n•\n\nCalculate the denary range of positive real numbers that can be stored in this normalised\nfloating-point form.\n\nShow all your workings. [6]\n(c) Give the advantages of representing numbers in integer form and in floating-point form.\n[4]",
   "img": "images/unit1/2019/q11.webp",
@@ -673,7 +674,7 @@
   "q": 12,
   "marks": 6,
   "topics": [
-   "Systems Analysis"
+   "11. Systems analysis"
   ],
   "text": "12. Describe the different methods of investigation used by a systems analyst. [6]",
   "img": "images/unit1/2019/q12.webp",
@@ -686,7 +687,7 @@
   "q": 13,
   "marks": 11,
   "topics": [
-   "Database Systems"
+   "7. Database systems"
   ],
   "text": "13. Discuss the advantages of using database systems and their associated features to store\ndata. [11]",
   "img": "images/unit1/2019/q13.webp",
@@ -699,7 +700,7 @@
   "q": 1,
   "marks": 4,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "1. Describe the fetch-decode-execute cycle showing how data can be read from RAM into\nregisters. Your answer should make reference to the MAR, MDR, PC and CIR. [4]",
   "img": "images/unit1/2022/q01.webp",
@@ -712,7 +713,7 @@
   "q": 2,
   "marks": 8,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "2. Describe the use of the following contemporary methods for input and their associated\ndevices. Your answer should include their benefits and drawbacks.\n\n(a) Voice input [4]\n(b) Touch input [4]",
   "img": "images/unit1/2022/q02.webp",
@@ -725,7 +726,7 @@
   "q": 3,
   "marks": 8,
   "topics": [
-   "Data Transmission"
+   "3. Data transmission"
   ],
   "text": "3. (a) Explain the role of multiplexing on a network. [2]\n(b) Describe the contents of a typical TCP/IP data packet. [6]",
   "img": "images/unit1/2022/q03.webp",
@@ -738,7 +739,7 @@
   "q": 4,
   "marks": 19,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "4. (a) State the meaning of the term “word”. [1]\n(b) Convert the hexadecimal numbers AE16 and 1B16 into binary and, using binary addition,\ncalculate the number that would result from adding them.\nConvert your answer into denary.\n\nYou must show all of your working. [5]\n(c) Show how −3910 would be represented using sign/magnitude and how it would be\nrepresented using two’s complement representation in an 8 bit register. [2]\n(d) In a certain computer system, real numbers are stored in normalised floating point form\nusing two’s complementation, an 8 bit mantissa and a 3 bit exponent.\n\n(i) The following is a floating point representation of a real number:\n\n0.1110100 010\n\nCalculate the denary value of the mantissa and exponent, and convert this floating\npoint number into a denary number. [3]\n(ii) Showing your workings, calculate the largest positive denary number that this\ncomputer system can store. [3]\n(e) Using the number 111.101102, describe truncation and rounding to two binary places,\nand their effect upon accuracy in terms of their absolute errors. State which method is\nmore accurate. [5]",
   "img": "images/unit1/2022/q04.webp",
@@ -751,7 +752,7 @@
   "q": 5,
   "marks": 6,
   "topics": [
-   "Organisation of Data"
+   "6. Organisation of data"
   ],
   "text": "5. Explain the difference between fixed and variable length records. [6]",
   "img": "images/unit1/2022/q05.webp",
@@ -764,8 +765,8 @@
   "q": 6,
   "marks": 7,
   "topics": [
-   "Database Systems",
-   "Organisation of Data"
+   "6. Organisation of data",
+   "7. Database systems"
   ],
   "text": "6. (a) Describe the benefits of user groups having different views of database data.\nDescribe how these views may be varied for each user group. [6]\n(b) Describe the need for archiving files. [1]",
   "img": "images/unit1/2022/q06.webp",
@@ -778,8 +779,8 @@
   "q": 7,
   "marks": 8,
   "topics": [
-   "Algorithms & Programs",
-   "Data Structures"
+   "5. Data structures",
+   "9. Algorithms and programs"
   ],
   "text": "7. The following user login details are stored in a two-dimensional string array called\nloginDetails.\n\nUsername Password Full name\n[0] [1] [2]\n\n[0] MurahanA 152599 Alice Murahan\n\n[1] JonesT p@ssword12134 Tim Jones\n\n[2] MurrayB Fred1985 Benjamin Murray\n\n[3] AliZ 1234 Zaheer Ali\n\n[4] DaviesD #12356! Denzil Davies\n\nWrite an algorithm, using pseudo-code, which will allow a user to enter a username and\npassword to login.\nIf the user has logged in successfully, then a suitable welcome message should be displayed\nfollowed by their full name.\nYour algorithm should output a suitable error message if the password entered is incorrect or if\nthe username is not found.\nYour algorithm should be written using self-documenting identifiers. [8]",
   "img": "images/unit1/2022/q07.webp",
@@ -792,7 +793,7 @@
   "q": 8,
   "marks": 4,
   "topics": [
-   "The Operating System"
+   "8. The operating system"
   ],
   "text": "8. Describe a suitable mode of operation for producing payslips in a payroll application. [4]",
   "img": "images/unit1/2022/q08.webp",
@@ -805,7 +806,7 @@
   "q": 9,
   "marks": 5,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "9. Clearly showing each step, simplify the following Boolean expression:\n( A+ B ).(A+C) + B.B [5]",
   "img": "images/unit1/2022/q09.webp",
@@ -818,7 +819,7 @@
   "q": 10,
   "marks": 8,
   "topics": [
-   "Principles of Programming"
+   "9. Algorithms and programs"
   ],
   "text": "10. The following algorithm calculates the area of a circle for a radius input by the user.\n\n1 StarProc areaOfCircle\n2 A is real\n3 B is real\n4 C is real\n5\n6 set C = 3.14\n7\n8 output \"Please enter the radius\"\n9\n10 input A\n11\n12 B = C * (A * A)\n13\n14 output \"The Area is \", B\n15\n16 End Proc\n\n(a) Identify and define the following terms in the algorithm above.\n\n(i) Constant. [2]\n(ii) Variable. [2]\n(b) Describe why the use of self-documenting identifiers is important in programs and\nsuggest suitable changes that you would make to the algorithm above to achieve this. [4]",
   "img": "images/unit1/2022/q10.webp",
@@ -831,7 +832,7 @@
   "q": 11,
   "marks": 8,
   "topics": [
-   "Principles of Programming"
+   "10. Principles of programming"
   ],
   "text": "11. Describe the distinguishing features of the following different types of programming paradigms.\n\n(a) Procedural. [4]\n(b) Mark-up. [4]",
   "img": "images/unit1/2022/q11.webp",
@@ -844,7 +845,7 @@
   "q": 12,
   "marks": 4,
   "topics": [
-   "Data Security & Integrity"
+   "16. Data security and integrity processes"
   ],
   "text": "12. Describe the difference between malicious and accidental damage to data and identify one\nsituation where each could occur. [4]",
   "img": "images/unit1/2022/q12.webp",
@@ -857,7 +858,8 @@
   "q": 13,
   "marks": 11,
   "topics": [
-   "Economic, Moral & Legal"
+   "14. The need for different types of software systems and their attributes",
+   "17. Economic, moral, legal, ethical and cultural issues relating to computer science"
   ],
   "text": "13. Explain the purpose of expert systems and describe the possible effects of these systems on\nthe nature of employment in wider society.\n\nDiscuss their general benefits and drawbacks. [11]",
   "img": "images/unit1/2022/q13.webp",
@@ -870,7 +872,7 @@
   "q": 1,
   "marks": 8,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "1. (a) Complete the table. [6]\n\nStorage Requirements Data Type Example Data (in bits)\n\nCharacter (ASCII) b\n\nBoolean b\n\nShort Integer b\n\n(b) Describe how character sets are used in a computer system. [2]",
   "img": "images/unit1/2023/q01.webp",
@@ -883,7 +885,7 @@
   "q": 2,
   "marks": 8,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "2. A certain single-core processor will process the following calculation in seven steps:\n\nY = (4 × 5) + (1 × 6) + (5 × 3) + (3 × 2)\n\nStep 1: Y = 20 + (1 × 6) + (5 × 3) + (3 × 2)\nStep 2: Y = 20 + 6 + (5 × 3) + (3 × 2)\nStep 3: Y = 20 + 6 + 15 + (3 × 2)\nStep 4: Y = 20 + 6 + 15 + 6\nStep 5: Y = 26 + 15 + 6\nStep 6: Y = 41 + 6\nStep 7: Y = 47\n\n(a) (i) Describe, showing each step, how a quad-core processor would process the\ncalculation. [3]\n(ii) State the name given to this method of processing data. [1]\n(b) Identify and state the purpose of four components in a CPU. [4]\n\nComponent 1\nComponent 2\nComponent 3\nComponent 4",
   "img": "images/unit1/2023/q02.webp",
@@ -896,7 +898,7 @@
   "q": 3,
   "marks": 3,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "3. The following data is stored in an 8 bit register:\n\n1 0 1 1 1 0 0 0\n\nDemonstrate how the state of the most significant bit can be determined using a logical\noperation. [3]",
   "img": "images/unit1/2023/q03.webp",
@@ -909,7 +911,7 @@
   "q": 4,
   "marks": 9,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "4. (a) Explain, with reference to the functional characteristics of a Hard Disk Drive (HDD), how\nperformance is affected by data fragmentation. [6]\n(b) Describe how the effect of fragmentation can be reduced on a HDD. [3]",
   "img": "images/unit1/2023/q04.webp",
@@ -922,7 +924,7 @@
   "q": 5,
   "marks": 10,
   "topics": [
-   "Data Transmission"
+   "1. Hardware and communication"
   ],
   "text": "5. (a) State what is meant by the term handshaking. [1]\n(b) Explain the importance of having networking standards. [3]\n(c) Name two standard networking protocols and describe their function and importance.\n[6]\n\nProtocol 1\nProtocol 2",
   "img": "images/unit1/2023/q05.webp",
@@ -935,7 +937,7 @@
   "q": 6,
   "marks": 6,
   "topics": [
-   "Data Transmission"
+   "3. Data transmission"
   ],
   "text": "6. Describe simplex, half duplex and full duplex data transmission methods and give an example\nuse for each. [6]\n\nSimplex\nHalf duplex\nFull duplex",
   "img": "images/unit1/2023/q06.webp",
@@ -948,7 +950,7 @@
   "q": 7,
   "marks": 8,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "7. The area and circumference of a circle can be calculated using the following formulae:\n\nArea of a circle Circumference of a circle\nA = πr 2 C 2 r\n\nWhere π = 3.14 and r = radius.\n\nWrite an algorithm, using pseudo-code, which will allow a user to enter the radius to calculate\nthe area and circumference of a circle. The values input should be in metres, but the output\nshould be converted into centimetres (1 m2 = 10,000 cm2 and 1 m = 100 cm).\n\nFor example:\n\nInput Output\nr = 1.5 (metres) A = 70650 cm2\nC = 942.0 cm\n\nYour algorithm should output a suitable error message if the value entered is not valid.\n\nYour algorithm should be written using self-documenting identifiers. [8]",
   "img": "images/unit1/2023/q07.webp",
@@ -961,7 +963,7 @@
   "q": 8,
   "marks": 7,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "8. Clearly showing each step, simplify the following expression using only Boolean identities and\nrules:\nQ.(P + Q) + P.(1+ R) + Q.(P.P) [7]",
   "img": "images/unit1/2023/q08.webp",
@@ -974,7 +976,7 @@
   "q": 9,
   "marks": 6,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "9. (a) The following data is stored in myArray.\nmyArray\n\n1 2 5 6 8 11 14\n\n(0) (1) (2) (3) (4) (5) (6)\n\nWrite down the order in which each number will be accessed when performing the\nfollowing types of search for 14.\n\nYou may not need to use all the boxes given.\n\n(i) Linear search. [2]\n\n1st 2nd 3rd 4th 5th 6th 7th\n\n(ii) Binary search. [2]\n\n1st 2nd 3rd 4th 5th 6th 7th\n\n(b) Give one advantage and one disadvantage of a binary search over a linear search. [2]",
   "img": "images/unit1/2023/q09.webp",
@@ -987,7 +989,7 @@
   "q": 10,
   "marks": 6,
   "topics": [
-   "Data Representation"
+   "9. Algorithms and programs"
   ],
   "text": "10. Describe the principles of data compression algorithms. [6]",
   "img": "images/unit1/2023/q10.webp",
@@ -1000,8 +1002,8 @@
   "q": 11,
   "marks": 8,
   "topics": [
-   "Data Structures",
-   "Database Systems"
+   "5. Data structures",
+   "6. Organisation of data"
   ],
   "text": "11. (a) Describe the term data structure and why data structures are used in computing. [2]\n(b) Information about films is stored in a table.\n\nFilmID Title Certificate Genre\n\n1 End in Justice 18 Horror\n\n2 Inferno of Retaliation 12 Action\n\n3 Mission Mercury 15 Sci-fi\n\n4 Boy of an Angel PG Romcom\n\n… … … …\n\nDescribe each of the following using examples from the table:\n\n(i) Field. [2]\n(ii) Record. [2]\n(iii) Primary key. [2]",
   "img": "images/unit1/2023/q11.webp",
@@ -1014,7 +1016,7 @@
   "q": 12,
   "marks": 6,
   "topics": [
-   "Organisation of Data"
+   "6. Organisation of data"
   ],
   "text": "12. Describe sequential files and how records are added to them. [6]",
   "img": "images/unit1/2023/q12.webp",
@@ -1027,7 +1029,7 @@
   "q": 13,
   "marks": 3,
   "topics": [
-   "Systems Analysis"
+   "11. Systems analysis"
   ],
   "text": "13. Describe, giving an example, one type of maintenance performed on a computer program. [3]",
   "img": "images/unit1/2023/q13.webp",
@@ -1040,7 +1042,7 @@
   "q": 14,
   "marks": 12,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "14. Andrew is considering using three different methods for storing positive numbers, using two’s\ncomplementation, in a computer system.\n\nMETHOD 1 METHOD 2 METHOD 3\n\nStore numbers as an Store real numbers Store real numbers\ninteger using an 8 bit in normalised in normalised\nregister. floating-point floating-point\nform, using a 5 bit form, using a 4 bit\nmantissa and a 3 bit mantissa and a 4 bit\nexponent. exponent.\n\nCalculate the denary range (highest and lowest) of numbers that can be stored by each\nmethod. Compare the advantages of representing numbers in integer and floating-point forms.\n[12]",
   "img": "images/unit1/2023/q14.webp",
@@ -1053,7 +1055,7 @@
   "q": 1,
   "marks": 6,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "1. Draw a truth table for the following Boolean expression: [6]\n\nX = P Q + R. (P + Q ) ⨁",
   "img": "images/unit1/2024/q01.webp",
@@ -1066,7 +1068,7 @@
   "q": 2,
   "marks": 8,
   "topics": [
-   "Data Transmission"
+   "3. Data transmission"
   ],
   "text": "2. (a) Describe the typical contents of a TCP/IP packet. [5]\n(b) Explain network collisions, how they are detected, and dealt with. [3]",
   "img": "images/unit1/2024/q02.webp",
@@ -1079,7 +1081,7 @@
   "q": 3,
   "marks": 8,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "3. Clearly showing each step, simplify the following Boolean expression: [8]\n\nA. (B + C) + C. (A + C) + B. (B + A )",
   "img": "images/unit1/2024/q03.webp",
@@ -1092,7 +1094,7 @@
   "q": 4,
   "marks": 8,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "4. (a) Describe the term ‘word length’ in relation to a CPU. [1]\n(b) Convert the denary number 2710 and the hexadecimal number 7E16 into two 8-bit binary\nnumbers. Add the two numbers together using binary addition, leaving your answer in\nbinary.\n\nYou must show all of your workings. [4]\n(c) Using the binary number 101.01012, demonstrate truncation to one binary place, and calculate the effect upon accuracy in terms of relative error. [3]",
   "img": "images/unit1/2024/q04.webp",
@@ -1105,7 +1107,7 @@
   "q": 5,
   "marks": 8,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "5. A builders’ merchant wants to convert imperial measurements for length (inches) into metric\nmeasurements.\n\nThe conversion from inches into metric measurements is as follows:\n\n1 inch = 2.54 cm\n1 inch = 0.0254 m\n\nWrite an algorithm, using pseudo-code, that will allow a user to input:\n• the imperial measurement (in inches)\n• whether the output is to be in cm or m.\n\nAs the number of values to be input is unknown, your algorithm should terminate when a user\ninputs a rogue value less than 0.0.\n\nYour algorithm should output a suitable error message for any measurement entered that is\nnot a real data type, for example a, B, z, @.\n\nYour algorithm should be written using self-documenting identifiers. [8]",
   "img": "images/unit1/2024/q05.webp",
@@ -1118,7 +1120,7 @@
   "q": 6,
   "marks": 6,
   "topics": [
-   "Organisation of Data"
+   "6. Organisation of data"
   ],
   "text": "6. Describe the difference between fixed and variable length records. Give an example of data\nthat could be contained in each. [6]",
   "img": "images/unit1/2024/q06.webp",
@@ -1131,7 +1133,7 @@
   "q": 7,
   "marks": 6,
   "topics": [
-   "Organisation of Data"
+   "6. Organisation of data"
   ],
   "text": "7. Explain the difference between sequential and indexed sequential file access. [6]",
   "img": "images/unit1/2024/q07.webp",
@@ -1144,7 +1146,7 @@
   "q": 8,
   "marks": 4,
   "topics": [
-   "Data Security & Integrity"
+   "16. Data security and integrity processes"
   ],
   "text": "8. Describe computer-based processes that protect the security of data. [4]",
   "img": "images/unit1/2024/q08.webp",
@@ -1157,7 +1159,7 @@
   "q": 9,
   "marks": 8,
   "topics": [
-   "Principles of Programming"
+   "9. Algorithms and programs"
   ],
   "text": "9. Consider the constructs in the following algorithm.\nNote: there is no need to dry-run the algorithm.\n\nSTART\n\nfactor = 2\ni = 0\n\ninput num\n\nYes\nif i MOD 2 = 0 num = num * factor\n\nNo\n\nYes num = num + i\n\ni = i + 1\n\nwhile (i <= 10)\n\nNo\n\noutput num\n\nEND\nIdentify and describe the purpose of the following constructs in the algorithm:\n\n(a) Constant. [2]\n(b) Variable. [2]\n(c) Selection. [2]\n(d) Repetition. [2]",
   "img": "images/unit1/2024/q09.webp",
@@ -1170,7 +1172,7 @@
   "q": 10,
   "marks": 8,
   "topics": [
-   "Principles of Programming"
+   "10. Principles of programming"
   ],
   "text": "10. Object-oriented programming is a paradigm that organises code into reusable, modular\nobjects that can interact with each other to accomplish specific tasks.\n\nConsider the following class diagram for a school:\n\nPerson\n#firstName : String\n#surname : String\n#homeAddress : String\n#onRoll : Boolean\n+setFirstName(string)\n+setSurname(String)\n#setHomeAddress(String)\n#setOnRoll(Boolean)\n\nPupil Staff\n-pupilID : Integer #StaffID : Integer\n#telephoneNumber : String -parkingPermitHolder : Boolean\n-emergencyContact : String\n+setPupilID(Integer) +setStaffID(Integer)\n+setTelephoneNumber(String) +getStaffID() : Integer\n+getEmergencyContact() : String\n\n(a) Describe the relationship between an object and a class. [2]\n(b) Give one example for each of the following from the class diagram opposite.\n\n(i) Super class. [1]\n(ii) Sub class. [1]\n(iii) Method that does not require a parameter. [1]\n(c) Describe the difference between public, private and protected methods. [3]",
   "img": "images/unit1/2024/q10.webp",
@@ -1183,7 +1185,7 @@
   "q": 11,
   "marks": 8,
   "topics": [
-   "Systems Analysis"
+   "11. Systems analysis"
   ],
   "text": "11. Describe the contents and use made of the following documentation:\n\n(a) User documentation. [4]\n(b) Maintenance documentation. [4]",
   "img": "images/unit1/2024/q11.webp",
@@ -1196,7 +1198,7 @@
   "q": 12,
   "marks": 6,
   "topics": [
-   "Software Engineering (IDE)"
+   "12. Software engineering"
   ],
   "text": "12. Explain the role of Integrated Development Environment (IDE) tools in developing and\ndebugging programs. [6]",
   "img": "images/unit1/2024/q12.webp",
@@ -1209,7 +1211,7 @@
   "q": 13,
   "marks": 6,
   "topics": [
-   "Program Construction"
+   "13. Program construction"
   ],
   "text": "13. Describe the following stages in the compilation process:\n\n(a) Lexical analysis. [3]\n(b) Semantic analysis. [3]",
   "img": "images/unit1/2024/q13.webp",
@@ -1222,7 +1224,7 @@
   "q": 14,
   "marks": 10,
   "topics": [
-   "The Operating System"
+   "8. The operating system"
   ],
   "text": "14. Describe the role of the operating system in providing a user interface and managing hardware\nresources. [10]",
   "img": "images/unit1/2024/q14.webp",
@@ -1235,7 +1237,7 @@
   "q": 1,
   "marks": 6,
   "topics": [
-   "Hardware & Communication"
+   "1. Hardware and communication"
   ],
   "text": "1. Input devices facilitate interaction with a computer system.\n\nChoose two applications and describe the use of a different input device for each application.\nGive one advantage and one disadvantage for each input device. [6]",
   "img": "images/unit1/2025/q01.webp",
@@ -1248,7 +1250,7 @@
   "q": 2,
   "marks": 4,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "2. Complete the missing column headings in this truth table by adding the correct Boolean\nexpressions. [4]\n\nA B C\n\n0 0 0 1 1 0 1\n\n0 1 0 1 1 1 0\n\n1 0 0 0 1 0 1\n\n1 1 0 0 1 0 1\n\n0 0 1 1 0 0 0\n\n0 1 1 1 0 1 1\n\n1 0 1 0 0 0 0\n\n1 1 1 0 0 0 0",
   "img": "images/unit1/2025/q02.webp",
@@ -1261,7 +1263,7 @@
   "q": 3,
   "marks": 11,
   "topics": [
-   "Data Transmission"
+   "3. Data transmission"
   ],
   "text": "3. (a) Describe two advantages and two disadvantages of parallel transmission over serial\ntransmission. [4]\n(b) Describe what happens when more than one data packet is detected on a bus network\nsimultaneously. [2]\n(c) Explain how a packet is routed on a packet-switched network. [5]",
   "img": "images/unit1/2025/q03.webp",
@@ -1274,7 +1276,7 @@
   "q": 4,
   "marks": 9,
   "topics": [
-   "Data Representation"
+   "4. Data representation and data types"
   ],
   "text": "4. (a) Showing your workings, use binary addition to add 01011.0102 and 01101.1012. Convert your answer into denary. [3]\n(b) State the effect of truncation and rounding to one decimal place in your answer to 4(a).\nCalculate the relative and absolute error that would result from each method. [6]",
   "img": "images/unit1/2025/q04.webp",
@@ -1287,7 +1289,7 @@
   "q": 5,
   "marks": 6,
   "topics": [
-   "Logical Operations"
+   "2. Logical operations"
   ],
   "text": "5. Simplify the given Boolean expression using only Boolean identities and rules, clearly showing\neach step.\n\nDo not use truth tables for this simplification. [6]\n― ― (C + B) . (B + C) + A . (1 + C)",
   "img": "images/unit1/2025/q05.webp",
@@ -1300,9 +1302,9 @@
   "q": 6,
   "marks": 15,
   "topics": [
-   "Organisation of Data",
-   "The Operating System",
-   "Database Systems"
+   "6. Organisation of data",
+   "7. Database systems",
+   "8. The operating system"
   ],
   "text": "6. A payroll system uses a master file and a transaction file to generate a payslip.\n\nUpdated Master file\nmaster file\n\nUpdate master record with\ncorrect transaction record\n\nSorted\ntransaction Error file\nfile\n\nPayslip\n\n(a) Complete the data structure design for the files used in this application by:\n• completing any missing field names\n• clearly marking any key fields\n• suggesting a different suitable validation technique for one field in each file. [5]\n\nMASTER FILE\n\nPrimary Key Field name Data type Validation (Y/N)\n\nInteger\n\nFirst name String\n\nSurname String\n\nAddress String\n\nJob title String\n\nDate of birth Date / Time\n\nTax code String\n\nGross pay to date Real\n\nNet pay to date Real\n\nHoliday pay to date Real\n\nSick pay to date Real\n\nOvertime pay to date Real\nSORTED TRANSACTION FILE\n\nPrimary Key Field name Data type Validation (Y/N)\n\nInteger\n\nDate Date / Time\n\nHours worked Real\n\nGross pay Real\n\nNet pay Real\n\nHoliday pay Real\n\nSick pay Real\n\nOvertime pay Real\n(b) Describe the most suitable mode of operation for this application. [4]\n(c) Discuss the benefits of a relational database system over a flat file database system. [6]",
   "img": "images/unit1/2025/q06.webp",
@@ -1315,7 +1317,7 @@
   "q": 7,
   "marks": 7,
   "topics": [
-   "The Operating System"
+   "8. The operating system"
   ],
   "text": "7. Discuss various ways in which an operating system provides an interface between the user\nand the hardware. [7]",
   "img": "images/unit1/2025/q07.webp",
@@ -1328,7 +1330,7 @@
   "q": 8,
   "marks": 10,
   "topics": [
-   "Principles of Programming"
+   "9. Algorithms and programs"
   ],
   "text": "8. Programmers make use of a range of constructs and features.\n\n(a) Describe the terms variable and parameter. [6]\n(b) Describe the scope and lifetime of variables used in a program. [4]",
   "img": "images/unit1/2025/q08.webp",
@@ -1341,7 +1343,7 @@
   "q": 9,
   "marks": 8,
   "topics": [
-   "Algorithms & Programs"
+   "9. Algorithms and programs"
   ],
   "text": "9. Write an algorithm, using pseudo-code, which converts an 8-bit binary number into denary.\nYour algorithm should include a suitable validation check. [8]",
   "img": "images/unit1/2025/q09.webp",
@@ -1354,7 +1356,7 @@
   "q": 10,
   "marks": 6,
   "topics": [
-   "Systems Analysis"
+   "11. Systems analysis"
   ],
   "text": "10. Describe the difference between alpha and beta testing in system development. [6]",
   "img": "images/unit1/2025/q10.webp",
@@ -1367,7 +1369,7 @@
   "q": 11,
   "marks": 6,
   "topics": [
-   "Software Engineering (IDE)"
+   "12. Software engineering"
   ],
   "text": "11. Explain how different Integrated Development Environment (IDE) tools are used in debugging\nprograms. [6]",
   "img": "images/unit1/2025/q11.webp",
@@ -1380,7 +1382,7 @@
   "q": 12,
   "marks": 12,
   "topics": [
-   "Program Construction"
+   "13. Program construction"
   ],
   "text": "12. A program written using a high-level programming language is intended to add ten numbers\ninput by a user. This program is to be compiled but contains errors.\n\n1 Start addNumbers\n2 number is integer\n3 total is integer\n4\n5 for i = 1 to 10\n6 ouptut “Please enter next number”\n7 input number\n8 total = total + number\n9 next i\n10\n11 grandTotal = total\n12 output “The total = ”, grandTotal\n13 End addNumbers\n\nDescribe the different stages of compilation, relating these stages to the compilation of this\nspecific program. [12]",
   "img": "images/unit1/2025/q12.webp",
