@@ -24,6 +24,7 @@
   var fTopic = el("f-topic"), fYear = el("f-year"), fSearch = el("f-search");
   var list = el("list"), count = el("count"), tpl = el("card-tpl");
   var unit = "1", questions = [];
+  var missingTopic = null;   // a linked topic number that has no past paper questions in this unit
   var topicNum = function (t) { return parseInt(t, 10) || 0; };   // topics are "N. Name" from the spec
 
   // ---- unit switching
@@ -82,6 +83,7 @@
     var p = new URLSearchParams(location.search);
     setUnit(p.get("unit") || "1");
     fTopic.value = p.get("topic") ? topicByNumber(parseInt(p.get("topic"), 10)) : "";
+    missingTopic = p.get("topic") && !fTopic.value ? p.get("topic") : null;
     fYear.value = fYear.querySelector('option[value="' + (p.get("year") || "") + '"]') ? (p.get("year") || "") : "";
     fSearch.value = p.get("q") || "";
     render();
@@ -146,6 +148,12 @@
   }
 
   function render() {
+    if (missingTopic) {
+      list.textContent = "";
+      count.textContent = "There are no past paper questions on topic " + missingTopic + " in " + UNITS[unit].label +
+        ". Choose another topic above.";
+      return;
+    }
     var shown = questions.filter(matches);
     list.textContent = "";
     var frag = document.createDocumentFragment();
@@ -155,7 +163,7 @@
     count.textContent = shown.length + " question" + (shown.length === 1 ? "" : "s") + ", " + marks + " marks";
   }
 
-  function update() { render(); writeUrl(); }
+  function update() { missingTopic = null; render(); writeUrl(); }
 
   // ---- AI marking prompt
   function markingPrompt(q, answer) {
