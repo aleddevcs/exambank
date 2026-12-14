@@ -454,7 +454,10 @@ def build(unit):
     out.write_text(json.dumps(data, indent=1, ensure_ascii=False))
     # same data as a script, so the site also works when index.html is opened straight from disk
     out.with_suffix(".js").write_text("window.EXAM_DATA = window.EXAM_DATA || {};\n"
-                                      f"window.EXAM_DATA.{unit} = " + json.dumps(data, ensure_ascii=False) + ";\n")
+                                      f"window.EXAM_DATA.{unit} = " + json.dumps(data, ensure_ascii=False) + ";\n"
+                                      # the unit's spec topics, so the analysis page can list topics never examined
+                                      "window.EXAM_SPEC = window.EXAM_SPEC || {};\n"
+                                      f"window.EXAM_SPEC.{unit} = " + json.dumps(tj["spec"], ensure_ascii=False) + ";\n")
     print(f"wrote {len(data)} questions to data/{unit}.json")
     print("\n".join(report) or "no problems flagged")
 

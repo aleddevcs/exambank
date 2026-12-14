@@ -22,8 +22,13 @@
   <section class="intro">
     <h2 id="unit-title"></h2>
     <p id="unit-intro"></p>
+    <nav class="views" aria-label="View">
+      <button class="view-btn" type="button" data-view="questions">Questions</button>
+      <button class="view-btn" type="button" data-view="analysis">Topic analysis</button>
+    </nav>
   </section>
 
+  <div id="questions-view">
   <section class="filters" aria-label="Filters">
     <label>Topic
       <select id="f-topic"><option value="">All topics</option></select>
@@ -39,6 +44,33 @@
   <p id="count" class="count" aria-live="polite"></p>
 
   <div id="list" class="list"></div>
+  </div>
+
+  <section id="analysis-view" class="analysis" hidden>
+    <p class="caution">This shows <strong>how often each topic has been examined</strong> on past papers, not what will be on the next one.
+      WJEC can set questions on any part of the specification, so revise every topic. Use this to see where the marks have
+      usually been, and to plan your time.</p>
+    <div class="an-controls">
+      <label>Sort by
+        <select id="an-sort">
+          <option value="marks">Most marks</option>
+          <option value="papers">Most papers</option>
+          <option value="recent">Least recently examined</option>
+          <option value="spec">Specification order</option>
+        </select>
+      </label>
+      <div class="legend" aria-hidden="true">
+        <span>Marks in a paper:</span>
+        <span class="lg h1">1–4</span><span class="lg h2">5–9</span><span class="lg h3">10–14</span><span class="lg h4">15+</span>
+      </div>
+    </div>
+    <p class="scroll-hint">Scroll the table sideways to see every year.</p>
+    <div class="an-scroll">
+      <table class="an-table" id="an-table"></table>
+    </div>
+    <p class="note">Each figure is the marks on that topic in that paper. Click a figure to see those questions, or a topic to see all its questions.
+      A few questions cover two topics, so they count towards both.</p>
+  </section>
 </main>
 
 <footer class="wrap foot">

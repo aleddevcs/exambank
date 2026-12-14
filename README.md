@@ -10,6 +10,10 @@ One site for past paper questions and mark schemes, sorted by topic.
 - `source/`: the original WJEC PDFs (`unit1`, `unit3`, `unit4`).
 - `legacy/`: the old single-file pages, kept for reference only.
 
+## Topic analysis
+
+The **Topic analysis** view shows, for each spec topic, the marks it had in every past paper, how many papers it appeared on, its total marks and when it was last set. Click a figure to open those questions. It describes past papers only; it doesn't predict the next one.
+
 ## Linking to the exam bank
 
 The page reads its filters from the address, so other sites can link straight to a view:
@@ -21,6 +25,7 @@ The page reads its filters from the address, so other sites can link straight to
 | `index.html?unit=3&year=2019` | the 2019 Unit 3 paper |
 | `index.html?unit=4&q=biometric` | Unit 4 questions mentioning "biometric" |
 | `index.html?unit=4&id=2019-Q5` | Unit 4, 2019 Question 5 |
+| `index.html?unit=1&view=analysis` | the topic analysis for Unit 1 |
 
 Topic numbers are the specification's topic numbers for that unit. The address bar updates as filters change, and clicking a question's title copies a link to it.
 
