@@ -1,0 +1,107 @@
+{
+ "_about": "Hand-typed text for the AI marking prompt, used where the PDF text is wrong: answers drawn as pictures or equations, or NOT bars the PDF text loses. Images on the site still come from the PDFs. A NOT bar is written as NOT A or NOT(...).",
+ "2017-Q11": {
+  "msReplace": [
+   [
+    "Diagram: 3",
+    "Diagram: 3\n[Diagram in the mark scheme: a Main Index table (Key, Index location) with an entry 04 pointing to table Index 04 (Key, Index location); its entry 047 points to table Index 047 (Key, Index location); its entry Disk Address points to Actual Data.]"
+   ]
+  ]
+ },
+ "2018-Q7": {
+  "msReplace": [
+   [
+    "7(a) 3\n0110 1101 00 0001 11\n",
+    "7(a) 3\nMantissa 0110 1101 00, exponent 0001 11\n"
+   ],
+   [
+    "0.110 1101 x 27",
+    "0.110 1101 x 2^7"
+   ],
+   [
+    "7(b) 2 2.1a 2\n0110 1101 00 0001 10\n",
+    "7(b) 2 2.1a 2\nMantissa 0110 1101 00, exponent 0001 10\n"
+   ]
+  ]
+ },
+ "2019-Q2": {
+  "msReplace": [
+   [
+    "2 (a) Entity-relationship diagram 9\n",
+    "2 (a) Entity-relationship diagram 9\n[Diagram in the mark scheme: job to work session is one-to-many; job to item used is one-to-many; stock list to item used is one-to-many.]\n"
+   ]
+  ]
+ },
+ "2019-Q4": {
+  "msReplace": [
+   [
+    "4 (a) 3\n0101 1100 00 0000 11\n5.75 =\n",
+    "4 (a) 3\n5.75 = mantissa 0101 1100 00, exponent 0000 11\n"
+   ]
+  ]
+ },
+ "2022-Q10": {
+  "msReplace": [
+   [
+    "Surgery Dentist\n\nAppointment Patient\n",
+    "[Diagram in the mark scheme: Surgery to Dentist is one-to-many; Dentist to Patient is one-to-many; Patient to Appointment is one-to-many.]\n"
+   ]
+  ]
+ },
+ "2024-Q10": {
+  "msReplace": [
+   [
+    "1 mark for 4 suitable table names\n",
+    "1 mark for 4 suitable table names\n[Diagram in the mark scheme: Client to Valuation Request is one-to-many; Valuation Request to Valuation is one-to-many; Expert Valuer to Valuation is one-to-many.]\n"
+   ]
+  ]
+ },
+ "2025-Q8": {
+  "msReplace": [
+   [
+    "Indicative content\n(b)",
+    "Indicative content\n[Diagram in the mark scheme: Photographer to Image is one-to-many; Image to Download is one-to-many; Customer to Download is one-to-many.]\n(b)"
+   ]
+  ]
+ },
+ "2025-Q10": {
+  "msReplace": [
+   [
+    "query performance.(1)\n(1)\n",
+    "query performance.(1)\n[Diagram in the mark scheme: Level 1 index (00, 01, 02, 25, 99); entry 25 points to a Level 2 index (00, 01, 02, 35, 99); entry 35 points to the Records block (253500, 253501, 253545, 253598, 253599); record 253545 points to the IMAGE.] (1)\n"
+   ]
+  ]
+ },
+ "2018-Q3": {
+  "textReplace": [
+   [
+    "B 50 Kbps 250 Kbps\n\nA D\n200 Kbps\n500 Kbps\n100 Kbps\n\nC E\n50 Kbps\n",
+    "[Diagram in the question: network links A–B 50 Kbps; A–D 200 Kbps; A–C 100 Kbps; B–D 250 Kbps; D–E 500 Kbps; C–E 50 Kbps.]\n"
+   ]
+  ]
+ },
+ "2019-Q6": {
+  "textReplace": [
+   [
+    "First Level Second Level Third Level\n",
+    "First Level Second Level Third Level\n[Pointers in the diagram: First Level entry 5000 points to the Second Level block (5000–5900). Second Level entry 5400 points to the Third Level block (5400–5490). Third Level entry 5470 points to the data block on disk holding records 5470 - 5479. No other pointers are filled in.]\n"
+   ]
+  ]
+ },
+ "2022-Q6": {
+  "textReplace": [
+   [
+    "A E\n\n2 2\n\n10 5 C D 5\n\n2 2\n\nB F\n",
+    "[Diagram in the question: link costs A–B 5; A–C 2; B–C 2; C–D 10; D–E 2; D–F 2; E–F 5.]\n"
+   ]
+  ]
+ },
+ "2024-Q6": {
+  "textReplace": [
+   [
+    "A D E\n\nC\n\nB F\n",
+    "[Diagram in the question: links A–B, A–D, B–C, B–F, C–D, C–F, D–E, E–F (the same links as the table).]\n"
+   ]
+  ]
+ }
+}

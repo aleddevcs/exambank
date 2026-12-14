@@ -176,6 +176,7 @@
       "",
       "=== OFFICIAL MARK SCHEME ===",
       "(Copied from a PDF table, so columns may run together: the marks and assessment-objective codes such as 1.1b appear beside each point.)",
+      "(Notation: in the question and mark scheme, NOT A or NOT(A + B) stands for a bar drawn over A or over (A + B), so a student's bar, NOT, ¬ or ' all mean the same. Text in [square brackets] describes a diagram or table drawn in the paper.)",
       q.msText || "(not available)",
       "",
       "=== STUDENT'S ANSWER ===",

@@ -7,7 +7,7 @@ writes data/<unit>.json with the extracted text, marks and image paths.
 Run from the repo root:  python3 scripts/build.py [unit1 unit3 unit4]
 Needs: pip install pymupdf pillow
 """
-import io, json, re, sys
+import io, json, re, sys, unicodedata
 from pathlib import Path
 import pymupdf as fitz
 from PIL import Image
@@ -61,6 +61,89 @@ def year_starts(doc, pattern):
 def ranges(starts, n):
     return {y: (s, (starts[k + 1][1] if k + 1 < len(starts) else n))
             for k, (y, s) in enumerate(starts)}
+
+# ---------------------------------------------------------------- text for the AI marking prompt
+PUA = {0xF0B7: "•", 0xF0A7: "▪", 0xF0D8: "➢", 0xF0FC: "✓", 0xF0E0: "→", 0xF03D: "=", 0xF070: "π",
+       0xF02D: "-", 0xF0AE: "→", 0xF0D7: "×", 0xF0B4: "×", 0xF0B1: "±", 0xF0A3: "≤", 0xF0B3: "≥"}
+BOOL_OK = re.compile(r"[A-Z().+⊕·\s]*[A-Z][A-Z().+⊕·\s]*")
+
+def _plain(ch):
+    o = ord(ch)
+    if 0x1D400 <= o <= 0x1D7FF:                      # maths italic/bold letters, e.g. 𝐴
+        return unicodedata.normalize("NFKC", ch)
+    return PUA.get(o, ch)
+
+def not_bars(page, rect, chars):
+    """Groups of characters with a drawn bar over them (Boolean NOT), as lists of char indexes."""
+    groups = []
+    for d in page.get_drawings():
+        r = d["rect"]
+        # a bar drawn as a hairline has zero height, and an empty rect never "intersects"
+        if not (r.height < 1.6 and 3 < r.width < 160 and rect.intersects(r + (0, -1, 0, 1))):
+            continue
+        idx = [i for i, (cr, ch) in enumerate(chars)
+               if ch.strip() and cr.x1 > r.x0 + 0.5 and cr.x0 < r.x1 - 0.5
+               and cr.x0 >= r.x0 - 4 and cr.x1 <= r.x1 + 4
+               and cr.y0 - 4 <= r.y0 <= cr.y0 + 0.45 * cr.height]
+        if not idx:
+            continue
+        x0 = min(chars[i][0].x0 for i in idx); x1 = max(chars[i][0].x1 for i in idx)
+        covered = "".join(_plain(chars[i][1]) for i in sorted(idx, key=lambda i: chars[i][0].x0))
+        if r.x0 >= x0 - 3 and r.x1 <= x1 + 3 and BOOL_OK.fullmatch(covered):
+            groups.append(idx)
+    return groups
+
+def _combining_not(m):
+    letters = m.group(1).replace("\u0305", "")
+    return "NOT " + letters if len(letters) == 1 else f"NOT({letters})"
+
+def _lines(page, rect):
+    """Each text line in rect as a list of [bbox, char], top to bottom then left to right."""
+    out = []
+    for b in page.get_text("rawdict", clip=rect)["blocks"]:
+        for l in b.get("lines", []):
+            line = [[fitz.Rect(c["bbox"]), c["c"]] for sp in l["spans"] for c in sp["chars"]]
+            if any(c.strip() for _, c in line):
+                out.append((l["dir"], line))
+    out = [line for d, line in out if d == (1.0, 0.0)]
+    return sorted(out, key=lambda l: (round(max(r.y1 for r, _ in l) / 2), l[0][0].x0))
+
+def prompt_text(page, rect):
+    """The text in rect as get_text("text", sort=True) lays it out, but with NOT bars written as
+    NOT(...) and odd font characters made plain."""
+    t = page.get_text("text", clip=rect, sort=True)
+    edits, pos = [], 0
+    for line in _lines(page, rect):
+        key = [c for _, c in line if c.strip()]
+        body = r"\s*".join(map(re.escape, key))
+        whole = re.compile(r"(?<!\S)" + body + r"(?!\S)")
+        m = whole.search(t, pos) or re.compile(body).search(t, pos)
+        groups = not_bars(page, rect, line)
+        if not m and groups:
+            m = whole.search(t) or re.compile(body).search(t)
+        if not m:
+            if groups:
+                print("  could not place NOT bars in:", "".join(key))
+            continue
+        pos = max(pos, m.end())
+        if not groups:
+            continue
+        before, after = {}, {}
+        for g in groups:
+            g = sorted(g, key=lambda i: line[i][0].x0)
+            before[g[0]] = before.get(g[0], "") + ("NOT " if len(g) == 1 else "NOT(")
+            after[g[-1]] = ("" if len(g) == 1 else ")") + after.get(g[-1], "")
+        marked = "".join(before.get(i, "") + c + after.get(i, "") for i, (_, c) in enumerate(line)).strip()
+        edits.append((m.start(), m.end(), marked))
+    for start, end, marked in sorted(set(edits), reverse=True):
+        t = t[:start] + marked + t[end:]
+    t = "".join(_plain(c) for c in t)
+    t = re.sub("[ĀĒĪŌŪȲ]", lambda m: "NOT " + unicodedata.normalize("NFD", m.group())[0], t)
+    t = re.sub(r"¯\s?([A-Z])", r"NOT \1", t)          # bar stored as a separate macron before the letter
+    # letters carrying a combining overline: a run of them is one NOT group
+    t = re.sub(r"([A-Z])\u0D25", r"NOT \1", t)       # some mark schemes draw the bar with a Malayalam glyph
+    t = re.sub(r"((?:[^\s\u0305]\u0305+)+)", _combining_not, t)
+    return t
 
 # ---------------------------------------------------------------- question paper
 QP_TOP, QP_BOTTOM, QP_LEFT, QP_RIGHT = 74, 795, 50, 540
@@ -161,7 +244,7 @@ def parse_qp(doc, year, start, end):
             for a, b in clusters(qp_elements(page, y0, y1)):
                 rect = fitz.Rect(QP_LEFT, a - 4, QP_RIGHT, b + 4)
                 pieces.append((page, rect))
-                texts.append(page.get_text("text", clip=rect, sort=True))
+                texts.append(prompt_text(page, rect))
         text = clean("\n".join(texts))
         marks = 0
         for page, rect in pieces:   # mark allocations, e.g. [6], sit at the right-hand end of a line
@@ -281,7 +364,7 @@ def parse_ms(doc, start, end, nq):
             if box is None or box.height < 6:
                 continue
             pieces.append((page, box))
-            texts.append(page.get_text("text", clip=box, sort=True))
+            texts.append(prompt_text(page, box))
         result[q] = dict(pieces=pieces, text=clean("\n".join(texts)))
     return result, header
 
@@ -308,6 +391,19 @@ def papers(cfg):
             qp = fitz.open(f); ms = fitz.open(folder / f"{year}_MS.pdf")
             yield (year, qp, 0, len(qp), ms, 0, len(ms))
 
+def apply_override(entry, ov):
+    """text / msText replace the whole text; textReplace / msReplace are [old, new] pairs, each of
+    which must be found, so a rebuild that changes the PDF text cannot silently skip a fix."""
+    for key in ("text", "msText"):
+        if key in ov:
+            entry[key] = ov[key]
+        for old, new in ov.get({"text": "textReplace", "msText": "msReplace"}[key], []):
+            # white space in old matches any white space, as blank lines in the PDF text are not stable
+            pat = re.compile(r"\s+".join(map(re.escape, old.split())))
+            entry[key], n = pat.subn(lambda m: new, entry.get(key, ""), count=1)
+            if not n:
+                raise SystemExit(f"override for {entry['id']}: {old!r} not found in {key}")
+
 def build(unit):
     cfg = UNITS[unit]
     img_dir = ROOT / "images" / unit
@@ -315,6 +411,10 @@ def build(unit):
     tj = json.loads(topics_file.read_text()) if topics_file.exists() else {"spec": {}, "questions": {}}
     topics = {qid: [f"{n}. {tj['spec'][str(n)]}" for n in sorted(nums)]
               for qid, nums in tj["questions"].items()}
+    # hand-typed text for questions whose PDF text is wrong for the marking prompt
+    # (answers drawn as pictures, NOT bars the PDF text loses); the images are still the PDF's own
+    ov_file = ROOT / "data" / f"{unit}_overrides.json"
+    overrides = json.loads(ov_file.read_text()) if ov_file.exists() else {}
     data, report = [], []
     print(f"== {unit}")
     for year, qp, s, e, ms, ms_s, ms_e in papers(cfg):
@@ -339,6 +439,7 @@ def build(unit):
                     parts.insert(0, head_img)
                 entry["msImg"] = save(stitch(parts), img_dir / str(year) / f"ms{q['q']:02d}.webp")
                 entry["msText"] = m["text"]
+            apply_override(entry, overrides.get(qid, {}))
             data.append(entry)
             flag = []
             text_marks = sum(int(n) for n in re.findall(r"\[(\d{1,2})\]\s*$", q["text"], re.M))

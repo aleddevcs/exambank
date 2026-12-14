@@ -1,0 +1,236 @@
+{
+ "_about": "Hand-typed text for the AI marking prompt, used where the PDF text is wrong: answers drawn as pictures or equations, or NOT bars the PDF text loses. Images on the site still come from the PDFs. A NOT bar is written as NOT A or NOT(...).",
+ "2017-Q5": {
+  "msText": "5(a) One possible solution is: 4 2a 4\n\nA . NOT(A . B)\n\nA . NOT(A . B)   use de Morgan´s Theorem on NOT(A . B) →   NOT A + NOT B\nA.(NOT A + NOT B)   use distributive law →   A.NOT A + A.NOT B\nA.NOT A + A.NOT B   use A.NOT A = 0 →   0 + A.NOT B\n0 + A.NOT B   use 0 + A = A →   A.NOT B\nA.NOT B\n\nMarking\nCorrectly applying rules/identities to arrive at correct answer – 4 marks\nCorrectly applying rules/identities but arriving at incorrect answer then one mark per\ncorrect rules/identity applied – max 3 marks\n\nNOTE\nCandidate must use De Morgan's law, however may use more or fewer rules and\ncorrectly arrive at the answer – award full marks\n5(b) One possible solution is: 4 2a 4\n\nA.B + A.(B + C) + B.(B + C)\nA.B + A.C + B.B + B.C\nA.B + A.C + B + B.C\nA.B + A.C + B\nA.C + B\n\nNOTE\nCandidate may use more or fewer rules and correctly arrive at the answer – award full\nmarks"
+ },
+ "2018-Q3": {
+  "msText": "3 3\n\nA B NOT(A + B) NOT A NOT B NOT A . NOT B\n0 0 1 1 1 1\n0 1 0 1 0 0\n1 0 0 0 1 0\n1 1 0 0 0 0\n\n1 mark for correct column NOT(A + B) 1 2a\n1 mark for correct column NOT A and column NOT B 1 2a\n1 mark for correct column NOT A . NOT B 1 2a"
+ },
+ "2018-Q4": {
+  "msReplace": [
+   [
+    "Using De Morgan’s Law A.B = NOT A + NOT B",
+    "Using De Morgan’s Law NOT(A.B) = NOT A + NOT B"
+   ]
+  ]
+ },
+ "2019-Q2": {
+  "msText": "2(a) Correct answer can be established using different steps / 2.1 5\nlaws / rules / identities / dual relations.\n\nOne possible solution:\nA.NOT A + A.B + A.NOT B + B.NOT B\nA.B + A.NOT B + B.NOT B\nA.B + A.NOT B\nA.(B + NOT B) 5\nA.1\nA\n\nCorrectly applying identities to arrive at correct answer 5\nmarks\nCorrectly applying identities but arriving at wrong answer\n1 mark for each correct step up to a maximum of 4\n2(b) Correct answer can be established using different steps / 2.1 5\nlaws / rules / identities / dual relations.\n\nOne possible solution:\nNOT(A.B) + A.C + B\nNOT A + NOT B + A.C + B\nNOT A + A.C + NOT B + B 5\nNOT A + A.C\n1 + C\n1\n\nCorrectly applying identities to arrive at correct answer 5\nmarks\nCorrectly applying identities but arriving at wrong answer\n1 mark for each correct step up to a maximum of 4"
+ },
+ "2022-Q3": {
+  "msReplace": [
+   [
+    "X. YNOT . (NOT X + Y) + NOT Z\nNOT X + NOT Y. NOT X",
+    "NOT(X.Y) . (NOT X + Y) + NOT Z\nNOT X + NOT Y. NOT X"
+   ]
+  ]
+ },
+ "2023-Q4": {
+  "textReplace": [
+   [
+    "(a) A.(1+ C) + NOT B.(A + B) [5]\n\n[5] (b) X. ( Y + Z )+ NOT Z.X",
+    "(a) A.(1+ C) + NOT B.(A + B) [5]\n\n(b) X.(NOT(Y + Z)) + NOT Z.X [5]"
+   ]
+  ],
+  "msReplace": [
+   [
+    "X. (Y + NOT Z) + NOT Z . X",
+    "X. (NOT(Y + Z)) + NOT Z . X"
+   ]
+  ]
+ },
+ "2024-Q3": {
+  "textReplace": [
+   [
+    "(a) (1.X + Y.Y).X + X.Z [6]",
+    "(a) (1.X + NOT(Y.Y)).NOT X + X.Z [6]"
+   ],
+   [
+    "(b) (A.A + A.A).1 + B.C.0 [6]",
+    "(b) (NOT A.A + A.A).1 + B.C.0 [6]"
+   ]
+  ],
+  "msReplace": [
+   [
+    "(1. X + Y. NOT Y ). NOT X + X. Z",
+    "(1. X + NOT(Y. Y) ). NOT X + X. Z"
+   ],
+   [
+    "(ANOT . A + A.A). 1 + B. C. 0\n(ANOT . A + A.A). 1 + 0 Identity\n(ANOT . A + A.A). 1 Identity\nANOT . A + A. A Identity\nANOT . A + A Idempotent",
+    "(NOT A. A + A. A). 1 + B. C. 0\n(NOT A. A + A. A). 1 + 0 Identity\n(NOT A. A + A. A). 1 Identity\nNOT A. A + A. A Identity\nNOT A. A + A Idempotent"
+   ]
+  ]
+ },
+ "2025-Q3": {
+  "textReplace": [
+   [
+    "(i) A.(A¯ + B) + B. (A + C) + A.B [5]",
+    "(i) A.(NOT A + B) + NOT B. (A + C) + A.B [5]"
+   ],
+   [
+    "(ii) Z.(Z + Y) + X.Y.(Z + Z) [5]",
+    "(ii) Z.(NOT(Z + Y)) + X.Y.(NOT Z + Z) [5]"
+   ]
+  ],
+  "msReplace": [
+   [
+    "(i) A. (NOT A + B) + BNOT . (A+ C) + A. B",
+    "(i) A. (NOT A + B) + NOT B. (A+ C) + A. B"
+   ],
+   [
+    "A. NOT A + A. B+ BNOT . A+ BNOT . C+ A. B 1",
+    "A. NOT A + A. B+ NOT B. A+ NOT B. C+ A. B 1"
+   ],
+   [
+    "A. B+ BNOT . A+ BNOT . C 1",
+    "A. B+ NOT B. A+ NOT B. C 1"
+   ],
+   [
+    "A. (1) + BNOT . C 1",
+    "A. (1) + NOT B. C 1"
+   ],
+   [
+    "(ii) z. (z+ NOT y) + x. y. (NOT z + z) 5",
+    "(ii) z. (NOT(z+ y)) + x. y. (NOT z + z) 5"
+   ],
+   [
+    "z. zNOT . y+ x. y 1",
+    "z. NOT z. y+ x. y 1"
+   ]
+  ]
+ },
+ "2017-Q11": {
+  "msReplace": [
+   [
+    "11(b)(i) 3\n",
+    "11(b)(i) 3\n[Table in the mark scheme, Next Pointer (1): 0 Smith → 4; 1 Jones → 3; 2 Ahmed → 5; 3 Lewis → 0; 4 Thomas → Null; 5 Brown → 1. (Start pointer is 2, Ahmed.)]\n"
+   ],
+   [
+    "11(b)(ii) 4\n",
+    "11(b)(ii) 4\n[Table in the mark scheme, Next Pointer (2): 0 Smith → 4; 1 Jones → 3; 2 Ahmed → 5; 3 Lewis → 6; 4 Thomas → Null; 5 Brown → 7; 6 Murphy → 0; 7 Collins → 1.]\n"
+   ],
+   [
+    "11(b)(iii) 2\n",
+    "11(b)(iii) 2\n[Table in the mark scheme, Next Pointer (3): 0 Smith → (blank); 1 Jones → 3; 2 Ahmed → 5; 3 Lewis → 6; 4 Thomas → Null; 5 Brown → 7; 6 Murphy → 4; 7 Collins → 1.]\n"
+   ],
+   [
+    "11(c) 3\n",
+    "11(c) 3\n[Diagram in the mark scheme: binary tree with root Smith; Smith's left child Jones, right child Thomas; Jones's left child Ahmed, right child Lewis; Ahmed's right child Brown.]\n"
+   ]
+  ]
+ },
+ "2018-Q1": {
+  "msReplace": [
+   [
+    "1a 2\n",
+    "1a 2\n[Diagram in the mark scheme: binary tree with root G. G left D, right L. D left B, right F. B left A, right C. F left E. L left I, right O. I right J. O left M.]\n"
+   ]
+  ]
+ },
+ "2018-Q6": {
+  "msReplace": [
+   [
+    "6a 2\n",
+    "6a 2\n[Trace table in the mark scheme:\ndecNumber | decNumber MOD 2 | bin | answer\n137 | 1 | 1 | 1\n68 | 0 | 0 | 01\n34 | 0 | 0 | 001\n17 | 1 | 1 | 1001\n8 | 0 | 0 | 01001\n4 | 0 | 0 | 001001\n2 | 0 | 0 | 0001001\n1 | 1 | 1 | 10001001]\n"
+   ]
+  ]
+ },
+ "2019-Q1": {
+  "msReplace": [
+   [
+    "1(b)(i) 2.1 2\n\nA C G L\n\nE\n",
+    "1(b)(i) 2.1 2\n[Diagram in the mark scheme: linked list A → C → E → G → L → null. The new node E sits between C and G: C's pointer now points to E and E's pointer points to G.]\n"
+   ],
+   [
+    "1(b)(ii) 2.1 2\nA E G L\n",
+    "1(b)(ii) 2.1 2\n[Diagram in the mark scheme: linked list A → E → G → L → null (C removed; A's pointer now points to E).]\n"
+   ]
+  ],
+  "textReplace": [
+   [
+    "A C G L\nØ\n",
+    "[Diagram in the question: linked list A → C → G → L → null (Ø).]\n"
+   ]
+  ]
+ },
+ "2022-Q11": {
+  "msReplace": [
+   [
+    "j loop will execute n2 times",
+    "j loop will execute n² times"
+   ],
+   [
+    "k loop will execute n3 times",
+    "k loop will execute n³ times"
+   ],
+   [
+    "dominated 1 3c\nby n3",
+    "dominated 1 3c\nby n³"
+   ],
+   [
+    "performance is O(n3)",
+    "performance is O(n³)"
+   ],
+   [
+    "(c) 2\nO(n3) polynomial complexity\n",
+    "(c) 2\n[Graph in the mark scheme titled 'O(n³) polynomial complexity': y-axis 'Time to complete', x-axis 'Size of data', a curve that starts flat and rises ever more steeply.]\n"
+   ]
+  ]
+ },
+ "2023-Q7": {
+  "msReplace": [
+   [
+    "(b) 1 Cheese\nApples Tomatoes\n2a\nBanana Swede\n",
+    "(b) 1 2a\n[Diagram in the mark scheme: balanced binary tree with root Cheese; Cheese's left child Apples, right child Tomatoes; Apples's right child Banana; Tomatoes's left child Swede.]\n"
+   ]
+  ]
+ },
+ "2025-Q2": {
+  "msReplace": [
+   [
+    "This is a diagram of a linked list of names in Alphabetical order.\n",
+    "This is a diagram of a linked list of names in Alphabetical order.\n[Diagram: Dylan → Joel → Lily → Stevie → Xander]\n"
+   ],
+   [
+    "Award 1 mark for removal/bypass of Joel.",
+    "[Diagram in the mark scheme: Dylan → Lily → Stevie → Xander]\nAward 1 mark for removal/bypass of Joel."
+   ],
+   [
+    "Award 1 mark for the addition of Wiktoria.",
+    "[Diagram in the mark scheme: Dylan → Lily → Stevie → Wiktoria → Xander. Wiktoria is drawn below the list; Stevie's pointer now points to Wiktoria and Wiktoria's pointer points to Xander.]\nAward 1 mark for the addition of Wiktoria."
+   ]
+  ]
+ },
+ "2025-Q8": {
+  "msReplace": [
+   [
+    "Award 1 mark for Time and Size axes labelled correctly",
+    "[Graph in the mark scheme: y-axis 'Time to complete', x-axis 'Size of Data', a straight line rising from the origin labelled O(n).]\nAward 1 mark for Time and Size axes labelled correctly"
+   ]
+  ]
+ },
+ "2025-Q12": {
+  "msReplace": [
+   [
+    "Award 1 mark for correct root node",
+    "[Diagram in the mark scheme: binary tree with root Pineapple; Pineapple's left child Lemon, right child Strawberry; Lemon's left child Apple, right child Melon; Strawberry's left child Pomegranate.]\nAward 1 mark for correct root node"
+   ]
+  ]
+ },
+ "2019-Q6": {
+  "textReplace": [
+   [
+    "12 B\n3 D\nA\n6 10\n4\n\nC E\n",
+    "[Diagram in the question: a directed network. A → B cost 3; A → C cost 4; B → D cost 12; C → D cost 10; D → E cost 6.]\n"
+   ]
+  ]
+ },
+ "2019-Q12": {
+  "textReplace": [
+   [
+    "Start\n\nDeclare myArray[]",
+    "[Flowchart in the question, written out in order:\nStart\nDeclare myArray[], int i = 1\nOuter decision: while i<=len (myArray[]) — True: continue; False: go to End\nint j = 1\nInner decision: while i<= len(myArray[] –1) — True: continue; False: go to i = i –1\nDecision: myArray[j] > myArray [j+1] — True: do the swap box; False: go to j = j + 1\nSwap box: temp = myArray[j]; myArray[j] =myArray[j+1]; temp = myArray [j+1]\nj = j + 1, then back to the inner decision\ni = i –1, then back to the outer decision\nEnd]\nStart\n\nDeclare myArray[]"
+   ]
+  ]
+ }
+}

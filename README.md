@@ -5,6 +5,7 @@ One site for past paper questions and mark schemes, sorted by topic.
 - `index.html`, `style.css`, `app.js`: the site. Open `index.html` in a browser, or host the folder (Netlify, Cloudflare Pages, GitHub Pages).
 - `data/unitN.json` (and `data/unitN.js`, the same data for the page): every question in Units 1, 3 and 4 with its year, number, marks, topics, text and image paths.
 - `data/unitN_topics.json`: that unit's topic list from the WJEC specification and the spec topic numbers for each question. Edit this to change a question's topics, then rebuild.
+- `data/unitN_overrides.json`: hand-typed corrections to the text that goes into the AI marking prompt, for questions where the PDF text is wrong: answers drawn as pictures (diagrams, truth tables, equations) and NOT bars the PDF text loses. `text`/`msText` replace the whole text; `textReplace`/`msReplace` are `[old, new]` pairs. The build stops if an `old` is no longer found, so a fix can't be skipped silently.
 - `images/unitN/<year>/qNN.webp` and `msNN.webp`: each question and its mark scheme, cropped from the WJEC PDFs.
 - `source/`: the original WJEC PDFs (`unit1`, `unit3`, `unit4`).
 - `legacy/`: the old single-file pages, kept for reference only.
@@ -32,3 +33,5 @@ python3 scripts/build.py unit3      # one unit
 ```
 
 The script checks that every paper adds up to 100 marks, that each question's marks match the paper's cover page where there is one, that every question has a mark scheme and that every question has topic tags.
+
+The prompt text writes a Boolean NOT bar as `NOT A` or `NOT(A + B)`. The build finds bars drawn over letters in the PDFs and inserts these for you; it prints `could not place NOT bars in: ...` when it can't, and those questions are covered in the overrides file.

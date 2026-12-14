@@ -1,0 +1,85 @@
+{
+ "_about": "Hand-typed text for the AI marking prompt, used where the PDF text is wrong: answers drawn as pictures or equations, or NOT bars the PDF text loses. Images on the site still come from the PDFs. A NOT bar is written as NOT A or NOT(...).",
+ "2017-Q8": {
+  "msReplace": [
+   [
+    "8(c) 3 2.1b 3\n",
+    "8(c) 3 2.1b 3\n[Diagram in the mark scheme: an entity relationship diagram with entities Course, Student-Course, Student and Teacher. Teacher to Course is one-to-many (a teacher teaches many courses). Course to Student-Course is one-to-many and Student to Student-Course is one-to-many, i.e. a many-to-many relationship between Student and Course resolved by the Student-Course link table.]\n"
+   ]
+  ]
+ },
+ "2017-Q11": {
+  "msReplace": [
+   [
+    "11(a)(i) 1 1.1a 1\n",
+    "11(a)(i) 1 1.1a 1\n[Diagram in the mark scheme: a hierarchical (tree) structure. A root folder branches into My Documents and Program Files; My Documents contains Project, Letters and Homework; Program Files contains Games and Accessories.]\n"
+   ]
+  ]
+ },
+ "2019-Q5": {
+  "msText": "5a • C = A.NOT B 1 2.1a 1\nAccept C = A AND NOT B\n\n5b Award one mark for one of the following 1\n• R = NOT(P + Q) 1 2.1a\n• R = NOT P . NOT Q 1 2.1a\nAccept R = NOT(P OR Q)\nR= NOT P AND NOT Q\n\n5c • Z = NOT(X ⊕ Y) 1 2.1a 1\nAccept Z = NOT (X XOR Y)"
+ },
+ "2019-Q7": {
+  "msReplace": [
+   [
+    "Indicative Content\n",
+    "Indicative Content\n[Diagram in the mark scheme: Master File and Sorted Trans. File both feed into a process box 'Update Master record using correct transaction record', which outputs an Updated Master File, an (Error File) and a Bill.]\n"
+   ]
+  ]
+ },
+ "2019-Q8": {
+  "msText": "8 Award one mark for each of the following: 6\nA.(B + C) + A.(0 + NOT A) + B.(1 + C)\nA.B + A.C + A.0 + A.NOT A + B.1 + B.C 1 2.1b\nA.B + A.C + A.NOT A + B.1 + B.C 1 2.1b\nA.B + A.C + A.NOT A + B + B.C 1 2.1b\nA.B + A.C + B + B.C 1 2.1b\nB.(A + 1 + C) + A.C 1 2.1b\nB + A.C 1 2.1b\n\nDo not accept only truth table"
+ },
+ "2022-Q9": {
+  "textReplace": [
+   [
+    "( A+ B ).(A+C) + NOT B.B",
+    "(A + B).(A + C) + NOT B.B"
+   ]
+  ]
+ },
+ "2024-Q1": {
+  "text": "1. Draw a truth table for the following Boolean expression: [6]\n\nX = P ⊕ Q + R.(P + NOT Q)",
+  "msText": "1 6\nP Q R NOT Q P⊕Q P+NOT Q R.(P+NOT Q) X\n0 0 0 1 0 1 0 0\n0 1 0 0 1 0 0 1\n1 0 0 1 1 1 0 1\n1 1 0 0 0 1 0 0\n0 0 1 1 0 1 1 1\n0 1 1 0 1 0 0 1\n1 0 1 1 1 1 1 1\n1 1 1 0 0 1 1 1\n\nAward one mark for each of the following, up to a 6\nmaximum of five marks:\n• Correct inputs P, Q and R\n• Correct NOT Q column\n• Correct P ⊕ Q column\n• Correct P + NOT Q column\n• Correct R.(P + NOT Q) column\n\nAward six marks for correct inputs and X column."
+ },
+ "2025-Q2": {
+  "text": "2. Complete the missing column headings in this truth table by adding the correct Boolean\nexpressions. [4]\n\nThe table has columns A, B, C, then four columns (4, 5, 6, 7) with missing headings:\n\nA B C (4) (5) (6) (7)\n0 0 0 1 1 0 1\n0 1 0 1 1 1 0\n1 0 0 0 1 0 1\n1 1 0 0 1 0 1\n0 0 1 1 0 0 0\n0 1 1 1 0 1 1\n1 0 1 0 0 0 0\n1 1 1 0 0 0 0",
+  "msText": "2. Award one mark for each correct column heading: 4\n\nColumn 1: A\nColumn 2: B\nColumn 3: C\nColumn 4: NOT A\nColumn 5: NOT C\nColumn 6: B · 4 (i.e. B AND column 4, B · NOT A)\nColumn 7: 5 ⊕ 6 (i.e. column 5 XOR column 6, NOT C ⊕ (B · NOT A))\n\nACCEPT other expressions if correct.\nECF for columns 6 and 7 if columns 4 and 5 incorrect."
+ },
+ "2025-Q5": {
+  "text": "5. Simplify the given Boolean expression using only Boolean identities and rules, clearly showing\neach step.\n\nDo not use truth tables for this simplification. [6]\n\n(C + B) · (NOT B + C) + NOT A · (1 + C)",
+  "msText": "5. Award one mark for each simplification: 6\n\n• (C + B) · (NOT B + C) + NOT A\n• C · NOT B + C · C + B · NOT B + B · C + NOT A\n• C · NOT B + C · C + B · C + NOT A\n• C · NOT B + C + B · C + NOT A\n• C · (NOT B + 1 + B) + NOT A\n• C + NOT A\n\nDO NOT award credit for simplifications using a truth table."
+ },
+ "2019-Q4": {
+  "textReplace": [
+   [
+    "File A File B\n",
+    "[Diagram in the question: a disk platter divided into tracks and sectors. File A (black) is stored in consecutive sectors along one track. File B (grey) is split into several separate fragments scattered across different tracks and sectors.]\n"
+   ]
+  ]
+ },
+ "2024-Q9": {
+  "textReplace": [
+   [
+    "START\n\nfactor = 2\ni = 0\n\ninput num\n\nYes\nif i MOD 2 = 0 num = num * factor\n\nNo\n\nYes num = num + i\n\ni = i + 1\n\nwhile (i <= 10)\n\nNo\n\noutput num\n\nEND\n",
+    "[Flowchart in the question:\nSTART\nfactor = 2, i = 0\ninput num\n(loop starts here)\nif i MOD 2 = 0 → Yes: num = num * factor; No: num = num + i\ni = i + 1\nwhile (i <= 10) → Yes: go back to the start of the loop (the if decision); No: continue\noutput num\nEND]\n"
+   ]
+  ]
+ },
+ "2024-Q10": {
+  "textReplace": [
+   [
+    "Pupil Staff\n",
+    "[In the class diagram, Pupil and Staff both inherit from Person (arrows from Pupil and from Staff to Person).]\nPupil Staff\n"
+   ]
+  ]
+ },
+ "2025-Q6": {
+  "textReplace": [
+   [
+    "Updated Master file\nmaster file\n\nUpdate master record with\ncorrect transaction record\n\nSorted\ntransaction Error file\nfile\n\nPayslip\n",
+    "[Diagram in the question: Master file and Sorted transaction file both feed into a process 'Update master record with correct transaction record', which outputs an Updated master file, an Error file and a Payslip.]\n"
+   ]
+  ]
+ }
+}
