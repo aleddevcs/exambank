@@ -14,6 +14,24 @@ One site for past paper questions and mark schemes, sorted by topic.
 
 The **Topic analysis** view shows, for each spec topic, the marks it had in every past paper, how many papers it appeared on, its total marks and when it was last set. Click a figure to open those questions. It describes past papers only; it doesn't predict the next one.
 
+## My marks
+
+Under each question students can enter the mark they got (after checking against the mark scheme, or with the AI
+marking prompt, which now ends with a `Total: X/N` line). Then:
+
+- the **My marks** filter shows questions not marked yet, marked, or scored under half;
+- the topic analysis gains a **Your score** column: the marks scored on each topic's marked questions as a
+  percentage, with a meter and a band (Strong 70%+, Secure 50–69%, Developing 30–49%, Needs work under 30%),
+  plus a **My weakest first** sort and an overall summary for the unit.
+
+Marks are saved in the browser's `localStorage` (key `wjec-exambank.marks.v1`) on that device only. Nothing is
+sent anywhere. The revision site is served from the same address (`aleddevcs.github.io`), so it reads these
+marks too; keep the format below stable:
+
+```json
+{ "version": 1, "marks": { "1:2016-Q1": { "score": 5, "outOf": 7, "topics": [9], "year": 2016, "ts": 0, "attempts": 1 } } }
+```
+
 ## Linking to the exam bank
 
 The page reads its filters from the address, so other sites can link straight to a view:
@@ -26,6 +44,7 @@ The page reads its filters from the address, so other sites can link straight to
 | `index.html?unit=4&q=biometric` | Unit 4 questions mentioning "biometric" |
 | `index.html?unit=4&id=2019-Q5` | Unit 4, 2019 Question 5 |
 | `index.html?unit=1&view=analysis` | the topic analysis for Unit 1 |
+| `index.html?unit=1&mine=low` | Unit 1 questions where the student scored under half (`todo`, `done` also work) |
 
 Topic numbers are the specification's topic numbers for that unit. The address bar updates as filters change, and clicking a question's title copies a link to it.
 

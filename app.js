@@ -25,11 +25,57 @@
   var NOT_ON_PAPER = { "1": { "15": "Examined in Unit 2" } };
 
   var el = function (id) { return document.getElementById(id); };
-  var fTopic = el("f-topic"), fYear = el("f-year"), fSearch = el("f-search");
+  var fTopic = el("f-topic"), fYear = el("f-year"), fSearch = el("f-search"), fMine = el("f-mine");
   var list = el("list"), count = el("count"), tpl = el("card-tpl");
   var unit = "1", questions = [], view = "questions";
   var missingTopic = null;   // a linked topic number that has no past paper questions in this unit
   var topicNum = function (t) { return parseInt(t, 10) || 0; };   // topics are "N. Name" from the spec
+
+  // ---- the student's own marks, saved in this browser only
+  /*
+   * localStorage "wjec-exambank.marks.v1" = { version: 1, marks: { "unit:id": entry } }
+   * entry = { score, outOf, topics: [spec topic numbers], year, ts, attempts }
+   * The revision site (same origin on github.io) reads this too, so keep the format stable.
+   */
+  var MARKS_KEY = "wjec-exambank.marks.v1";
+  var myMarks = loadMarks();
+  function storage() {
+    try { var s = window.localStorage; s.setItem("__eb__", "1"); s.removeItem("__eb__"); return s; } catch (e) { return null; }
+  }
+  function loadMarks() {
+    var s = storage(), out = {};
+    if (!s) return out;
+    try {
+      var raw = JSON.parse(s.getItem(MARKS_KEY) || "{}");
+      var m = raw && raw.marks;
+      if (m && typeof m === "object") Object.keys(m).forEach(function (k) {
+        var e = m[k];
+        if (/^[134]:\d{4}-Q\d+$/.test(k) && e && isFinite(e.score) && isFinite(e.outOf) && e.outOf > 0 && e.score >= 0 && e.score <= e.outOf) {
+          out[k] = { score: e.score, outOf: e.outOf, topics: (e.topics || []).filter(function (t) { return t > 0; }),
+                     year: e.year || 0, ts: e.ts || 0, attempts: e.attempts || 1 };
+        }
+      });
+    } catch (e) { /* corrupt: start again */ }
+    return out;
+  }
+  function saveMarks() {
+    var s = storage();
+    if (!s) return false;
+    try { s.setItem(MARKS_KEY, JSON.stringify({ version: 1, marks: myMarks })); return true; } catch (e) { return false; }
+  }
+  function markKey(q) { return unit + ":" + q.id; }
+  function myMark(q) { return myMarks[markKey(q)] || null; }
+  function setMyMark(q, score) {
+    var key = markKey(q), old = myMarks[key];
+    if (score === null) delete myMarks[key];
+    else myMarks[key] = { score: score, outOf: q.marks, topics: q.topics.map(topicNum), year: q.year, ts: Date.now(),
+                          attempts: (old ? old.attempts : 0) + 1 };
+    return saveMarks();
+  }
+  function pct(score, outOf) { return Math.round(100 * score / outOf); }
+  /** A plain-words band for a percentage, so the meter is never colour alone. */
+  function scoreBand(p) { return p >= 70 ? "Strong" : p >= 50 ? "Secure" : p >= 30 ? "Developing" : "Needs work"; }
+  function scoreClass(p) { return p >= 70 ? "s4" : p >= 50 ? "s3" : p >= 30 ? "s2" : "s1"; }
 
   // ---- unit switching
   function setUnit(u) {
@@ -67,6 +113,12 @@
   function matches(q) {
     if (fTopic.value && q.topics.indexOf(fTopic.value) < 0) return false;
     if (fYear.value && String(q.year) !== fYear.value) return false;
+    if (fMine.value) {
+      var mm = myMark(q);
+      if (fMine.value === "todo" && mm) return false;
+      if (fMine.value === "done" && !mm) return false;
+      if (fMine.value === "low" && !(mm && mm.score * 2 < mm.outOf)) return false;
+    }
     var s = fSearch.value.trim().toLowerCase();
     if (s && (q.text + " " + q.topics.join(" ")).toLowerCase().indexOf(s) < 0) return false;
     return true;
@@ -83,6 +135,7 @@
     }
     if (fTopic.value) p.set("topic", topicNum(fTopic.value));
     if (fYear.value) p.set("year", fYear.value);
+    if (fMine.value) p.set("mine", fMine.value);
     if (fSearch.value.trim()) p.set("q", fSearch.value.trim());
     if (id) p.set("id", id);
     history.replaceState(null, "", "?" + p.toString());
@@ -95,6 +148,7 @@
     missingTopic = p.get("topic") && !fTopic.value ? p.get("topic") : null;
     fYear.value = fYear.querySelector('option[value="' + (p.get("year") || "") + '"]') ? (p.get("year") || "") : "";
     fSearch.value = p.get("q") || "";
+    fMine.value = fMine.querySelector('option[value="' + (p.get("mine") || "") + '"]') ? (p.get("mine") || "") : "";
     setView(p.get("view") === "analysis" ? "analysis" : "questions");
     var id = p.get("id");
     if (id && document.getElementById(id)) {
@@ -137,6 +191,42 @@
       ms.hidden = !ms.hidden;
       msBtn.textContent = ms.hidden ? "Show mark scheme" : "Hide mark scheme";
     };
+
+    // My mark: the student records what they scored (after marking against the scheme or with AI).
+    var mineForm = node.querySelector(".my-mark"), mineIn = mineForm.querySelector("input"),
+        mineStatus = node.querySelector(".my-mark-status"), mineClear = node.querySelector(".my-mark-clear");
+    var inputId = "mine-" + q.id;
+    mineIn.id = inputId; mineForm.querySelector("label").htmlFor = inputId;
+    mineIn.max = q.marks;
+    mineForm.querySelector(".out-of").textContent = "/ " + q.marks;
+    function showMine(msg) {
+      var m = myMark(q);
+      node.classList.toggle("is-marked", !!m);
+      mineClear.hidden = !m;
+      if (m) {
+        var p = pct(m.score, m.outOf);
+        mineStatus.textContent = msg || ("Saved: " + m.score + "/" + m.outOf + " (" + p + "%)" +
+          (m.attempts > 1 ? ", " + m.attempts + " attempts" : "") + ".");
+        mineStatus.className = "my-mark-status " + scoreClass(p);
+        if (document.activeElement !== mineIn) mineIn.value = m.score;
+      } else {
+        mineStatus.textContent = msg || "";
+        mineStatus.className = "my-mark-status";
+      }
+    }
+    mineForm.onsubmit = function (ev) {
+      ev.preventDefault();
+      var v = mineIn.value.trim(), n = Number(v);
+      if (v === "" || !isFinite(n) || n < 0 || n > q.marks || Math.round(n) !== n) {
+        mineStatus.textContent = "Enter a whole number from 0 to " + q.marks + ".";
+        mineStatus.className = "my-mark-status error";
+        return;
+      }
+      var ok = setMyMark(q, n);
+      showMine(ok ? null : "Saved for now, but your browser is blocking storage, so it will be lost when you close the page.");
+    };
+    mineClear.onclick = function () { setMyMark(q, null); mineIn.value = ""; showMine("Mark cleared."); };
+    showMine();
 
     var marker = node.querySelector(".marker");
     node.querySelector(".mark-btn").onclick = function () {
@@ -202,9 +292,11 @@
     var rows = Object.keys(spec).map(function (n) {
       var name = n + ". " + spec[n];
       var r = { num: parseInt(n, 10), name: name, title: spec[n], byYear: {}, count: 0, total: 0, last: 0,
-                note: (NOT_ON_PAPER[unit] || {})[n] || "" };
+                note: (NOT_ON_PAPER[unit] || {})[n] || "", mine: { questions: 0, score: 0, outOf: 0 } };
       questions.forEach(function (q) {
         if (q.topics.indexOf(name) < 0) return;
+        var m = myMark(q);
+        if (m) { r.mine.questions++; r.mine.score += m.score; r.mine.outOf += m.outOf; }
         r.byYear[q.year] = (r.byYear[q.year] || 0) + q.marks;
         r.count += 1; r.total += q.marks;
         if (q.year > r.last) r.last = q.year;
@@ -250,6 +342,10 @@
       if (by === "papers") return b.papers - a.papers || b.total - a.total || a.num - b.num;
       if (by === "recent") return a.last - b.last || a.papers - b.papers || a.num - b.num;
       if (by === "spec") return a.num - b.num;
+      if (by === "mine") {
+        if (!a.mine.questions !== !b.mine.questions) return a.mine.questions ? -1 : 1;   // unmarked topics last
+        return (a.mine.outOf ? a.mine.score / a.mine.outOf : 0) - (b.mine.outOf ? b.mine.score / b.mine.outOf : 0) || b.total - a.total;
+      }
       return b.total - a.total || b.papers - a.papers || a.num - b.num;
     });
     var maxTotal = Math.max.apply(null, rows.map(function (r) { return r.total; }).concat([1]));
@@ -261,7 +357,7 @@
     var head = cell("thead"), hr = cell("tr");
     hr.appendChild(cell("th", "an-topic", "Topic"));
     years.forEach(function (y) { var th = cell("th", "an-year", y); th.scope = "col"; hr.appendChild(th); });
-    ["Papers", "Total marks", "Last set"].forEach(function (t) { var th = cell("th", "an-num", t); th.scope = "col"; hr.appendChild(th); });
+    ["Papers", "Total marks", "Last set", "Your score"].forEach(function (t) { var th = cell("th", "an-num", t); th.scope = "col"; hr.appendChild(th); });
     hr.firstChild.scope = "col";
     head.appendChild(hr); anTable.appendChild(head);
 
@@ -308,11 +404,66 @@
       tc.appendChild(bar);
       tr.appendChild(tc);
       tr.appendChild(cell("td", "an-num", r.last || "–"));
+      tr.appendChild(scoreCell(r));
       body.appendChild(tr);
     });
     anTable.appendChild(body);
+    renderMySummary();
     count.textContent = "";
   }
+  /** The "Your score" meter: marks scored on this topic's questions the student has marked. */
+  function scoreCell(r) {
+    var td = cell("td", "an-num an-mine");
+    if (r.note) { td.textContent = "–"; return td; }
+    if (!r.mine.questions) {
+      var none = cell("span", "an-empty", "Not tried");
+      none.title = "Record your marks on " + r.title + " questions to see your score";
+      td.appendChild(none);
+      return td;
+    }
+    var p = pct(r.mine.score, r.mine.outOf);
+    td.appendChild(cell("span", "an-figure", p + "%"));
+    var meter = cell("span", "meter"); meter.setAttribute("aria-hidden", "true");
+    var fill = cell("span", "meter-fill " + scoreClass(p)); fill.style.width = p + "%";
+    meter.appendChild(fill);
+    td.appendChild(meter);
+    td.appendChild(cell("span", "an-band", scoreBand(p) + " · " + r.mine.questions + " question" + (r.mine.questions === 1 ? "" : "s")));
+    td.title = r.title + ": " + r.mine.score + " of " + r.mine.outOf + " marks on " + r.mine.questions + " question" +
+      (r.mine.questions === 1 ? "" : "s") + " you have marked" + (r.mine.questions < 3 ? ". Mark a few more for a fairer picture." : ".");
+    return td;
+  }
+
+  function renderMySummary() {
+    var box = el("my-summary"), done = questions.filter(myMark);
+    box.textContent = "";
+    if (!done.length) {
+      box.appendChild(cell("p", "", "Your score: when you mark a question (yourself with the mark scheme, or with the AI marking prompt), enter your mark under it. " +
+        "Your score on each topic then appears in the last column, so you can see where you are strong and where you lose marks."));
+      return;
+    }
+    var sc = 0, of = 0;
+    done.forEach(function (q) { var m = myMark(q); sc += m.score; of += m.outOf; });
+    var p = pct(sc, of);
+    var line = cell("p");
+    line.appendChild(cell("strong", "", "Your marks so far in " + UNITS[unit].label + ": "));
+    line.appendChild(document.createTextNode(sc + " out of " + of + " (" + p + "%, " + scoreBand(p).toLowerCase() + ") on " +
+      done.length + " of " + questions.length + " questions. "));
+    var low = cell("button", "linkish", "Show questions where I scored under half");
+    low.type = "button";
+    low.onclick = function () { fTopic.value = ""; fYear.value = ""; fSearch.value = ""; fMine.value = "low"; setView("questions"); writeUrl(); window.scrollTo(0, 0); };
+    line.appendChild(low);
+    box.appendChild(line);
+    var clear = cell("button", "linkish danger", "Clear all my marks for " + UNITS[unit].label);
+    clear.type = "button";
+    clear.onclick = function () {
+      if (!window.confirm("Delete every mark you have recorded for " + UNITS[unit].label + " on this device?")) return;
+      Object.keys(myMarks).forEach(function (k) { if (k.indexOf(unit + ":") === 0) delete myMarks[k]; });
+      saveMarks();
+      renderAnalysis();
+    };
+    box.appendChild(clear);
+  }
+
   anSort.onchange = renderAnalysis;
   document.querySelectorAll(".view-btn").forEach(function (b) {
     b.onclick = function () { setView(b.getAttribute("data-view")); writeUrl(); };
@@ -340,7 +491,8 @@
       "2. For each mark awarded, the mark scheme point it matches.",
       "3. The mark scheme points the student missed.",
       "4. Two or three specific things the student could do to improve this answer.",
-      "If the question is marked using bands (extended response), state the band and explain why."
+      "If the question is marked using bands (extended response), state the band and explain why.",
+      "End with one line on its own in exactly this form, so the student can record it: Total: X/" + q.marks
     ].join("\n");
   }
 
@@ -382,7 +534,7 @@
       update();
     };
   });
-  [fTopic, fYear].forEach(function (s) { s.onchange = update; });
+  [fTopic, fYear, fMine].forEach(function (s) { s.onchange = update; });
   var timer;
   fSearch.oninput = function () { clearTimeout(timer); timer = setTimeout(update, 150); };
   readUrl();

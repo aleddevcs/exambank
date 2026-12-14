@@ -92,3 +92,21 @@ select, input[type=search], textarea { font: inherit; font-size: .95rem; color: 
   .scroll-hint { display: block; }
   .an-table th.an-topic { min-width: 140px; }
 }
+
+/* the student's own marks */
+.my-mark { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; padding: 8px 10px; background: var(--bg); border-radius: 8px; font-size: .9rem; }
+.my-mark label { font-weight: 600; }
+.my-mark input { width: 4.5em; font: inherit; font-size: .95rem; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; background: #fff; color: var(--ink); }
+.btn.small { padding: 3px 12px; font-size: .85rem; }
+.linkish { font: inherit; font-size: .85rem; background: none; border: 0; padding: 2px 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.linkish.danger { color: #b42318; }
+.my-mark-status { font-size: .85rem; font-weight: 600; }
+.my-mark-status.error { color: #b42318; }
+.card.is-marked { border-left: 4px solid var(--accent); }
+.s1 { color: #b42318; } .s2 { color: #9a5b00; } .s3 { color: #1f5fbf; } .s4 { color: #18794e; }
+.meter { display: block; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 3px 0 2px; min-width: 70px; }
+.meter-fill { display: block; height: 100%; background: currentColor; }
+.an-mine { min-width: 110px; }
+.my-summary { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; font-size: .92rem; }
+.my-summary p { margin: 0 0 4px; }
+.my-summary .linkish { margin-right: 14px; }

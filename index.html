@@ -36,6 +36,14 @@
     <label>Year
       <select id="f-year"><option value="">All years</option></select>
     </label>
+    <label>My marks
+      <select id="f-mine">
+        <option value="">All questions</option>
+        <option value="todo">Not marked yet</option>
+        <option value="done">Marked</option>
+        <option value="low">Under half marks</option>
+      </select>
+    </label>
     <label class="grow">Search
       <input id="f-search" type="search" placeholder="e.g. binary search, TCP/IP, two's complement">
     </label>
@@ -57,6 +65,7 @@
           <option value="papers">Most papers</option>
           <option value="recent">Least recently examined</option>
           <option value="spec">Specification order</option>
+          <option value="mine">My weakest first</option>
         </select>
       </label>
       <div class="legend" aria-hidden="true">
@@ -64,12 +73,15 @@
         <span class="lg h1">1–4</span><span class="lg h2">5–9</span><span class="lg h3">10–14</span><span class="lg h4">15+</span>
       </div>
     </div>
+    <div id="my-summary" class="my-summary" aria-live="polite"></div>
     <p class="scroll-hint">Scroll the table sideways to see every year.</p>
     <div class="an-scroll">
       <table class="an-table" id="an-table"></table>
     </div>
     <p class="note">Each figure is the marks on that topic in that paper. Click a figure to see those questions, or a topic to see all its questions.
-      A few questions cover two topics, so they count towards both.</p>
+      A few questions cover two topics, so they count towards both.
+      <strong>Your score</strong> is the marks you recorded on that topic's questions, out of the marks available on them.
+      Your marks are saved in this browser on this device only.</p>
   </section>
 </main>
 
@@ -101,6 +113,14 @@
         <span class="copied" aria-live="polite"></span>
       </div>
     </div>
+    <form class="my-mark" novalidate>
+      <label>My mark</label>
+      <input type="number" inputmode="numeric" min="0" step="1">
+      <span class="out-of"></span>
+      <button class="btn ghost small" type="submit">Save</button>
+      <button class="linkish my-mark-clear" type="button" hidden>Clear</button>
+      <span class="my-mark-status" aria-live="polite"></span>
+    </form>
   </article>
 </template>
 
