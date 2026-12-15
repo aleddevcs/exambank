@@ -109,8 +109,19 @@
     }));
   }
 
+  /** One photo, rotated and shrunk to at most WIDTH pixels wide, as a JPEG data URL (for answer files). */
+  function toDataUrl(p) {
+    var s = rotatedSize(p), k = Math.min(1, WIDTH / s.w);
+    var c = document.createElement("canvas");
+    c.width = Math.round(s.w * k); c.height = Math.round(s.h * k);
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    drawRotated(ctx, p, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.8);
+  }
+
   window.ExamPhotos = {
     MAX_PHOTOS: MAX_PHOTOS, loadFile: loadFile, loadUrl: loadWithImg,
-    thumbnail: thumbnail, combine: combine
+    thumbnail: thumbnail, combine: combine, toDataUrl: toDataUrl
   };
 })();

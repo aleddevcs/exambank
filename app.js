@@ -11,14 +11,7 @@
    *   index.html?unit=1&view=analysis        the topic analysis for a unit
    * The address bar keeps up with the filters, so any view can be copied and shared.
    */
-  var UNITS = {
-    "1": { key: "unit1", label: "AS Unit 1", title: "AS Unit 1: Fundamentals of Computer Science",
-           name: "WJEC AS Computer Science Unit 1 (Fundamentals of Computer Science)" },
-    "3": { key: "unit3", label: "A2 Unit 3", title: "A2 Unit 3: Programming and System Development",
-           name: "WJEC A level Computer Science Unit 3 (Programming and System Development)" },
-    "4": { key: "unit4", label: "A2 Unit 4", title: "A2 Unit 4: Computer Architecture, Data, Communication and Applications",
-           name: "WJEC A level Computer Science Unit 4 (Computer Architecture, Data, Communication and Applications)" }
-  };
+  var UNITS = window.ExamPrompt.UNITS;
   var DATA = window.EXAM_DATA || {};
   var SPEC = window.EXAM_SPEC || {};
   // spec topics that a unit's written paper never examines
@@ -128,8 +121,8 @@
   function writeUrl(id) {
     var p = new URLSearchParams();
     p.set("unit", unit);
-    if (view === "analysis") {
-      p.set("view", "analysis");
+    if (view === "analysis" || view === "paper") {
+      p.set("view", view);
       history.replaceState(null, "", "?" + p.toString());
       return;
     }
@@ -149,7 +142,7 @@
     fYear.value = fYear.querySelector('option[value="' + (p.get("year") || "") + '"]') ? (p.get("year") || "") : "";
     fSearch.value = p.get("q") || "";
     fMine.value = fMine.querySelector('option[value="' + (p.get("mine") || "") + '"]') ? (p.get("mine") || "") : "";
-    setView(p.get("view") === "analysis" ? "analysis" : "questions");
+    setView(p.get("view") === "analysis" || p.get("view") === "paper" ? p.get("view") : "questions");
     var id = p.get("id");
     if (id && document.getElementById(id)) {
       var node = document.getElementById(id);
@@ -228,6 +221,19 @@
     mineClear.onclick = function () { setMyMark(q, null); mineIn.value = ""; showMine("Mark cleared."); };
     showMine();
 
+    var addBtn = node.querySelector(".paper-btn");
+    function showAdd() {
+      var on = builder.ids.indexOf(q.id) !== -1 && builder.unit === unit;
+      var other = builder.ids.length && builder.unit !== unit;
+      addBtn.textContent = on ? "✓ On my paper" : "Add to paper";
+      addBtn.classList.toggle("on", on);
+      addBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      addBtn.disabled = !!other;
+      addBtn.title = other ? "Your paper is for " + UNITS[builder.unit].label + ". Clear it in Build a paper to start one for this unit." : "";
+    }
+    addBtn.onclick = function () { togglePaper(q); showAdd(); };
+    showAdd();
+
     var marker = node.querySelector(".marker");
     node.querySelector(".mark-btn").onclick = function () {
       marker.hidden = !marker.hidden;
@@ -268,7 +274,7 @@
 
   function update() {
     missingTopic = null;
-    if (view === "analysis") renderAnalysis(); else render();
+    if (view === "analysis") renderAnalysis(); else if (view === "paper") renderBuilder(); else render();
     writeUrl();
   }
 
@@ -277,12 +283,13 @@
     view = v;
     el("questions-view").hidden = v !== "questions";
     el("analysis-view").hidden = v !== "analysis";
+    el("paper-view").hidden = v !== "paper";
     document.querySelectorAll(".view-btn").forEach(function (b) {
       var on = b.getAttribute("data-view") === v;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    if (v === "analysis") renderAnalysis(); else render();
+    if (v === "analysis") renderAnalysis(); else if (v === "paper") renderBuilder(); else render();
   }
 
   // ---- topic analysis: how often each spec topic has been examined
@@ -598,66 +605,144 @@
     draw();
   }
 
-  // ---- AI marking prompt
-  function markingPrompt(q, answer, photo) {
-    return [
-      "You are an experienced WJEC examiner for " + UNITS[unit].name + ".",
-      "Mark the student's answer below strictly against the official WJEC mark scheme. Only award marks for points in the mark scheme (or clearly equivalent to them), and do not go over the maximum for any part.",
-      "",
-      "=== QUESTION (" + q.year + " paper, Question " + q.q + ", " + q.marks + " marks) ===",
-      q.text,
-      "",
-      "=== OFFICIAL MARK SCHEME ===",
-      "(Copied from a PDF table, so columns may run together: the marks and assessment-objective codes such as 1.1b appear beside each point.)",
-      "(Notation: in the question and mark scheme, NOT A or NOT(A + B) stands for a bar drawn over A or over (A + B), so a student's bar, NOT, ¬ or ' all mean the same. Text in [square brackets] describes a diagram or table drawn in the paper.)",
-      q.msText || "(not available)",
-      "",
-      booleanGuidance(q),
-      "=== STUDENT'S ANSWER ===",
-      answerSection(answer, photo),
-      "",
-      "=== PLEASE RESPOND WITH ===",
-      "1. The mark for each part and the total, out of " + q.marks + ".",
-      "2. For each mark awarded, the mark scheme point it matches.",
-      "3. The mark scheme points the student missed.",
-      "4. Two or three specific things the student could do to improve this answer.",
-      "If the question is marked using bands (extended response), state the band and explain why.",
-      "End with one line on its own in exactly this form, so the student can record it: Total: X/" + q.marks
-    ].filter(function (line) { return line !== null; }).join("\n");
+  // ---- building a practice paper (teacher), saved in this browser
+  var BUILDER_KEY = "wjec-exambank.builder.v1";
+  var builder = (function () {
+    var s = storage(), b = null;
+    try { b = s && JSON.parse(s.getItem(BUILDER_KEY)); } catch (e) { b = null; }
+    if (!b || !UNITS[b.unit] || !Array.isArray(b.ids)) b = { unit: "1", ids: [], title: "", minutes: null };
+    return b;
+  })();
+  function saveBuilder() { var s = storage(); if (s) try { s.setItem(BUILDER_KEY, JSON.stringify(builder)); } catch (e) { /* ignore */ } paperCount(); }
+  function paperCount() { el("paper-count").textContent = builder.ids.length ? " (" + builder.ids.length + ")" : ""; }
+  function togglePaper(q) {
+    if (builder.ids.length && builder.unit !== unit) return;
+    builder.unit = unit;
+    var i = builder.ids.indexOf(q.id);
+    if (i === -1) builder.ids.push(q.id); else builder.ids.splice(i, 1);
+    saveBuilder();
+  }
+  function builderQuestions() {
+    var all = DATA[UNITS[builder.unit].key] || [], byId = {};
+    all.forEach(function (q) { byId[q.id] = q; });
+    return builder.ids.map(function (id) { return byId[id]; }).filter(Boolean);
+  }
+  function paperLink(mode) {
+    var p = new URLSearchParams();
+    p.set("u", builder.unit); p.set("q", builder.ids.join(","));
+    p.set("t", builder.title.trim() || "Practice paper");
+    if (builder.minutes) p.set("m", String(builder.minutes));
+    if (mode) p.set("mode", mode);
+    return new URL("paper.html?" + p.toString(), location.href).href;
   }
 
-  /** Questions that ask the student to simplify a Boolean expression (Logical operations, Units 1 and 3). */
-  function isBooleanSimplification(q) {
-    return /simplif/i.test(q.text) && q.topics.some(function (t) { return /^2\.\s*Logical operations/.test(t); });
+  function renderBuilder() {
+    var box = el("paper-builder");
+    box.textContent = "";
+    var qs = builderQuestions();
+    var total = qs.reduce(function (n, q) { return n + q.marks; }, 0);
+    if (!qs.length) {
+      box.appendChild(cell("p", "", "Your paper is empty. In Questions, use the topic and year filters to find questions, and press “Add to paper” on each one you want. They are added in the order you choose, and you can reorder them here."));
+      return;
+    }
+    if (builder.unit !== unit) box.appendChild(cell("p", "caution", "This paper is for " + UNITS[builder.unit].label + ". Switch to that unit to add more questions."));
+    var suggested = Math.round(total * 1.25 / 5) * 5 || 5;
+    var form = cell("div", "builder-form");
+    var title = cell("input"); title.type = "text"; title.id = "paper-title"; title.maxLength = 60; title.value = builder.title;
+    title.placeholder = UNITS[builder.unit].label + " practice paper";
+    title.oninput = function () { builder.title = title.value; saveBuilder(); links(); };
+    var mins = cell("input"); mins.type = "number"; mins.id = "paper-minutes"; mins.min = 0; mins.max = 600; mins.step = 5;
+    mins.value = builder.minutes == null ? suggested : builder.minutes;
+    if (builder.minutes == null) { builder.minutes = suggested; saveBuilder(); }
+    mins.oninput = function () { builder.minutes = Math.max(0, Math.min(600, parseInt(mins.value, 10) || 0)); saveBuilder(); links(); };
+    var l1 = cell("label", "", "Title"); l1.htmlFor = "paper-title";
+    var l2 = cell("label", "", "Time in minutes (0 for no timer)"); l2.htmlFor = "paper-minutes";
+    form.appendChild(cell("div", "field")); form.lastChild.appendChild(l1); form.lastChild.appendChild(title);
+    form.appendChild(cell("div", "field")); form.lastChild.appendChild(l2); form.lastChild.appendChild(mins);
+    box.appendChild(form);
+    box.appendChild(cell("p", "note", UNITS[builder.unit].label + " · " + qs.length + " question" + (qs.length === 1 ? "" : "s") + " · " + total + " marks. " +
+      "The suggested time is about 1¼ minutes a mark; change it to suit."));
+
+    var ol = cell("ol", "builder-list");
+    qs.forEach(function (q, i) {
+      var li = cell("li", "builder-item");
+      li.appendChild(cell("span", "builder-name", "Question " + (i + 1) + ": " + q.year + " Question " + q.q + " · " + q.marks + " marks · " +
+        q.topics.map(function (t) { return t.replace(/^\d+\.\s*/, ""); }).join(", ")));
+      var tools = cell("span", "photo-tools");
+      function tool(text, label, fn) { var b = cell("button", "photo-btn", text); b.type = "button"; b.setAttribute("aria-label", label); b.title = label; b.onclick = fn; tools.appendChild(b); }
+      if (i > 0) tool("↑", "Move question " + (i + 1) + " up", function () { builder.ids.splice(i - 1, 0, builder.ids.splice(i, 1)[0]); saveBuilder(); renderBuilder(); });
+      if (i < qs.length - 1) tool("↓", "Move question " + (i + 1) + " down", function () { builder.ids.splice(i + 1, 0, builder.ids.splice(i, 1)[0]); saveBuilder(); renderBuilder(); });
+      tool("✕", "Remove question " + (i + 1), function () { builder.ids.splice(i, 1); saveBuilder(); renderBuilder(); });
+      li.appendChild(tools);
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+
+    var linkBox = cell("div", "builder-links");
+    box.appendChild(linkBox);
+    function links() {
+      linkBox.textContent = "";
+      var msg = cell("span", "copied"); msg.setAttribute("aria-live", "polite");
+      var row = cell("div", "actions");
+      var c1 = cell("button", "btn", "Copy student link"); c1.type = "button";
+      c1.onclick = function () { copy(paperLink()).then(function (ok) { msg.textContent = ok ? "Copied. Paste it into your Teams assignment." : "Copy failed."; }); };
+      var a1 = cell("a", "btn ghost", "Preview as a student"); a1.href = paperLink(); a1.target = "_blank"; a1.rel = "noopener";
+      var a2 = cell("a", "btn ghost", "Open the marking page"); a2.href = paperLink("mark"); a2.target = "_blank"; a2.rel = "noopener";
+      row.appendChild(c1); row.appendChild(a1); row.appendChild(a2); row.appendChild(msg);
+      linkBox.appendChild(row);
+      linkBox.appendChild(cell("p", "note", "The paper is stored in the link itself, so nothing is saved online. Keep the marking page link (bookmark it): it has the print buttons for the paper and the mark scheme."));
+    }
+    links();
+    var clear = cell("button", "linkish danger", "Clear this paper and start a new one"); clear.type = "button";
+    clear.onclick = function () {
+      if (!window.confirm("Remove every question from this paper? Links you have already shared still work.")) return;
+      builder = { unit: unit, ids: [], title: "", minutes: null }; saveBuilder(); renderBuilder();
+    };
+    box.appendChild(clear);
   }
 
-  /*
-   * WJEC award full marks for a correct simplification reached by valid steps, however many steps are
-   * shown ("may use more or fewer rules and correctly arrive at the answer – award full marks"; "may award
-   * many marks for each line"). Marks per step are for answers that end up wrong. AI markers tend to count
-   * the mark scheme's lines instead, so spell this out.
-   */
-  function booleanGuidance(q) {
-    if (!isBooleanSimplification(q)) return null;
-    return [
-      "=== HOW WJEC MARK BOOLEAN SIMPLIFICATION (follow this) ===",
-      "- The lines in the mark scheme are one possible route, not a required number of steps.",
-      "- If the student's final expression is correct (or equivalent, e.g. terms in a different order) and every step they wrote is a valid use of a Boolean law, identity or rule, award FULL marks. This applies even if they used fewer lines than the mark scheme, combined several simplifications in one line, worked in a different order or used a different valid method. One line can earn several marks.",
-      "- Only mark step by step when the final answer is wrong or unfinished: then award one mark for each correct, valid simplification, up to the maximum the mark scheme allows for a wrong answer.",
-      "- The question asks the student to show their working, so some working must be shown. A final answer with no working should not get full marks, and a truth table alone gets no credit for the simplification.",
-      "- If the question requires a particular law (for example De Morgan's) or asks the student to name each law used, check that they did. That part is required.",
-      ""
-    ].join("\n");
+  // ---- marks returned by the teacher as a results code (see paper.js)
+  function addTeacherMarks(text) {
+    var m = /EXAMBANK-RESULTS:([A-Za-z0-9_-]+)/.exec(String(text || ""));
+    if (!m) return { ok: false, message: "No results code found. Copy the whole line that starts with EXAMBANK-RESULTS: from your teacher’s feedback." };
+    var r;
+    try {
+      var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+      r = JSON.parse(decodeURIComponent(escape(atob(b64 + "===".slice((b64.length + 3) % 4)))));
+    } catch (e) { r = null; }
+    if (!r || !UNITS[r.u] || !Array.isArray(r.q) || !Array.isArray(r.s) || r.q.length !== r.s.length) {
+      return { ok: false, message: "That results code is damaged. Copy it again from your teacher’s feedback." };
+    }
+    var byId = {}; (DATA[UNITS[r.u].key] || []).forEach(function (q) { byId[q.id] = q; });
+    var added = 0, score = 0, outOf = 0;
+    r.q.forEach(function (id, i) {
+      var q = byId[id], s = r.s[i];
+      if (!q || typeof s !== "number" || !isFinite(s) || s < 0) return;
+      s = Math.min(Math.round(s), q.marks);
+      var key = r.u + ":" + id, old = myMarks[key];
+      myMarks[key] = { score: s, outOf: q.marks, topics: q.topics.map(topicNum), year: q.year, ts: Date.now(), attempts: (old ? old.attempts : 0) + 1 };
+      added++; score += s; outOf += q.marks;
+    });
+    if (!added) return { ok: false, message: "None of the questions in that code are in the exam bank." };
+    var ok = saveMarks();
+    return { ok: true, message: "Added your marks for " + added + " question" + (added === 1 ? "" : "s") + " from “" + String(r.t || "your paper").slice(0, 60) + "”: " +
+      score + "/" + outOf + " (" + pct(score, outOf) + "%)." + (ok ? " They now count towards Your score in Topic analysis." : " Your browser is blocking storage, so they won’t be kept.") };
   }
+  (function () {
+    var dlg = el("results-dialog"), ta = el("results-code"), msg = el("results-msg");
+    el("results-open").onclick = function () { msg.textContent = ""; ta.value = ""; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); ta.focus(); };
+    el("results-close").onclick = function () { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
+    el("results-add").onclick = function () {
+      var res = addTeacherMarks(ta.value);
+      msg.textContent = res.message;
+      msg.className = res.ok ? "copied" : "photo-error";
+      if (res.ok) { ta.value = ""; if (view === "analysis") renderAnalysis(); else if (view === "questions") render(); }
+    };
+  })();
+  paperCount();
 
-  function answerSection(answer, photo) {
-    if (!photo || !photo.photos) return answer || "The student's answer is in the attached image. Read it carefully before marking.";
-    var text = "The student's handwritten answer is in the attached image. (If there is more than one image, they are pages of the same answer: read them in order, first to last.) " +
-      (photo.question ? "A picture of the question comes first, then " : "There ") + (photo.question ? "" : (photo.photos === 1 ? "is " : "are ")) +
-      photo.photos + " photo" + (photo.photos === 1 ? "" : "s") + " of their answer, in order, each under a dark label that says which photo it is. " +
-      "Read every part carefully before marking. If any part is unreadable, say which part instead of guessing.";
-    return answer ? answer + "\n\n" + text.replace("The student's handwritten answer is in", "The student also attached handwritten work in") : text;
-  }
+  // ---- AI marking prompt (shared with papers: prompt.js)
+  function markingPrompt(q, answer, photo) { return window.ExamPrompt.single(q, unit, answer, photo); }
 
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) {

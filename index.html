@@ -25,6 +25,8 @@
     <nav class="views" aria-label="View">
       <button class="view-btn" type="button" data-view="questions">Questions</button>
       <button class="view-btn" type="button" data-view="analysis">Topic analysis</button>
+      <button class="view-btn" type="button" data-view="paper">Build a paper<span id="paper-count"></span></button>
+      <button class="linkish results-open" type="button" id="results-open">Add marks from my teacher</button>
     </nav>
   </section>
 
@@ -83,7 +85,25 @@
       <strong>Your score</strong> is the marks you recorded on that topic's questions, out of the marks available on them.
       Your marks are saved in this browser on this device only.</p>
   </section>
+  <section id="paper-view" class="builder" hidden>
+    <p class="caution">For teachers: build a practice paper from past paper questions and share it as a link, for example in a Teams assignment.
+      Students sit it online or on paper and hand in one answers file. On the marking page you get one anonymous AI marking prompt per student,
+      and a results code to give each student their marks back.</p>
+    <div id="paper-builder" class="card"></div>
+  </section>
 </main>
+
+<dialog id="results-dialog" class="results-dialog" aria-labelledby="results-title">
+  <h2 id="results-title">Add marks from my teacher</h2>
+  <p class="note">Paste the results your teacher gave you in Teams. Only the line starting EXAMBANK-RESULTS: is needed, but pasting everything is fine.</p>
+  <label for="results-code" class="visually-hidden">Results from your teacher</label>
+  <textarea id="results-code" rows="5"></textarea>
+  <div class="actions">
+    <button class="btn" type="button" id="results-add">Add my marks</button>
+    <button class="btn ghost" type="button" id="results-close">Close</button>
+  </div>
+  <p id="results-msg" role="status"></p>
+</dialog>
 
 <footer class="wrap foot">
   Questions and mark schemes © WJEC CBAC Ltd. For revision use by students.
@@ -100,6 +120,7 @@
     <div class="actions">
       <button class="btn ms-btn" type="button">Show mark scheme</button>
       <button class="btn ghost mark-btn" type="button">Mark my answer</button>
+      <button class="btn ghost small paper-btn" type="button">Add to paper</button>
     </div>
     <div class="ms" hidden>
       <p class="note">Official WJEC mark scheme</p>
@@ -138,6 +159,7 @@
 <script src="data/unit1.js"></script>
 <script src="data/unit3.js"></script>
 <script src="data/unit4.js"></script>
+<script src="prompt.js"></script>
 <script src="photos.js"></script>
 <script src="app.js"></script>
 </body>
