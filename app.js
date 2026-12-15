@@ -612,6 +612,7 @@
       "(Notation: in the question and mark scheme, NOT A or NOT(A + B) stands for a bar drawn over A or over (A + B), so a student's bar, NOT, ¬ or ' all mean the same. Text in [square brackets] describes a diagram or table drawn in the paper.)",
       q.msText || "(not available)",
       "",
+      booleanGuidance(q),
       "=== STUDENT'S ANSWER ===",
       answerSection(answer, photo),
       "",
@@ -622,6 +623,30 @@
       "4. Two or three specific things the student could do to improve this answer.",
       "If the question is marked using bands (extended response), state the band and explain why.",
       "End with one line on its own in exactly this form, so the student can record it: Total: X/" + q.marks
+    ].filter(function (line) { return line !== null; }).join("\n");
+  }
+
+  /** Questions that ask the student to simplify a Boolean expression (Logical operations, Units 1 and 3). */
+  function isBooleanSimplification(q) {
+    return /simplif/i.test(q.text) && q.topics.some(function (t) { return /^2\.\s*Logical operations/.test(t); });
+  }
+
+  /*
+   * WJEC award full marks for a correct simplification reached by valid steps, however many steps are
+   * shown ("may use more or fewer rules and correctly arrive at the answer – award full marks"; "may award
+   * many marks for each line"). Marks per step are for answers that end up wrong. AI markers tend to count
+   * the mark scheme's lines instead, so spell this out.
+   */
+  function booleanGuidance(q) {
+    if (!isBooleanSimplification(q)) return null;
+    return [
+      "=== HOW WJEC MARK BOOLEAN SIMPLIFICATION (follow this) ===",
+      "- The lines in the mark scheme are one possible route, not a required number of steps.",
+      "- If the student's final expression is correct (or equivalent, e.g. terms in a different order) and every step they wrote is a valid use of a Boolean law, identity or rule, award FULL marks. This applies even if they used fewer lines than the mark scheme, combined several simplifications in one line, worked in a different order or used a different valid method. One line can earn several marks.",
+      "- Only mark step by step when the final answer is wrong or unfinished: then award one mark for each correct, valid simplification, up to the maximum the mark scheme allows for a wrong answer.",
+      "- The question asks the student to show their working, so some working must be shown. A final answer with no working should not get full marks, and a truth table alone gets no credit for the simplification.",
+      "- If the question requires a particular law (for example De Morgan's) or asks the student to name each law used, check that they did. That part is required.",
+      ""
     ].join("\n");
   }
 

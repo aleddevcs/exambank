@@ -29,6 +29,15 @@ a labelled JPEG to attach in any AI assistant (tested with Google AI Mode). On p
 - **Also include the question picture** (off by default) puts the question above the first photo, for answers
   drawn on a diagram or table. The prompt already contains the question's wording.
 
+## Boolean simplification prompts
+
+For the questions that ask students to simplify a Boolean expression (Logical operations in Units 1 and 3), the
+marking prompt adds WJEC's rule: a correct final expression reached by valid steps gets full marks, however
+many lines the student used, because several simplifications can be done in one line. Marks per step are only
+for answers that end up wrong. Working must still be shown, a truth table alone gets no credit, and any law the
+question requires (such as De Morgan's) must be used. This follows the published mark schemes ("may use more or
+fewer rules and correctly arrive at the answer – award full marks", "may award many marks for each line").
+
 ## My marks
 
 Under each question students can enter the mark they got (after checking against the mark scheme, or with the AI
