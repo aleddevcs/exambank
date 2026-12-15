@@ -106,10 +106,21 @@
       <img class="ms-img" loading="lazy" alt="">
     </div>
     <div class="marker" hidden>
-      <p class="note">Write your answer below, then copy the marking prompt and paste it into Claude, ChatGPT or another AI assistant. If you answered on paper, take a photo, attach it in the AI chat and leave the box empty.</p>
+      <p class="note">Type your answer below, or add photos of your answer on paper. Then copy the marking prompt, paste it into your AI assistant (use one your school allows) and attach the image if you added photos.</p>
       <textarea rows="7" placeholder="Type your answer here, labelling each part, e.g. (a) ... (b) ..."></textarea>
+      <div class="photos">
+        <div class="photo-head">
+          <label class="btn ghost photo-add">Add photos of my answer<input type="file" accept="image/*" multiple class="visually-hidden"></label>
+          <span class="note">Good light, page flat, only your answer in the photo (no name or face).</span>
+        </div>
+        <ol class="photo-list"></ol>
+        <label class="photo-q" hidden><input type="checkbox"> Also include the question picture (useful if you drew on a diagram or table)</label>
+        <p class="photo-error" role="alert"></p>
+      </div>
       <div class="actions">
         <button class="btn copy-btn" type="button">Copy marking prompt</button>
+        <button class="btn photo-go" type="button" hidden>Copy prompt and download image</button>
+        <button class="btn ghost photo-share" type="button" hidden>Share to an app</button>
         <span class="copied" aria-live="polite"></span>
       </div>
     </div>
@@ -127,6 +138,7 @@
 <script src="data/unit1.js"></script>
 <script src="data/unit3.js"></script>
 <script src="data/unit4.js"></script>
+<script src="photos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

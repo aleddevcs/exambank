@@ -14,6 +14,21 @@ One site for past paper questions and mark schemes, sorted by topic.
 
 The **Topic analysis** view shows, for each spec topic, the marks it had in every past paper, how many papers it appeared on, its total marks and when it was last set. Click a figure to open those questions. It describes past papers only; it doesn't predict the next one.
 
+## Photos of a handwritten answer
+
+In **Mark my answer**, students can add photos of an answer written on paper (up to 8). They can reorder,
+rotate and remove them. **Copy prompt and download image** copies the marking prompt and downloads the photos as
+a labelled JPEG to attach in any AI assistant (tested with Google AI Mode). On phones that support it,
+**Share to an app** sends the image and prompt straight to an app.
+
+- Everything happens in the browser (`photos.js`): nothing is uploaded, and the photos are kept only while the
+  page is open. Re-saving the photos removes their hidden data, including GPS location.
+- Images are 1400 pixels wide. A new image starts at about one page tall (3000 pixels), because AI tools
+  shrink large images and small handwriting would become unreadable; a two-page answer gives two images, and
+  the prompt tells the AI to read them in order.
+- **Also include the question picture** (off by default) puts the question above the first photo, for answers
+  drawn on a diagram or table. The prompt already contains the question's wording.
+
 ## My marks
 
 Under each question students can enter the mark they got (after checking against the mark scheme, or with the AI

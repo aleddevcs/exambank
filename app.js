@@ -234,15 +234,19 @@
       if (!marker.hidden) marker.querySelector("textarea").focus();
     };
     var copied = node.querySelector(".copied");
+    function say(text) {
+      copied.textContent = text;
+      clearTimeout(copied._t);
+      copied._t = setTimeout(function () { copied.textContent = ""; }, 12000);
+    }
     node.querySelector(".copy-btn").onclick = function () {
       var answer = marker.querySelector("textarea").value.trim();
       copy(markingPrompt(q, answer)).then(function (ok) {
-        copied.textContent = ok
-          ? "Copied. Paste it into your AI assistant" + (answer ? "." : " and attach the photo of your answer.")
-          : "Copy failed. Your browser blocked it.";
-        setTimeout(function () { copied.textContent = ""; }, 6000);
+        say(ok ? "Copied. Paste it into your AI assistant" + (answer ? "." : " and attach a photo of your answer.")
+               : "Copy failed. Your browser blocked it.");
       });
     };
+    photoPanel(q, node, marker, say);
     return node;
   }
 
@@ -469,8 +473,133 @@
     b.onclick = function () { setView(b.getAttribute("data-view")); writeUrl(); };
   });
 
+  // ---- photos of a handwritten answer (kept in memory only, per question, until the page closes)
+  var photoStore = {};
+
+  function photoPanel(q, node, marker, say) {
+    var P = window.ExamPhotos;
+    var key = unit + ":" + q.id;
+    var st = photoStore[key] || (photoStore[key] = { photos: [], includeQ: false });
+    var input = marker.querySelector(".photo-add input"), list = marker.querySelector(".photo-list");
+    var qBox = marker.querySelector(".photo-q"), qCheck = qBox.querySelector("input");
+    var err = marker.querySelector(".photo-error");
+    var copyBtn = marker.querySelector(".copy-btn"), goBtn = marker.querySelector(".photo-go"), shareBtn = marker.querySelector(".photo-share");
+    var canShare = !!(navigator.canShare && window.File);
+    input.id = "photos-" + q.id;
+    qCheck.checked = st.includeQ;
+    qCheck.onchange = function () { st.includeQ = qCheck.checked; };
+
+    function btn(text, label, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "photo-btn"; b.textContent = text; b.setAttribute("aria-label", label); b.title = label;
+      b.onclick = fn;
+      return b;
+    }
+    function draw() {
+      list.textContent = "";
+      st.photos.forEach(function (p, i) {
+        var li = document.createElement("li");
+        li.className = "photo-item";
+        var t = P.thumbnail(p, 96); t.setAttribute("aria-hidden", "true");
+        li.appendChild(t);
+        var name = document.createElement("span"); name.className = "photo-name"; name.textContent = "Photo " + (i + 1);
+        li.appendChild(name);
+        var tools = document.createElement("span"); tools.className = "photo-tools";
+        if (i > 0) tools.appendChild(btn("↑", "Move photo " + (i + 1) + " up", function () { move(i, -1); }));
+        if (i < st.photos.length - 1) tools.appendChild(btn("↓", "Move photo " + (i + 1) + " down", function () { move(i, 1); }));
+        tools.appendChild(btn("⟳", "Rotate photo " + (i + 1), function () { p.rot = (p.rot + 90) % 360; draw(); }));
+        tools.appendChild(btn("✕", "Remove photo " + (i + 1), function () { st.photos.splice(i, 1); draw(); }));
+        li.appendChild(tools);
+        list.appendChild(li);
+      });
+      var has = st.photos.length > 0;
+      qBox.hidden = !has;
+      copyBtn.hidden = has;
+      goBtn.hidden = !has;
+      shareBtn.hidden = !has || !canShare;
+    }
+    function move(i, d) {
+      var p = st.photos.splice(i, 1)[0];
+      st.photos.splice(i + d, 0, p);
+      draw();
+    }
+    input.onchange = function () {
+      var files = Array.prototype.slice.call(input.files);
+      input.value = "";
+      err.textContent = "";
+      var room = P.MAX_PHOTOS - st.photos.length;
+      if (files.length > room) { err.textContent = "You can add up to " + P.MAX_PHOTOS + " photos."; files = files.slice(0, Math.max(0, room)); }
+      Promise.all(files.map(function (f) {
+        return P.loadFile(f).then(function (pic) { pic.rot = 0; return pic; }, function (e) { err.textContent = e.message; return null; });
+      })).then(function (pics) {
+        pics.forEach(function (pic) { if (pic) st.photos.push(pic); });
+        draw();
+      });
+    };
+
+    /** The prompt, then the image(s): resolves to { prompt, files: [File] }. */
+    function build() {
+      var parts = [];
+      var withQ = st.includeQ;
+      var start = withQ ? P.loadUrl(q.img).then(function (pic) {
+        pic.rot = 0; parts.push({ picture: pic, label: "Question: " + q.year + " Question " + q.q, maxWidth: 1000 });
+      }, function () { withQ = false; }) : Promise.resolve();
+      return start.then(function () {
+        st.photos.forEach(function (p, i) { parts.push({ picture: p, label: "Student's answer, photo " + (i + 1) + " of " + st.photos.length }); });
+        return P.combine(parts);
+      }).then(function (images) {
+        var base = "unit" + unit + "-" + q.id + "-answer";
+        var files = images.map(function (im, i) {
+          var name = base + (images.length > 1 ? "-" + (i + 1) + "-of-" + images.length : "") + ".jpg";
+          return new File([im.blob], name, { type: "image/jpeg" });
+        });
+        var answer = marker.querySelector("textarea").value.trim();
+        return { files: files, prompt: markingPrompt(q, answer, { photos: st.photos.length, question: withQ }) };
+      });
+    }
+
+    goBtn.onclick = function () {
+      // Copy straight away (the browser only allows it right after the click), then make the image.
+      var answer = marker.querySelector("textarea").value.trim();
+      var n = st.photos.length;
+      var copying = copy(markingPrompt(q, answer, { photos: n, question: st.includeQ }));
+      say("Making the image…");
+      build().then(function (out) {
+        out.files.forEach(function (f, i) {
+          setTimeout(function () {
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(f); a.download = f.name;
+            document.body.appendChild(a); a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+          }, i * 400);
+        });
+        copying.then(function (ok) {
+          var many = out.files.length > 1;
+          say((ok ? "Prompt copied, and " : "The prompt could not be copied (your browser blocked it). ") +
+            (many ? out.files.length + " images downloaded (split up so your writing stays sharp). " : "image downloaded: " + out.files[0].name + ". ") +
+            "Paste the prompt into your AI assistant and attach the image" + (many ? "s in order." : "."));
+        });
+      }).catch(function (e) { say(e.message); });
+    };
+
+    shareBtn.onclick = function () {
+      say("Making the image…");
+      build().then(function (out) {
+        var data = { files: out.files, text: out.prompt, title: q.year + " Question " + q.q };
+        if (!navigator.canShare(data)) { delete data.text; }
+        if (!navigator.canShare(data)) { say("Your device can’t share these files. Use Copy prompt and download image instead."); return null; }
+        copy(out.prompt);
+        return navigator.share(data).then(function () {
+          say("Shared. If the prompt didn’t come through, paste it: it is also copied.");
+        });
+      }).catch(function (e) { if (e && e.name !== "AbortError") say("Sharing didn’t work. Use Copy prompt and download image instead."); else say(""); });
+    };
+
+    draw();
+  }
+
   // ---- AI marking prompt
-  function markingPrompt(q, answer) {
+  function markingPrompt(q, answer, photo) {
     return [
       "You are an experienced WJEC examiner for " + UNITS[unit].name + ".",
       "Mark the student's answer below strictly against the official WJEC mark scheme. Only award marks for points in the mark scheme (or clearly equivalent to them), and do not go over the maximum for any part.",
@@ -484,7 +613,7 @@
       q.msText || "(not available)",
       "",
       "=== STUDENT'S ANSWER ===",
-      answer || "The student's answer is in the attached image. Read it carefully before marking.",
+      answerSection(answer, photo),
       "",
       "=== PLEASE RESPOND WITH ===",
       "1. The mark for each part and the total, out of " + q.marks + ".",
@@ -494,6 +623,15 @@
       "If the question is marked using bands (extended response), state the band and explain why.",
       "End with one line on its own in exactly this form, so the student can record it: Total: X/" + q.marks
     ].join("\n");
+  }
+
+  function answerSection(answer, photo) {
+    if (!photo || !photo.photos) return answer || "The student's answer is in the attached image. Read it carefully before marking.";
+    var text = "The student's handwritten answer is in the attached image. (If there is more than one image, they are pages of the same answer: read them in order, first to last.) " +
+      (photo.question ? "A picture of the question comes first, then " : "There ") + (photo.question ? "" : (photo.photos === 1 ? "is " : "are ")) +
+      photo.photos + " photo" + (photo.photos === 1 ? "" : "s") + " of their answer, in order, each under a dark label that says which photo it is. " +
+      "Read every part carefully before marking. If any part is unreadable, say which part instead of guessing.";
+    return answer ? answer + "\n\n" + text.replace("The student's handwritten answer is in", "The student also attached handwritten work in") : text;
   }
 
   function copy(text) {

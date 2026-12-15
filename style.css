@@ -110,3 +110,20 @@ select, input[type=search], textarea { font: inherit; font-size: .95rem; color: 
 .my-summary { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; font-size: .92rem; }
 .my-summary p { margin: 0 0 4px; }
 .my-summary .linkish { margin-right: 14px; }
+
+/* photos of a handwritten answer */
+.photos { margin-top: 10px; }
+.photo-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.photo-head .note { margin: 0; }
+.photo-add { display: inline-block; }
+.photo-add:focus-within { outline: 3px solid #f0a400; outline-offset: 2px; }
+.photo-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.photo-item { display: grid; justify-items: center; gap: 4px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.photo-item canvas { display: block; max-width: 96px; max-height: 96px; border-radius: 4px; background: #fff; }
+.photo-name { font-size: .8rem; font-weight: 600; }
+.photo-tools { display: flex; gap: 4px; }
+.photo-btn { font: inherit; font-size: .95rem; line-height: 1; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+.photo-btn:hover { border-color: var(--accent); color: var(--accent); }
+.photo-q { display: flex; align-items: center; gap: 6px; font-size: .9rem; margin-top: 10px; }
+.photo-error { color: #b42318; font-size: .85rem; margin: 6px 0 0; min-height: 0; }
+.photo-error:empty { display: none; }
