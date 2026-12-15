@@ -423,6 +423,7 @@
       paper.questions.forEach(function (q) { var a = c.answers[q.id]; if (a) { nAnswered++; nPhotos += a.photos.length; } });
       var msg = h("span", { class: "copied", "aria-live": "polite" });
       var promptText = window.ExamPrompt.paper(paper, mapAnswers(c), c.pages.length);
+      var hasImages = !!(nPhotos || c.pages.length);
 
       var inputs = paper.questions.map(function (q, i) {
         var inp = h("input", { type: "number", min: "0", max: String(q.marks), step: "1", id: "m-" + n + "-" + i, "aria-label": "Candidate " + n + " question " + (i + 1) + " mark out of " + q.marks });
@@ -461,12 +462,20 @@
         h("p", { class: "note", text: c.pages.length ? "Handed in " + plural(c.pages.length, "photographed page") + "." :
           "Answered " + nAnswered + " of " + paper.questions.length + " questions · " + plural(nPhotos, "photo") + " · handed in " + date(c.handedIn) + timeLine }),
         h("ol", { class: "steps" },
-          h("li", null, "Copy the prompt", (nPhotos || c.pages.length) ? " and download the images" : "", ", then paste into your AI assistant", (nPhotos || c.pages.length) ? " and attach the images" : "", ".",
+          h("li", null, "Download the prompt file", hasImages ? " and the images" : "", ". In your AI assistant, attach the prompt file", hasImages ? " and the images" : "",
+            ", then paste the short instruction that the button copies for you and send it.",
             h("div", { class: "actions" },
               h("button", { class: "btn small", type: "button", onclick: function () {
-                copy(promptText).then(function (ok) { msg.textContent = ok ? "Prompt copied for Candidate " + n + "." : "Copy failed."; });
-              } }, "Copy prompt"),
-              (nPhotos || c.pages.length) ? h("button", { class: "btn ghost small", type: "button", onclick: function () { images(c, n, msg); } }, "Download images") : null,
+                var file = "candidate-" + n + "-prompt.txt";
+                copy(fileInstruction(file, hasImages)).then(function (ok) {
+                  msg.textContent = file + " downloaded" + (ok ? " and the instruction copied: attach the file" + (hasImages ? " and images" : "") + ", then paste." : ". Attach it and type: Mark this using the instructions in the attached file " + file + ".");
+                });
+                download(new Blob([promptText], { type: "text/plain;charset=utf-8" }), file);
+              } }, "Download prompt"),
+              hasImages ? h("button", { class: "btn ghost small", type: "button", onclick: function () { images(c, n, msg); } }, "Download images") : null,
+              h("button", { class: "linkish", type: "button", title: "For short papers: some AI chat boxes cut off long prompts", onclick: function () {
+                copy(promptText).then(function (ok) { msg.textContent = ok ? "Prompt copied for Candidate " + n + " (" + promptText.length.toLocaleString() + " characters). If your AI assistant cuts it off, use Download prompt instead." : "Copy failed."; });
+              } }, "or copy the prompt instead"),
               msg)),
           h("li", null, h("label", { for: "reply-" + n, text: "Paste the AI’s reply (or type the marks yourself below)." }), reply),
           h("li", null, "Check the marks.",
@@ -478,6 +487,12 @@
               if (!complete(m)) { msg.textContent = "Fill in every question’s mark first."; return; }
               copy(resultsText(c, m)).then(function (ok) { msg.textContent = ok ? "Results copied: paste them into " + c.name + "’s feedback in Teams." : "Copy failed."; });
             } }, "Copy results for Teams")))));
+    }
+
+    function fileInstruction(file, hasImages) {
+      return "Mark this practice paper. Follow every instruction in the attached text file " + file + ": it has the questions, the official mark schemes and the candidate's typed answers." +
+        (hasImages ? " The attached images are the candidate's handwritten answers, labelled by question or page." : "") +
+        " Finish with the MARKS block exactly as the file asks.";
     }
 
     function mapAnswers(c) {
